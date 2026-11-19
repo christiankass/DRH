@@ -66,7 +66,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by('pwd|'.mb_strtolower((string) $request->input('email')).'|'.$request->ip()),
             Limit::perHour(30)->by('pwd-ip|'.$request->ip()),
         ]);
-        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)
+        // Une page de l'interface appelle plusieurs ressources (session, liste, listes de référence).
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(config('sigrh.api_rate_per_minute'))
             ->by($request->user()?->id ?: $request->ip()));
     }
 }

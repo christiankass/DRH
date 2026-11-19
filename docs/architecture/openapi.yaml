@@ -134,7 +134,9 @@ paths:
                 device_name: { type: string, maxLength: 100 }
       responses:
         '200':
-          description: Jeton émis
+          description: >-
+            Jeton émis ; ou, si la vérification en deux étapes est active,
+            { mfa_required: true, challenge_token, expires_at } à présenter à /auth/mfa/verify.
           content:
             application/json:
               schema:
@@ -143,6 +145,8 @@ paths:
                   data:
                     type: object
                     properties:
+                      mfa_required: { type: boolean }
+                      challenge_token: { type: string }
                       token: { type: string }
                       token_type: { type: string, example: Bearer }
                       expires_at: { type: [string, 'null'], format: date-time }
@@ -154,10 +158,66 @@ paths:
           description: Identifiants invalides (invalid_credentials)
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '403':
-          description: Compte verrouillé, désactivé, ou second facteur requis (account_locked, account_disabled, mfa_required)
+          description: Compte verrouillé ou désactivé (account_locked, account_disabled)
           content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
         '422': { $ref: '#/components/responses/ValidationFailed' }
         '429': { description: Trop de tentatives (too_many_requests) }
+  /auth/mfa/verify:
+    post:
+      tags: [auth]
+      summary: Deuxième étape de connexion (code TOTP ou code de secours)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challenge_token, code]
+              properties:
+                challenge_token: { type: string }
+                code: { type: string, example: '123456' }
+      responses:
+        '200': { description: Jeton émis (même forme que /auth/login) }
+        '401': { description: Défi expiré (mfa_challenge_expired) }
+        '422': { description: Code invalide (mfa_invalid_code) }
+        '429': { description: Trop de tentatives }
+  /auth/password/forgot:
+    post:
+      tags: [auth]
+      summary: Envoie un lien de réinitialisation (réponse identique que le compte existe ou non)
+      security: []
+      requestBody:
+        content: { application/json: { schema: { type: object, required: [email], properties: { email: { type: string, format: email } } } } }
+      responses:
+        '202': { description: Demande prise en compte }
+  /auth/password/check:
+    post:
+      tags: [auth]
+      summary: Vérifie un lien de réinitialisation ou d'invitation
+      security: []
+      requestBody:
+        content: { application/json: { schema: { type: object, required: [token], properties: { token: { type: string } } } } }
+      responses:
+        '200': { description: '{ valid: bool, purpose: password_reset | invitation | null }' }
+  /auth/password/reset:
+    post:
+      tags: [auth]
+      summary: Définit un nouveau mot de passe et révoque les sessions
+      security: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [token, password, password_confirmation]
+              properties:
+                token: { type: string }
+                password: { type: string, minLength: 12 }
+                password_confirmation: { type: string }
+      responses:
+        '200': { description: Mot de passe modifié }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
   /auth/logout:
     post:
       tags: [auth]
@@ -290,3 +350,7 @@ paths:
                   links: { type: object }
         '401': { $ref: '#/components/responses/Unauthenticated' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  # Les routes suivantes sont décrites dans 03-specification-api.md §7 ; leur schéma détaillé
+  # sera complété ici : /me/password, /me/mfa*, /users*, /roles*, /permissions,
+  # /organizations/current, /provinces, /org-unit-types, /departments, /job-categories,
+  # /job-grades, /positions, /platform/organizations.

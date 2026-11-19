@@ -116,18 +116,71 @@ réponse (en-tête `Idempotent-Replayed: true`) ; avec un contenu différent : `
 idempotency_conflict`. Les pointages Edge sont en plus dédupliqués par leur UUID d'origine
 (`INSERT … ON CONFLICT (id) DO NOTHING`).
 
-## 7. Endpoints livrés au lot L01
+## 7. Endpoints livrés (lots L01 et L02)
+
+### 7.1 Authentification et compte (L01)
 
 | Méthode | Route | Description | Permission |
 |---|---|---|---|
 | GET | `/health` | État de l'API et de la base (sans authentification) | — |
-| POST | `/auth/login` | Connexion, émet un jeton | — |
+| POST | `/auth/login` | Connexion : émet un jeton, ou un défi de vérification en deux étapes | — |
+| POST | `/auth/mfa/verify` | Deuxième étape : code TOTP (6 chiffres) ou code de secours | — (jeton de défi) |
+| POST | `/auth/password/forgot` | Envoie un lien de réinitialisation (réponse identique que le compte existe ou non) | — |
+| POST | `/auth/password/check` | Vérifie un lien (réinitialisation ou invitation) avant d'afficher le formulaire | — |
+| POST | `/auth/password/reset` | Définit le nouveau mot de passe ; révoque toutes les sessions | — |
 | POST | `/auth/logout` | Révoque le jeton courant | authentifié |
-| GET | `/auth/me` | Compte, institution active, institutions disponibles, permissions | authentifié |
+| GET | `/auth/me` | Compte, institution active, permissions ; `permissions_pending_mfa`, `mfa_setup_required` | authentifié |
 | PUT | `/me/locale` | Change la langue préférée (`fr`/`en`) | authentifié |
+| PUT | `/me/password` | Change son mot de passe (mot de passe actuel exigé) | authentifié |
+| GET | `/me/mfa` | État de la vérification en deux étapes, codes de secours restants | authentifié |
+| POST | `/me/mfa/setup` | Étape 1 : secret en attente + URI `otpauth://` (QR code) | authentifié |
+| POST | `/me/mfa/confirm` | Étape 2 : premier code ; renvoie les codes de secours (une seule fois) | authentifié |
+| POST | `/me/mfa/disable` | Désactivation : mot de passe + code | authentifié |
+| POST | `/me/mfa/recovery-codes` | Régénère les codes de secours (mot de passe exigé) | authentifié |
+
+### 7.2 Administration des comptes (L01)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/users` | Comptes de l'institution active (`search`, `status`, `role`) | `users.view` |
+| POST | `/users` | Crée un compte et envoie l'invitation par e-mail | `users.manage` |
+| GET/PATCH | `/users/{id}` | Détail, modification (nom, langue, statut) | `users.view` / `users.manage` |
+| PUT | `/users/{id}/roles` | Remplace les rôles du compte dans l'institution (portée : institution, site, service) | `users.manage` |
+| POST | `/users/{id}/unlock` | Déverrouille le compte | `users.manage` |
+| POST | `/users/{id}/reset-mfa` | Réinitialise la vérification en deux étapes (téléphone perdu) | `users.manage` |
+| POST | `/users/{id}/invitation` | Renvoie l'invitation | `users.manage` |
+| GET | `/permissions` | Catalogue des permissions (sensibles signalées) | `users.view` ou `roles.manage` |
+| GET/POST | `/roles` | Rôles nationaux (modèles, lecture seule) et rôles de l'institution ; `copy_from` | `users.view` ou `roles.manage` / `roles.manage` |
+| GET/PATCH/DELETE | `/roles/{id}` | Détail, modification, suppression (refusée si attribué : `409 role_in_use`) | `users.view` ou `roles.manage` / `roles.manage` |
+
+Règles : un administrateur ne peut ni modifier ses propres rôles ou statut
+(`403 self_modification_forbidden`), ni accorder une permission qu'il ne détient pas
+(`403 privilege_escalation`). Les permissions sensibles (paie, discipline, administration)
+restent **inactives** tant que le compte n'a pas activé la vérification en deux étapes
+(`sigrh.auth.mfa_required_for_sensitive`, activé par défaut) : elles figurent alors dans
+`permissions_pending_mfa`.
+
+### 7.3 Organisation et structure administrative (L02)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
 | GET | `/organizations` | Institutions accessibles au compte | authentifié |
+| GET | `/organizations/current` | Institution active et chiffres clés (sites, services, postes, occupation) | `organizations.view` |
 | GET | `/organizations/{id}` | Détail de l'institution active (une autre institution : `404`) | `organizations.view` |
-| GET | `/sites` | Sites de l'institution active, paginés | `organizations.view` |
+| GET | `/provinces` | Provinces (référentiel) | authentifié |
+| CRUD | `/sites` | Sites (siège, antenne, laboratoire…) | `organizations.view` / `organizations.manage` |
+| CRUD | `/org-unit-types` | Types d'unités (direction, division, service…) paramétrables | idem |
+| CRUD | `/departments` | Unités de l'organigramme ; `?tree=1` renvoie l'arbre | idem |
+| POST | `/departments/{id}/close` | Ferme une unité à une date (historique conservé) | `organizations.manage` |
+| CRUD | `/job-categories` | Catégories d'emploi | idem |
+| CRUD | `/job-grades` | Grades (rang, catégorie) ; aucune grille officielle n'est imposée | idem |
+| CRUD | `/positions` | Postes (unité, site, grade, effectif autorisé, occupation) | idem |
+| GET/POST/PATCH | `/platform/organizations` | Création et modification des institutions | administrateur national |
+
+Tous les libellés sont bilingues (`name: { "fr": …, "en": … }`, `name_display` dans la
+langue de la requête). Erreurs propres : `409 duplicate_code` (code déjà utilisé dans
+l'institution), `409 in_use` (élément référencé), `422 org_chart_cycle` (une unité ne peut
+pas dépendre d'elle-même ou de ses descendants).
 
 ### `POST /auth/login`
 
@@ -156,8 +209,18 @@ Réponse `200` :
 }
 ```
 
+Si la vérification en deux étapes est active, la réponse `200` ne contient pas de jeton :
+
+```json
+{ "data": { "mfa_required": true, "challenge_token": "eyJpdiI6…", "expires_at": "2026-11-19T10:05:00Z" } }
+```
+
+Le client appelle alors `POST /auth/mfa/verify` avec `{ "challenge_token": "…", "code": "123456" }`
+(ou un code de secours `ABCDE-12345`) et reçoit la même réponse que ci-dessus. Le défi
+expire après `sigrh.auth.mfa_challenge_ttl_minutes` (5 min) ; un code TOTP ne sert qu'une fois.
+
 Erreurs : `401 invalid_credentials`, `403 account_locked`, `403 account_disabled`,
-`403 mfa_required`, `422 validation_failed`, `429 too_many_requests`.
+`422 validation_failed`, `422 mfa_invalid_code`, `401 mfa_challenge_expired`, `429 too_many_requests`.
 
 ### `GET /auth/me`
 

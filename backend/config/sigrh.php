@@ -28,6 +28,9 @@ return [
         'password_min_length' => (int) env('AUTH_PASSWORD_MIN_LENGTH', 12),
     ],
 
+    // Requêtes API par minute et par compte connecté.
+    'api_rate_per_minute' => (int) env('API_RATE_PER_MINUTE', 300),
+
     // Adresse de l'interface web, pour les liens envoyés par e-mail ({locale} est remplacé).
     'frontend_url' => env('SIGRH_FRONTEND_URL', 'http://localhost:3000'),
 
