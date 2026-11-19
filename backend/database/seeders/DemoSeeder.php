@@ -23,6 +23,7 @@ class DemoSeeder extends Seeder
             'COUSP' => ['id' => '0193a000-0000-7000-8000-00000000000b', 'type' => 'emergency_center',
                 'fr' => 'Centre des Opérations d\'Urgence de Santé Publique', 'en' => 'Public Health Emergency Operations Centre'],
         ];
+        $kinshasa = $db->table('provinces')->where('code', 'CD-KN')->value('id');
         foreach ($orgs as $code => $o) {
             $db->table('organizations')->upsert([[
                 'id' => $o['id'], 'code' => $code, 'acronym' => $code, 'organization_type' => $o['type'],
@@ -30,9 +31,9 @@ class DemoSeeder extends Seeder
                 'default_currency' => 'CDF', 'status' => 'active',
             ]], ['id'], ['name']);
             $db->table('sites')->upsert([[
-                'organization_id' => $o['id'], 'code' => 'KIN', 'site_type' => 'head_office', 'city' => 'Kinshasa',
+                'organization_id' => $o['id'], 'code' => 'KIN', 'site_type' => 'head_office', 'city' => 'Kinshasa', 'province_id' => $kinshasa,
                 'name' => json_encode(['fr' => 'Siège, Kinshasa', 'en' => 'Head office, Kinshasa'], JSON_UNESCAPED_UNICODE),
-            ]], ['organization_id', 'code'], ['name']);
+            ]], ['organization_id', 'code'], ['name', 'province_id']);
         }
 
         $users = [

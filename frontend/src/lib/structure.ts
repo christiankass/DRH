@@ -10,8 +10,8 @@ export type FieldDef =
   | { name: string; type: "checkbox"; defaultValue?: boolean }
   /** Liste fixe : valeurs traduites par structure.options.<options>.<valeur>. */
   | { name: string; type: "select"; options: string; values: readonly string[]; required?: boolean; defaultValue?: string }
-  /** Liste issue d'un autre référentiel de l'institution. */
-  | { name: string; type: "reference"; resource: ResourceKey; required?: boolean; exclude?: "self" };
+  /** Liste issue d'un autre référentiel de l'institution, ou du référentiel national des provinces. */
+  | { name: string; type: "reference"; resource: ResourceKey | "provinces"; required?: boolean; exclude?: "self" };
 
 export type ColumnDef = { key: string; kind?: "text" | "i18n" | "badge" | "bool" | "number" | "ref" | "date"; options?: string };
 
@@ -36,12 +36,13 @@ export const resources: Record<ResourceKey, ResourceDef> = {
       { name: "code", type: "text", required: true, max: 30 },
       { name: "name", type: "i18n", required: true },
       { name: "site_type", type: "select", options: "site_type", values: SITE_TYPES, defaultValue: "office" },
+      { name: "province_id", type: "reference", resource: "provinces" },
       { name: "city", type: "text", max: 100 },
       { name: "address", type: "textarea" },
       { name: "timezone", type: "text", max: 50 },
       { name: "is_active", type: "checkbox", defaultValue: true },
     ],
-    columns: [{ key: "code" }, { key: "name", kind: "i18n" }, { key: "site_type", kind: "badge", options: "site_type" }, { key: "city" }, { key: "is_active", kind: "bool" }],
+    columns: [{ key: "code" }, { key: "name", kind: "i18n" }, { key: "site_type", kind: "badge", options: "site_type" }, { key: "province_id", kind: "ref" }, { key: "city" }, { key: "is_active", kind: "bool" }],
   },
   "unit-types": {
     key: "unit-types", api: "/org-unit-types", label: "name",

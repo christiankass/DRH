@@ -58,7 +58,12 @@ class OrganizationController extends Controller
     /** Provinces (référentiel national). */
     public function provinces(): JsonResponse
     {
-        return response()->json(['data' => Province::query()->where('is_active', true)->orderBy('code')->get()
-            ->map(fn (Province $p) => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'name_display' => I18nText::resolve($p->name)])]);
+        $collator = new \Collator(app()->getLocale());
+        $provinces = Province::query()->where('is_active', true)->get()
+            ->map(fn (Province $p) => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'name_display' => I18nText::resolve($p->name)])
+            ->all();
+        usort($provinces, fn (array $a, array $b) => $collator->compare($a['name_display'], $b['name_display']));
+
+        return response()->json(['data' => $provinces]);
     }
 }

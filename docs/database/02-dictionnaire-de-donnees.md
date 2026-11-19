@@ -3,7 +3,7 @@
 > Fichier GÉNÉRÉ par `database/scripts/generate_docs.py` à partir du schéma PostgreSQL
 > (`database/schema/*.sql`) et de ses commentaires. Ne pas modifier à la main.
 
-105 tables, 1310 colonnes. Légende : **PK** clé primaire, **FK** clé étrangère,
+112 tables, 1353 colonnes. Légende : **PK** clé primaire, **FK** clé étrangère,
 **NN** obligatoire. Les types `i18n_text` sont des objets JSON `{"fr": "…", "en": "…"}`.
 Une table marquée 🔒 est protégée par la Row Level Security (isolation par institution).
 
@@ -67,7 +67,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 | Colonne | Type | Clé | NN | Défaut | Description |
 |---|---|---|---|---|---|
 | `id` | uuid | PK | oui | uuid auto | Identifiant technique (UUID). |
-| `code` | varchar(20) |  | oui |  | Code court de la province (à fixer selon la nomenclature officielle). |
+| `code` | varchar(20) |  | oui |  | Code ISO 3166-2:CD de la province (ex. CD-KN). Les 26 provinces (Constitution de 2006) sont chargées par ReferenceSeeder. |
 | `name` | i18n_text |  | oui |  | Libellé bilingue {fr, en}. |
 | `is_active` | boolean |  | oui | true |  |
 | `created_at` | timestamptz |  | oui | now() | Date de création. |
