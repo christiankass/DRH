@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Modules\Identity\Models\UserOrganization;
 use App\Modules\Identity\Models\UserRoleAssignment;
+use Illuminate\Contracts\Translation\HasLocalePreference;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -21,8 +22,10 @@ use Laravel\Sanctum\HasApiTokens;
  * @property string $status
  * @property bool $is_platform_admin
  * @property bool $mfa_enabled
+ * @property ?string $mfa_secret_encrypted
+ * @property ?string $mfa_recovery_codes_encrypted
  */
-class User extends Authenticatable
+class User extends Authenticatable implements HasLocalePreference
 {
     use HasApiTokens, HasUuids, Notifiable, SoftDeletes;
 
@@ -41,6 +44,8 @@ class User extends Authenticatable
             'password_changed_at' => 'datetime',
             'last_login_at' => 'datetime',
             'email_verified_at' => 'datetime',
+            'mfa_confirmed_at' => 'datetime',
+            'mfa_last_used_step' => 'integer',
         ];
     }
 

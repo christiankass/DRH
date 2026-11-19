@@ -3,13 +3,15 @@
 namespace App\Modules\Organization\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Core\I18n\I18nText;
 use App\Modules\Identity\Http\Resources\MembershipResource;
 use App\Modules\Organization\Http\Resources\OrganizationResource;
-use App\Modules\Organization\Http\Resources\SiteResource;
 use App\Modules\Organization\Models\Organization;
-use App\Modules\Organization\Models\Site;
+use App\Modules\Organization\Models\Province;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\DB;
 
 class OrganizationController extends Controller
 {
@@ -27,13 +29,36 @@ class OrganizationController extends Controller
         return new OrganizationResource($organization);
     }
 
-    /** Sites de l'institution active. */
-    public function sites(Request $request): AnonymousResourceCollection
+    /** Fiche de l'institution active et chiffres clés de sa structure. */
+    public function current(Request $request): JsonResponse
     {
         $this->authorize('organizations.view');
+        $organization = Organization::findOrFail($request->attributes->get('organization')->organization_id);
+        $today = now()->toDateString();
 
-        $perPage = min(max((int) $request->query('per_page', 25), 1), 100);
+        $counts = DB::selectOne(<<<'SQL'
+            select
+              (select count(*) from sites where deleted_at is null and is_active) as sites,
+              (select count(*) from org_unit_types) as unit_types,
+              (select count(*) from departments where deleted_at is null and valid_from <= ?::date and (valid_to is null or valid_to >= ?::date)) as departments,
+              (select count(*) from job_categories) as job_categories,
+              (select count(*) from job_grades where is_active) as job_grades,
+              (select count(*) from positions where deleted_at is null and status = 'active') as positions,
+              (select coalesce(sum(budgeted_headcount), 0) from v_position_occupancy) as budgeted_headcount,
+              (select coalesce(sum(occupied), 0) from v_position_occupancy) as occupied_headcount,
+              (select coalesce(sum(vacancies), 0) from v_position_occupancy) as vacancies
+            SQL, [$today, $today]);
 
-        return SiteResource::collection(Site::query()->orderBy('code')->paginate($perPage));
+        return response()->json(['data' => [
+            ...(new OrganizationResource($organization))->toArray($request),
+            'stats' => array_map('intval', (array) $counts),
+        ]]);
+    }
+
+    /** Provinces (référentiel national). */
+    public function provinces(): JsonResponse
+    {
+        return response()->json(['data' => Province::query()->where('is_active', true)->orderBy('code')->get()
+            ->map(fn (Province $p) => ['id' => $p->id, 'code' => $p->code, 'name' => $p->name, 'name_display' => I18nText::resolve($p->name)])]);
     }
 }

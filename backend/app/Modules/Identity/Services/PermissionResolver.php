@@ -11,6 +11,11 @@ use Illuminate\Support\Facades\DB;
  * Permissions effectives d'un compte dans l'institution active : union des permissions de ses
  * rôles en cours de validité. Mise en cache pour la durée de la requête.
  * Les périmètres (site, unité, soi-même) sont appliqués par les policies de chaque module.
+ *
+ * Permissions sensibles (paie, discipline, données personnelles, administration des droits) :
+ * actives seulement si le compte a activé la vérification en deux étapes
+ * (sigrh.auth.mfa_required_for_sensitive). Sinon elles sont « en attente » et l'interface
+ * invite le titulaire à l'activer.
  */
 class PermissionResolver
 {
@@ -19,8 +24,19 @@ class PermissionResolver
 
     public function __construct(private readonly TenantContext $tenant) {}
 
-    /** @return list<string> */
+    /** @return list<string> Permissions effectivement utilisables. */
     public function for(User $user): array
+    {
+        $granted = $this->granted($user);
+        if (! $this->mfaGateApplies($user)) {
+            return $granted;
+        }
+
+        return array_values(array_filter($granted, fn ($p) => ! self::isSensitive($p)));
+    }
+
+    /** @return list<string> Permissions accordées par les rôles, MFA ou non. */
+    public function granted(User $user): array
     {
         $organizationId = $this->tenant->organizationId();
         if ($organizationId === null) {
@@ -28,6 +44,26 @@ class PermissionResolver
         }
 
         return $this->cache["{$user->id}:{$organizationId}"] ??= $this->load($user, $organizationId);
+    }
+
+    /** @return list<string> Permissions sensibles en attente d'activation de la vérification en deux étapes. */
+    public function pendingMfa(User $user): array
+    {
+        if (! $this->mfaGateApplies($user)) {
+            return [];
+        }
+
+        return array_values(array_filter($this->granted($user), fn ($p) => self::isSensitive($p)));
+    }
+
+    public static function isSensitive(string $permission): bool
+    {
+        return (Permissions::catalog()[$permission][3] ?? false) === true;
+    }
+
+    private function mfaGateApplies(User $user): bool
+    {
+        return config('sigrh.auth.mfa_required_for_sensitive') && ! $user->mfa_enabled;
     }
 
     /** @return list<string> */
