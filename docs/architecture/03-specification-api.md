@@ -167,7 +167,7 @@ restent **inactives** tant que le compte n'a pas activé la vérification en deu
 | GET | `/organizations` | Institutions accessibles au compte | authentifié |
 | GET | `/organizations/current` | Institution active et chiffres clés (sites, services, postes, occupation) | `organizations.view` |
 | GET | `/organizations/{id}` | Détail de l'institution active (une autre institution : `404`) | `organizations.view` |
-| GET | `/provinces` | Provinces (référentiel) | authentifié |
+| GET | `/provinces` | Les 26 provinces de la RDC (codes ISO 3166-2:CD), triées dans la langue de la requête | authentifié |
 | CRUD | `/sites` | Sites (siège, antenne, laboratoire…) | `organizations.view` / `organizations.manage` |
 | CRUD | `/org-unit-types` | Types d'unités (direction, division, service…) paramétrables | idem |
 | CRUD | `/departments` | Unités de l'organigramme ; `?tree=1` renvoie l'arbre | idem |

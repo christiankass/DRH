@@ -35,7 +35,7 @@ CREATE TABLE provinces (
     updated_at  timestamptz NOT NULL DEFAULT now()
 );
 SELECT doc('provinces', 'Provinces de la RDC (référentiel national partagé).', '{
-  "code": "Code court de la province (à fixer selon la nomenclature officielle)."}');
+  "code": "Code ISO 3166-2:CD de la province (ex. CD-KN). Les 26 provinces (Constitution de 2006) sont chargées par ReferenceSeeder."}');
 
 -- ---------------------------------------------------------------- institutions
 CREATE TABLE organizations (

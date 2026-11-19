@@ -7,6 +7,36 @@ use Illuminate\Support\Facades\DB;
 
 class ReferenceSeeder extends Seeder
 {
+    /** @var list<array{string, string, string}> code ISO 3166-2:CD, nom français, nom anglais */
+    public const PROVINCES = [
+        ['CD-BC', 'Kongo-Central', 'Kongo Central'],
+        ['CD-BU', 'Bas-Uélé', 'Bas-Uele'],
+        ['CD-EQ', 'Équateur', 'Equateur'],
+        ['CD-HK', 'Haut-Katanga', 'Haut-Katanga'],
+        ['CD-HL', 'Haut-Lomami', 'Haut-Lomami'],
+        ['CD-HU', 'Haut-Uélé', 'Haut-Uele'],
+        ['CD-IT', 'Ituri', 'Ituri'],
+        ['CD-KC', 'Kasaï-Central', 'Kasai-Central'],
+        ['CD-KE', 'Kasaï-Oriental', 'Kasai-Oriental'],
+        ['CD-KG', 'Kwango', 'Kwango'],
+        ['CD-KL', 'Kwilu', 'Kwilu'],
+        ['CD-KN', 'Kinshasa', 'Kinshasa'],
+        ['CD-KS', 'Kasaï', 'Kasai'],
+        ['CD-LO', 'Lomami', 'Lomami'],
+        ['CD-LU', 'Lualaba', 'Lualaba'],
+        ['CD-MA', 'Maniema', 'Maniema'],
+        ['CD-MN', 'Mai-Ndombe', 'Mai-Ndombe'],
+        ['CD-MO', 'Mongala', 'Mongala'],
+        ['CD-NK', 'Nord-Kivu', 'North Kivu'],
+        ['CD-NU', 'Nord-Ubangi', 'North Ubangi'],
+        ['CD-SA', 'Sankuru', 'Sankuru'],
+        ['CD-SK', 'Sud-Kivu', 'South Kivu'],
+        ['CD-SU', 'Sud-Ubangi', 'South Ubangi'],
+        ['CD-TA', 'Tanganyika', 'Tanganyika'],
+        ['CD-TO', 'Tshopo', 'Tshopo'],
+        ['CD-TU', 'Tshuapa', 'Tshuapa'],
+    ];
+
     public function run(): void
     {
         $db = DB::connection($this->command?->option('database') ?? null);
@@ -28,6 +58,15 @@ class ReferenceSeeder extends Seeder
             $db->table('currencies')->upsert(
                 [['code' => $currency['code'], 'name' => json_encode($currency['name'], JSON_UNESCAPED_UNICODE), 'symbol' => $currency['symbol']]],
                 ['code'], ['name', 'symbol']
+            );
+        }
+
+        // Les 26 provinces de la RDC (Constitution de 2006, art. 2 ; découpage effectif depuis 2015).
+        // Codes ISO 3166-2:CD.
+        foreach (self::PROVINCES as [$code, $fr, $en]) {
+            $db->table('provinces')->upsert(
+                [['code' => $code, 'name' => json_encode(['fr' => $fr, 'en' => $en], JSON_UNESCAPED_UNICODE), 'is_active' => true]],
+                ['code'], ['name']
             );
         }
     }

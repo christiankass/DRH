@@ -67,7 +67,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 | Colonne | Type | Clé | NN | Défaut | Description |
 |---|---|---|---|---|---|
 | `id` | uuid | PK | oui | uuid auto | Identifiant technique (UUID). |
-| `code` | varchar(20) |  | oui |  | Code court de la province (à fixer selon la nomenclature officielle). |
+| `code` | varchar(20) |  | oui |  | Code ISO 3166-2:CD de la province (ex. CD-KN). Les 26 provinces (Constitution de 2006) sont chargées par ReferenceSeeder. |
 | `name` | i18n_text |  | oui |  | Libellé bilingue {fr, en}. |
 | `is_active` | boolean |  | oui | true |  |
 | `created_at` | timestamptz |  | oui | now() | Date de création. |

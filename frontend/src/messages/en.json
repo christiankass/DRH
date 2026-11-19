@@ -388,6 +388,7 @@
       "org_unit_type": "Level",
       "parent_id": "Parent unit",
       "site_id": "Site",
+      "province_id": "Province",
       "valid_from": "In force since",
       "valid_to": "Closing date",
       "positions_count": "Positions",

@@ -14,6 +14,13 @@ const display = (item: StructureItem) => String(item.name_display ?? item.title_
 /** Options des listes de référence utilisées par un formulaire (unités, sites, grades...). */
 export async function referenceOptions(def: ResourceDef, locale: string): Promise<RefOptions> {
   const keys = [...new Set(def.fields.flatMap((f) => (f.type === "reference" ? [f.resource] : [])))];
-  const lists = await Promise.all(keys.map((k) => listItems(k, locale)));
-  return Object.fromEntries(keys.map((k, i) => [k, lists[i].data.map((item) => ({ value: item.id, label: `${item.code} · ${display(item)}` }))]));
+  const lists = await Promise.all(keys.map((k) => (k === "provinces" ? provinceOptions(locale) : listItems(k, locale).then((list) =>
+    list.data.map((item) => ({ value: item.id, label: `${item.code} · ${display(item)}` }))))));
+  return Object.fromEntries(keys.map((k, i) => [k, lists[i]]));
+}
+
+/** Les 26 provinces de la RDC (référentiel national), triées dans la langue de l'interface. */
+async function provinceOptions(locale: string) {
+  const res = await api<{ data: { id: string; code: string; name_display: string }[] }>("/provinces", { locale });
+  return res.data.map((p) => ({ value: p.id, label: p.name_display }));
 }

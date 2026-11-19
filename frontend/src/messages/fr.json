@@ -388,6 +388,7 @@
       "org_unit_type": "Niveau",
       "parent_id": "Unité parente",
       "site_id": "Site",
+      "province_id": "Province",
       "valid_from": "En vigueur depuis",
       "valid_to": "Date de fermeture",
       "positions_count": "Postes",
