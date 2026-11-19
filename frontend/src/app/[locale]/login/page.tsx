@@ -21,7 +21,7 @@ export default async function LoginPage({
   setRequestLocale(locale);
   const t = await getTranslations("login");
   const app = await getTranslations("app");
-  const notice = reason && ["idle", "expired", "logged_out"].includes(reason) ? t(reason as "idle") : null;
+  const notice = reason && ["idle", "expired", "logged_out", "password_reset"].includes(reason) ? t(reason as "idle") : null;
 
   return (
     <main id="content" className={styles.page}>

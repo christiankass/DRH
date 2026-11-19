@@ -3,7 +3,7 @@
 > Fichier GÉNÉRÉ par `database/scripts/generate_docs.py` à partir du schéma PostgreSQL
 > (`database/schema/*.sql`) et de ses commentaires. Ne pas modifier à la main.
 
-104 tables, 1299 colonnes. Légende : **PK** clé primaire, **FK** clé étrangère,
+105 tables, 1310 colonnes. Légende : **PK** clé primaire, **FK** clé étrangère,
 **NN** obligatoire. Les types `i18n_text` sont des objets JSON `{"fr": "…", "en": "…"}`.
 Une table marquée 🔒 est protégée par la Row Level Security (isolation par institution).
 
@@ -19,6 +19,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 - **Évaluations, missions, discipline et distinctions, départs et retraites** : [`performance_cycles`](#performance_cycles), [`performance_criteria`](#performance_criteria), [`performance_objectives`](#performance_objectives), [`performance_reviews`](#performance_reviews), [`performance_review_scores`](#performance_review_scores), [`missions`](#missions), [`mission_participants`](#mission_participants), [`mission_expenses`](#mission_expenses), [`mission_reports`](#mission_reports), [`disciplinary_cases`](#disciplinary_cases), [`disciplinary_decisions`](#disciplinary_decisions), [`awards`](#awards), [`employee_exits`](#employee_exits), [`retirement_records`](#retirement_records)
 - **Notifications, modèles de documents bilingues, audit, exports, intégrations** : [`notification_templates`](#notification_templates), [`notifications`](#notifications), [`document_templates`](#document_templates), [`audit_logs`](#audit_logs), [`data_exports`](#data_exports), [`integration_logs`](#integration_logs)
 - **Vues de lecture (reporting M17, portail, contrôles).** : [`v_current_assignments`](#v_current_assignments), [`v_employee_directory`](#v_employee_directory), [`v_workforce_stats`](#v_workforce_stats), [`v_position_occupancy`](#v_position_occupancy), [`v_retirement_forecast`](#v_retirement_forecast), [`v_attendance_monthly`](#v_attendance_monthly), [`v_edge_sync_status`](#v_edge_sync_status), [`v_payroll_period_readiness`](#v_payroll_period_readiness), [`v_missing_required_documents`](#v_missing_required_documents)
+- **Authentification complète (fin du lot L01) : vérification en deux étapes** : [`user_action_tokens`](#user_action_tokens)
 
 ## Domaine organisationnel et référentiels (M01, M02)
 
@@ -422,6 +423,8 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 | `created_at` | timestamptz |  | oui | now() | Date de création. |
 | `updated_at` | timestamptz |  | oui | now() | Date de dernière modification. |
 | `deleted_at` | timestamptz |  |  |  | Suppression logique (archivage) ; NULL = actif. |
+| `mfa_confirmed_at` | timestamptz |  |  |  | Date d'activation de la vérification en deux étapes (code TOTP confirmé). |
+| `mfa_last_used_step` | bigint |  |  |  | Dernier pas de temps TOTP accepté : un même code ne peut pas servir deux fois. |
 
 <details><summary>Contraintes, index et déclencheurs</summary>
 
@@ -3096,7 +3099,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 | `id` | bigint | PK | oui |  | Identifiant technique (UUID). |
 | `organization_id` | uuid | FK → `organizations` |  |  | Institution propriétaire de la ligne (isolation multi-organisations, RLS). |
 | `user_id` | uuid |  |  |  |  |
-| `action` | varchar(20) |  | oui |  | Nature de l'opération ; view/export pour les consultations de données sensibles. |
+| `action` | varchar(20) |  | oui |  | Type d'opération. security = événement de sécurité du compte (détail dans new_values.event). |
 | `entity_type` | varchar(60) |  | oui |  | Table ou objet concerné. |
 | `entity_id` | text |  |  |  |  |
 | `old_values` | jsonb |  |  |  | Valeurs avant modification. |
@@ -3111,7 +3114,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 
 <details><summary>Contraintes, index et déclencheurs</summary>
 
-- Contrôle : `CHECK (action IN ('create', 'update', 'delete', 'view', 'export', 'approve', 'reject', 'login', 'logout', 'permission_change', 'cross_org_access', 'sync'))`
+- Contrôle : `CHECK (action IN ('create', 'update', 'delete', 'view', 'export', 'approve', 'reject', 'login', 'logout', 'permission_change', 'cross_org_access', 'sync', 'security'))`
 - Contrôle : `CHECK (source IN ('app', 'db', 'edge', 'api'))`
 - Index : `CREATE INDEX audit_logs_entity_idx ON audit_logs (entity_type, entity_id, occurred_at DESC)`
 - Index : `CREATE INDEX audit_logs_org_idx ON audit_logs (organization_id, occurred_at DESC)`
@@ -3341,4 +3344,32 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 | `document_type_id` | uuid |  |  |  |  |
 | `document_type_code` | varchar(50) |  |  |  |  |
 | `name` | i18n_text |  |  |  | Libellé bilingue {fr, en}. |
+
+## Authentification complète (fin du lot L01) : vérification en deux étapes
+
+### user_action_tokens
+
+*Table 🔒* — Liens à usage unique envoyés par e-mail : réinitialisation du mot de passe et invitation d'un nouveau compte. Le jeton en clair n'est jamais stocké.
+
+| Colonne | Type | Clé | NN | Défaut | Description |
+|---|---|---|---|---|---|
+| `id` | uuid | PK | oui | uuid auto | Identifiant technique (UUID). |
+| `user_id` | uuid | FK → `users` | oui |  |  |
+| `purpose` | varchar(20) |  | oui |  | password_reset = mot de passe oublié ; invitation = premier mot de passe d'un compte créé par un administrateur. |
+| `token_hash` | char(64) |  | oui |  | Empreinte SHA-256 du jeton envoyé. |
+| `organization_id` | uuid | FK → `organizations` |  |  | Institution qui a invité le compte (invitation), pour la traçabilité. |
+| `created_by` | uuid | FK → `users` |  |  | Administrateur à l'origine de l'invitation. |
+| `expires_at` | timestamptz |  | oui |  | Fin de validité du lien. |
+| `used_at` | timestamptz |  |  |  | Date d'utilisation (un lien ne sert qu'une fois). |
+| `created_at` | timestamptz |  | oui | now() | Date de création. |
+
+<details><summary>Contraintes, index et déclencheurs</summary>
+
+- Contrôle : `CHECK ((expires_at > created_at))`
+- Contrôle : `CHECK (purpose IN ('password_reset', 'invitation'))`
+- Unicité : `UNIQUE (token_hash)`
+- Index : `CREATE INDEX user_action_tokens_user_idx ON user_action_tokens (user_id, purpose) WHERE (used_at IS NULL)`
+- Politiques RLS : `user_action_tokens_own`
+
+</details>
 

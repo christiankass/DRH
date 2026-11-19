@@ -4,7 +4,7 @@ import { routing } from "./i18n/routing";
 import { cookieOptions, IDLE_MINUTES, ORG_COOKIE, SEEN_COOKIE, TOKEN_COOKIE } from "./lib/cookies";
 
 const intl = createMiddleware(routing);
-const PUBLIC_PATHS = ["/login"];
+const PUBLIC_PATHS = ["/login", "/forgot-password", "/reset-password"];
 
 /**
  * 1. Langue dans l'URL (/fr, /en).

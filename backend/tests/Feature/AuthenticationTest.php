@@ -70,16 +70,6 @@ class AuthenticationTest extends TestCase
         $this->assertSame('locked', $this->owner()->table('users')->where('email', 'rh@insp.test')->value('status'));
     }
 
-    public function test_mfa_accounts_do_not_receive_a_token_yet(): void
-    {
-        $this->createUser('paie@insp.test', [$this->createOrganization('INSP')], attributes: [
-            'mfa_enabled' => true, 'mfa_secret_encrypted' => 'x',
-        ]);
-
-        $this->postJson('/api/v1/auth/login', ['email' => 'paie@insp.test', 'password' => self::PASSWORD])
-            ->assertStatus(403)->assertJsonPath('error.code', 'mfa_required');
-    }
-
     public function test_validation_errors_are_translated(): void
     {
         $this->postJson('/api/v1/auth/login', ['email' => 'pas-un-email'], ['Accept-Language' => 'fr'])

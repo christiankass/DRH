@@ -5,6 +5,7 @@ namespace App\Modules\Core\Exceptions;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -35,6 +36,7 @@ class ApiExceptionRenderer
             $e instanceof ModelNotFoundException, $e instanceof NotFoundHttpException => ['not_found', 404, [], []],
             $e instanceof MethodNotAllowedHttpException => ['method_not_allowed', 405, [], $e->getHeaders()],
             $e instanceof ThrottleRequestsException => ['too_many_requests', 429, [], $e->getHeaders()],
+            $e instanceof QueryException && self::constraintCode($e) !== null => [self::constraintCode($e), self::constraintCode($e) === 'org_chart_cycle' ? 422 : 409, [], []],
             $e instanceof HttpExceptionInterface => [self::codeForStatus($e->getStatusCode()), $e->getStatusCode(), [], $e->getHeaders()],
             default => ['server_error', 500, [], []],
         };
@@ -52,6 +54,22 @@ class ApiExceptionRenderer
         }
 
         return new JsonResponse(['error' => $body], $status, $headers);
+    }
+
+    /**
+     * Violations de contraintes PostgreSQL traduites en erreurs métier (filet de sécurité :
+     * les contrôleurs valident en amont ; une course entre deux requêtes peut arriver ici).
+     */
+    private static function constraintCode(QueryException $e): ?string
+    {
+        $state = $e->errorInfo[0] ?? $e->getCode();
+
+        return match (true) {
+            $state === '23505' => 'duplicate_code',
+            $state === '23503' => 'in_use',
+            $state === 'P0001' && str_contains($e->getMessage(), 'Cycle') => 'org_chart_cycle',
+            default => null,
+        };
     }
 
     private static function codeForStatus(int $status): string

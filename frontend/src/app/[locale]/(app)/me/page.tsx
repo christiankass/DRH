@@ -25,6 +25,11 @@ export default async function MePage({ params }: { params: Promise<{ locale: str
           <dd>{me.user.display_name}</dd>
           <dt>{t("me.email")}</dt>
           <dd>{me.user.email}</dd>
+          <dt>{t("me.mfa")}</dt>
+          <dd>
+            {me.user.mfa_enabled ? <span className="badge ok">{t("me.mfa_on")}</span> : <span className="badge warn">{t("me.mfa_off")}</span>}{" "}
+            <a href={`/${locale}/me/security`}>{t("me.security_link")}</a>
+          </dd>
         </dl>
       </section>
 

@@ -4,6 +4,7 @@ use App\Http\Middleware\AssignRequestId;
 use App\Http\Middleware\ResetTenantContext;
 use App\Http\Middleware\ResolveOrganization;
 use App\Http\Middleware\SetLocale;
+use App\Modules\Core\Exceptions\ApiException;
 use App\Modules\Core\Exceptions\ApiExceptionRenderer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -35,4 +36,6 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(fn (Request $request) => $request->is('api/*') || $request->expectsJson());
         $exceptions->render(new ApiExceptionRenderer);
+        // Erreurs métier attendues (4xx) : réponse normalisée, pas de trace dans le journal.
+        $exceptions->dontReport(ApiException::class);
     })->create();

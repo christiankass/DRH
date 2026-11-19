@@ -55,7 +55,15 @@ export default async function AppLayout({
             </form>
           </div>
         </header>
-        <main id="content" className={styles.content}>{children}</main>
+        <main id="content" className={styles.content}>
+          {me.mfa_setup_required && (
+            <p className="alert warning" role="status">
+              {t("security.banner", { count: me.permissions_pending_mfa?.length ?? 0 })}{" "}
+              <a href={`/${locale}/me/security`}>{t("security.banner_link")}</a>
+            </p>
+          )}
+          {children}
+        </main>
       </div>
     </div>
   );

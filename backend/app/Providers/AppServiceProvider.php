@@ -53,9 +53,21 @@ class AppServiceProvider extends ServiceProvider
             return null;
         });
 
-        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)
-            ->by(mb_strtolower((string) $request->input('email')).'|'.$request->ip()));
-        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(120)
+        // Connexion et second facteur : par compte (ou étape de vérification) et par adresse IP.
+        RateLimiter::for('login', fn (Request $request) => Limit::perMinute(5)->by(implode('|', [
+            mb_strtolower((string) $request->input('email')),
+            $request->user()?->id ?? substr(hash('sha256', (string) $request->input('challenge_token')), 0, 16),
+            $request->ip(),
+        ])));
+        // Gestion de sa propre vérification en deux étapes (codes et mot de passe redemandés).
+        RateLimiter::for('mfa', fn (Request $request) => Limit::perMinute(10)->by('mfa|'.($request->user()?->id ?: $request->ip())));
+        // Mot de passe oublié / réinitialisation : limite l'envoi d'e-mails et les essais de jetons.
+        RateLimiter::for('password', fn (Request $request) => [
+            Limit::perMinute(5)->by('pwd|'.mb_strtolower((string) $request->input('email')).'|'.$request->ip()),
+            Limit::perHour(30)->by('pwd-ip|'.$request->ip()),
+        ]);
+        // Une page de l'interface appelle plusieurs ressources (session, liste, listes de référence).
+        RateLimiter::for('api', fn (Request $request) => Limit::perMinute(config('sigrh.api_rate_per_minute'))
             ->by($request->user()?->id ?: $request->ip()));
     }
 }

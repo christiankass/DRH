@@ -23,6 +23,7 @@ export const navigation: NavGroup[] = [
     key: "self",
     items: [
       { key: "me", href: "/me", lot: "L01", available: true },
+      { key: "security", href: "/me/security", lot: "L01", available: true },
       { key: "my_requests", href: "/my-requests", module: "M08", lot: "L06" },
       { key: "my_attendance", href: "/my-attendance", module: "M07", lot: "L05" },
       { key: "my_payslips", href: "/my-payslips", module: "M09", lot: "L08" },
@@ -59,8 +60,9 @@ export const navigation: NavGroup[] = [
   {
     key: "admin",
     items: [
-      { key: "organization", href: "/organization", module: "M02", lot: "L02", permission: "organizations.view" },
-      { key: "users", href: "/users", module: "M01", lot: "L02", permission: "users.view" },
+      { key: "organization", href: "/organization", module: "M02", lot: "L02", permission: "organizations.view", available: true },
+      { key: "users", href: "/users", module: "M01", lot: "L01", permission: "users.view", available: true },
+      { key: "roles", href: "/roles", module: "M01", lot: "L01", permission: "users.view", available: true },
       { key: "settings", href: "/settings", module: "M01", lot: "L02", permission: "settings.manage" },
       { key: "audit", href: "/audit", module: "M18", lot: "L14", permission: "audit.view" },
     ],

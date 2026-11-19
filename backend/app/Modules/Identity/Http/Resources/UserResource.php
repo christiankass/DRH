@@ -17,6 +17,7 @@ class UserResource extends JsonResource
             'display_name' => $this->display_name,
             'locale' => $this->locale,
             'is_platform_admin' => $this->is_platform_admin,
+            'mfa_enabled' => $this->mfa_enabled,
         ];
     }
 }

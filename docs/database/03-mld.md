@@ -38,7 +38,7 @@ qu'une ligne ne référence jamais une ligne d'une autre institution.
 
 ## Sécurité, habilitations et workflows de validation (M01, M18)
 
-- **users** (<u>id</u>, email, username, display_name, password_hash, #locale → languages, timezone, mfa_enabled, mfa_secret_encrypted, mfa_recovery_codes_encrypted, is_platform_admin, status, failed_login_count, password_changed_at, last_login_at, email_verified_at, remember_token, created_at, updated_at, deleted_at)
+- **users** (<u>id</u>, email, username, display_name, password_hash, #locale → languages, timezone, mfa_enabled, mfa_secret_encrypted, mfa_recovery_codes_encrypted, is_platform_admin, status, failed_login_count, password_changed_at, last_login_at, email_verified_at, remember_token, created_at, updated_at, deleted_at, mfa_confirmed_at, mfa_last_used_step)
   - Clés candidates : (email) ; (username)
 - **permissions** (<u>id</u>, code, module, name, is_sensitive, created_at)
   - Clés candidates : (code)
@@ -189,4 +189,9 @@ qu'une ligne ne référence jamais une ligne d'une autre institution.
 
 ## Vues de lecture (reporting M17, portail, contrôles).
 
+
+## Authentification complète (fin du lot L01) : vérification en deux étapes
+
+- **user_action_tokens** (<u>id</u>, #user_id → users, purpose, token_hash, #organization_id → organizations, #created_by → users, expires_at, used_at, created_at)
+  - Clés candidates : (token_hash)
 
