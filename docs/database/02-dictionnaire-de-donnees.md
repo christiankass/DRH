@@ -3,7 +3,7 @@
 > Fichier GÉNÉRÉ par `database/scripts/generate_docs.py` à partir du schéma PostgreSQL
 > (`database/schema/*.sql`) et de ses commentaires. Ne pas modifier à la main.
 
-112 tables, 1353 colonnes. Légende : **PK** clé primaire, **FK** clé étrangère,
+105 tables, 1310 colonnes. Légende : **PK** clé primaire, **FK** clé étrangère,
 **NN** obligatoire. Les types `i18n_text` sont des objets JSON `{"fr": "…", "en": "…"}`.
 Une table marquée 🔒 est protégée par la Row Level Security (isolation par institution).
 
