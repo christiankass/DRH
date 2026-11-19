@@ -1,0 +1,64 @@
+import "server-only";
+import { cookies } from "next/headers";
+import { ORG_COOKIE, TOKEN_COOKIE } from "./cookies";
+
+const API_URL = process.env.SIGRH_API_URL ?? "http://localhost:8000/api/v1";
+
+/** Erreur normalisée renvoyée par l'API Laravel (voir docs/architecture/03-specification-api.md §4). */
+export class ApiError extends Error {
+  constructor(
+    public readonly status: number,
+    public readonly code: string,
+    message: string,
+    public readonly errors: Record<string, string[]> = {},
+    public readonly requestId?: string,
+  ) {
+    super(message);
+  }
+}
+
+type ApiOptions = {
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+  body?: unknown;
+  locale: string;
+  /** Jeton explicite (connexion) ; sinon lu dans le cookie. */
+  token?: string | null;
+  /** false : ne pas envoyer l'institution active. */
+  withOrganization?: boolean;
+};
+
+/** Appel de l'API depuis le serveur Next.js : le jeton ne quitte jamais le serveur. */
+export async function api<T>(path: string, opts: ApiOptions): Promise<T> {
+  const jar = await cookies();
+  const token = opts.token === undefined ? jar.get(TOKEN_COOKIE)?.value : opts.token;
+  const org = opts.withOrganization === false ? undefined : jar.get(ORG_COOKIE)?.value;
+
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Accept-Language": opts.locale,
+    "X-Request-Id": crypto.randomUUID(),
+  };
+  if (opts.body !== undefined) headers["Content-Type"] = "application/json";
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (org) headers["X-Organization-Id"] = org;
+
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      method: opts.method ?? "GET",
+      headers,
+      body: opts.body === undefined ? undefined : JSON.stringify(opts.body),
+      cache: "no-store",
+    });
+  } catch {
+    throw new ApiError(503, "api_unreachable", "API unreachable");
+  }
+
+  if (res.status === 204) return undefined as T;
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = json?.error ?? {};
+    throw new ApiError(res.status, e.code ?? "server_error", e.message ?? res.statusText, e.errors ?? {}, e.request_id);
+  }
+  return json as T;
+}

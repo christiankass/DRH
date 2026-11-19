@@ -1,0 +1,73 @@
+/**
+ * Menu de l'application. Chaque entrée déclare son module du cahier des charges, le lot qui
+ * la livre et la permission requise (l'API reste juge en dernier ressort).
+ * Les libellés sont des clés de traduction : nav.items.<key>.
+ */
+export type NavItem = {
+  key: string;
+  href: string;
+  module?: string;
+  lot: string;
+  permission?: string;
+  available?: boolean;
+};
+
+export type NavGroup = { key: string; items: NavItem[] };
+
+export const navigation: NavGroup[] = [
+  {
+    key: "overview",
+    items: [{ key: "dashboard", href: "/", lot: "L01", available: true }],
+  },
+  {
+    key: "self",
+    items: [
+      { key: "me", href: "/me", lot: "L01", available: true },
+      { key: "my_requests", href: "/my-requests", module: "M08", lot: "L06" },
+      { key: "my_attendance", href: "/my-attendance", module: "M07", lot: "L05" },
+      { key: "my_payslips", href: "/my-payslips", module: "M09", lot: "L08" },
+    ],
+  },
+  {
+    key: "hr",
+    items: [
+      { key: "employees", href: "/employees", module: "M03", lot: "L03", permission: "employees.view" },
+      { key: "recruitment", href: "/recruitment", module: "M04", lot: "L09", permission: "recruitment.view" },
+      { key: "contracts", href: "/contracts", module: "M05", lot: "L04", permission: "contracts.view" },
+      { key: "careers", href: "/careers", module: "M06", lot: "L04", permission: "careers.view" },
+      { key: "attendance", href: "/attendance", module: "M07", lot: "L05", permission: "attendance.view" },
+      { key: "leave", href: "/leave", module: "M08", lot: "L06", permission: "leave.view" },
+      { key: "training", href: "/training", module: "M11", lot: "L10", permission: "training.view" },
+      { key: "performance", href: "/performance", module: "M12", lot: "L11", permission: "performance.view" },
+      { key: "missions", href: "/missions", module: "M13", lot: "L12", permission: "missions.view" },
+      { key: "discipline", href: "/discipline", module: "M14", lot: "L11", permission: "discipline.view" },
+      { key: "exits", href: "/exits", module: "M15", lot: "L12", permission: "exits.view" },
+      { key: "documents", href: "/documents", module: "M16", lot: "L03", permission: "documents.view" },
+    ],
+  },
+  {
+    key: "payroll",
+    items: [
+      { key: "payroll", href: "/payroll", module: "M09", lot: "L07", permission: "payroll.view" },
+      { key: "benefits", href: "/benefits", module: "M10", lot: "L07", permission: "benefits.view" },
+    ],
+  },
+  {
+    key: "steering",
+    items: [{ key: "reports", href: "/reports", module: "M17", lot: "L13", permission: "reports.view" }],
+  },
+  {
+    key: "admin",
+    items: [
+      { key: "organization", href: "/organization", module: "M02", lot: "L02", permission: "organizations.view" },
+      { key: "users", href: "/users", module: "M01", lot: "L02", permission: "users.view" },
+      { key: "settings", href: "/settings", module: "M01", lot: "L02", permission: "settings.manage" },
+      { key: "audit", href: "/audit", module: "M18", lot: "L14", permission: "audit.view" },
+    ],
+  },
+];
+
+/** Entrée de menu correspondant à un segment d'URL (pages « module à venir »). */
+export function findNavItem(slug: string): NavItem | undefined {
+  return navigation.flatMap((g) => g.items).find((i) => i.href === `/${slug}`);
+}

@@ -1,0 +1,95 @@
+{
+  "app": {
+    "name": "SIGRH",
+    "tagline": "Integrated human resources management system",
+    "skip_to_content": "Skip to content"
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Access your workspace with your institutional account.",
+    "email": "Email address",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "idle": "Your session expired after a period of inactivity. Please sign in again.",
+    "expired": "Your session has expired. Please sign in again.",
+    "logged_out": "You have been signed out.",
+    "unreachable": "The service is temporarily unavailable. Please try again in a moment."
+  },
+  "header": {
+    "organization": "Institution",
+    "switch_organization": "Switch institution",
+    "language": "Language",
+    "logout": "Sign out",
+    "menu": "Menu"
+  },
+  "locales": { "fr": "Français", "en": "English" },
+  "nav": {
+    "groups": {
+      "overview": "Overview",
+      "self": "My space",
+      "hr": "HR management",
+      "payroll": "Payroll",
+      "steering": "Steering",
+      "admin": "Administration"
+    },
+    "items": {
+      "dashboard": "Dashboard",
+      "me": "My account",
+      "my_requests": "My requests",
+      "my_attendance": "My attendance",
+      "my_payslips": "My payslips",
+      "employees": "Staff",
+      "recruitment": "Recruitment",
+      "contracts": "Contracts and statuses",
+      "careers": "Careers",
+      "attendance": "Attendance and time",
+      "leave": "Leave and permissions",
+      "training": "Training",
+      "performance": "Performance reviews",
+      "missions": "Missions",
+      "discipline": "Discipline and awards",
+      "exits": "Retirement and exit",
+      "documents": "Documents",
+      "payroll": "Payroll",
+      "benefits": "Benefits",
+      "reports": "Dashboards and reports",
+      "organization": "Institutions and org chart",
+      "users": "Users and roles",
+      "settings": "Settings",
+      "audit": "Audit and synchronisation"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome, {name}",
+    "active_organization": "Active institution: {organization}",
+    "roadmap_title": "Module progress",
+    "roadmap_intro": "The technical foundation (lot L01) is in place. The following modules will open lot by lot.",
+    "available": "Available",
+    "planned": "Planned for lot {lot}"
+  },
+  "me": {
+    "title": "My account",
+    "email": "Email address",
+    "display_name": "Display name",
+    "preferred_language": "Preferred language",
+    "preferred_language_help": "Used for the interface, your notifications and your documents.",
+    "save": "Save",
+    "saved": "Preference saved.",
+    "organizations": "My institutions",
+    "default": "default",
+    "permissions": "My permissions in the active institution",
+    "no_permissions": "No permission granted in this institution."
+  },
+  "coming_soon": {
+    "title": "Coming soon",
+    "body": "The {module} module will be delivered in lot {lot}. The foundation (authentication, institutions, languages) is ready for it.",
+    "back": "Back to the dashboard"
+  },
+  "errors": {
+    "generic": "Something went wrong. Reference: {reference}",
+    "forbidden": "You do not have access to this page.",
+    "not_found": "Page not found."
+  }
+}
