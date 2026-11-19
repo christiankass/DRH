@@ -7,6 +7,9 @@ use Laravel\Sanctum\Sanctum;
 
 return [
 
+    // API par jetons uniquement : pas de route /sanctum/csrf-cookie.
+    'routes' => false,
+
     /*
     |--------------------------------------------------------------------------
     | Stateful Domains
