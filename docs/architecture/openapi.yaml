@@ -1,0 +1,259 @@
+openapi: 3.1.0
+info:
+  title: SIGRH API
+  version: 1.0.0-l01
+  description: |
+    API du Système Intégré de Gestion des Ressources Humaines (lot L01 : socle technique,
+    authentification, multi-organisations, langues). Integrated HR management API (lot L01).
+    Toutes les réponses et erreurs sont traduites en français et en anglais (Accept-Language).
+servers:
+  - url: /api/v1
+tags:
+  - name: system
+  - name: auth
+  - name: me
+  - name: organizations
+components:
+  securitySchemes:
+    bearer:
+      type: http
+      scheme: bearer
+      description: Jeton Sanctum obtenu par POST /auth/login.
+  parameters:
+    OrganizationId:
+      name: X-Organization-Id
+      in: header
+      required: false
+      description: Institution active. Défaut : institution par défaut du compte.
+      schema: { type: string, format: uuid }
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      schema: { type: string, enum: [fr, en] }
+  schemas:
+    I18nText:
+      type: object
+      properties:
+        fr: { type: string }
+        en: { type: string }
+      additionalProperties: false
+      example: { fr: Institut National de Santé Publique, en: National Institute of Public Health }
+    User:
+      type: object
+      required: [id, email, display_name, locale, is_platform_admin]
+      properties:
+        id: { type: string, format: uuid }
+        email: { type: string, format: email }
+        display_name: { type: string }
+        locale: { type: string, enum: [fr, en] }
+        is_platform_admin: { type: boolean }
+    OrganizationSummary:
+      type: object
+      required: [id, code, acronym, name, name_display]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        acronym: { type: string }
+        name: { $ref: '#/components/schemas/I18nText' }
+        name_display: { type: string }
+        is_default: { type: boolean }
+    Organization:
+      allOf:
+        - $ref: '#/components/schemas/OrganizationSummary'
+        - type: object
+          properties:
+            organization_type: { type: string }
+            default_locale: { type: string, enum: [fr, en] }
+            default_currency: { type: string, example: CDF }
+            timezone: { type: string, example: Africa/Kinshasa }
+            status: { type: string, enum: [onboarding, active, suspended, archived] }
+            parent_organization_id: { type: [string, 'null'], format: uuid }
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, request_id]
+          properties:
+            code: { type: string, example: validation_failed }
+            message: { type: string, example: Les données envoyées sont invalides. }
+            errors:
+              type: object
+              additionalProperties: { type: array, items: { type: string } }
+            request_id: { type: string }
+  responses:
+    Unauthenticated:
+      description: Jeton absent, expiré ou révoqué (code unauthenticated).
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Permission ou institution refusée (forbidden, organization_forbidden, organization_required).
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Ressource absente ou appartenant à une autre institution.
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    ValidationFailed:
+      description: Données invalides (validation_failed).
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+security:
+  - bearer: []
+paths:
+  /health:
+    get:
+      tags: [system]
+      summary: État de l'API et de la base
+      security: []
+      responses:
+        '200':
+          description: Service disponible
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: { type: string, example: ok }
+                  database: { type: string, example: ok }
+        '503': { description: Base de données indisponible }
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Connexion
+      security: []
+      parameters: [{ $ref: '#/components/parameters/AcceptLanguage' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+                device_name: { type: string, maxLength: 100 }
+      responses:
+        '200':
+          description: Jeton émis
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      token: { type: string }
+                      token_type: { type: string, example: Bearer }
+                      expires_at: { type: [string, 'null'], format: date-time }
+                      user: { $ref: '#/components/schemas/User' }
+                      organizations:
+                        type: array
+                        items: { $ref: '#/components/schemas/OrganizationSummary' }
+        '401':
+          description: Identifiants invalides (invalid_credentials)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '403':
+          description: Compte verrouillé, désactivé, ou second facteur requis (account_locked, account_disabled, mfa_required)
+          content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+        '429': { description: Trop de tentatives (too_many_requests) }
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Déconnexion (révoque le jeton courant)
+      responses:
+        '204': { description: Jeton révoqué }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+  /auth/me:
+    get:
+      tags: [auth]
+      summary: Compte courant, institution active et permissions
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Contexte de l'utilisateur
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      user: { $ref: '#/components/schemas/User' }
+                      organization: { $ref: '#/components/schemas/OrganizationSummary' }
+                      organizations:
+                        type: array
+                        items: { $ref: '#/components/schemas/OrganizationSummary' }
+                      permissions:
+                        type: array
+                        items: { type: string }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /me/locale:
+    put:
+      tags: [me]
+      summary: Changer la langue préférée
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [locale]
+              properties:
+                locale: { type: string, enum: [fr, en] }
+      responses:
+        '200':
+          description: Préférence enregistrée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/User' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '422': { $ref: '#/components/responses/ValidationFailed' }
+  /organizations:
+    get:
+      tags: [organizations]
+      summary: Institutions accessibles au compte
+      parameters: [{ $ref: '#/components/parameters/AcceptLanguage' }]
+      responses:
+        '200':
+          description: Liste
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/OrganizationSummary' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+  /organizations/{id}:
+    get:
+      tags: [organizations]
+      summary: Détail d'une institution (permission organizations.view)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+      responses:
+        '200':
+          description: Institution
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data: { $ref: '#/components/schemas/Organization' }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
