@@ -4,10 +4,8 @@ namespace App\Modules\Identity\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Modules\Core\Audit\AuditLogger;
 use App\Modules\Core\Exceptions\ApiException;
 use App\Modules\Core\I18n\I18nText;
-use App\Modules\Core\Tenancy\TenantContext;
 use App\Modules\Identity\Services\MfaService;
 use App\Modules\Identity\Services\PasswordService;
 use App\Modules\Identity\Services\RoleAssignmentService;
@@ -27,11 +25,6 @@ use Illuminate\Validation\Rule;
  */
 class UserController extends Controller
 {
-    public function __construct(
-        private readonly TenantContext $tenant,
-        private readonly AuditLogger $audit,
-    ) {}
-
     public function index(Request $request): JsonResponse
     {
         $this->authorize('users.view');
@@ -51,7 +44,7 @@ class UserController extends Controller
                 ? $q->where('uo.status', 'suspended')
                 : $q->where('users.status', $status)->where('uo.status', 'active'))
             ->when($filters['role_id'] ?? null, fn ($q, $roleId) => $q->whereExists(fn ($e) => $e->from('user_role_assignments as f')
-                ->whereColumn('f.user_id', 'users.id')->where('f.organization_id', $this->tenant->organizationId())->where('f.role_id', $roleId)))
+                ->whereColumn('f.user_id', 'users.id')->where('f.organization_id', $this->tenant()->organizationId())->where('f.role_id', $roleId)))
             ->orderBy('users.display_name');
 
         $page = $query->paginate($filters['per_page'] ?? 25);
@@ -94,7 +87,7 @@ class UserController extends Controller
             ...RoleAssignmentService::rules('assignments'),
         ]);
         $email = mb_strtolower(trim($data['email']));
-        $organizationId = $this->tenant->organizationId();
+        $organizationId = $this->tenant()->organizationId();
 
         $existing = DB::selectOne('select id from app_find_user_for_login(?)', [$email]);
         if ($existing && DB::table('user_organizations')->where('user_id', $existing->id)->exists()) {
@@ -113,7 +106,7 @@ class UserController extends Controller
             }
             DB::table('user_organizations')->insert([
                 'organization_id' => $organizationId, 'user_id' => $userId,
-                'is_default' => ! $existing, 'granted_by' => $this->tenant->userId(),
+                'is_default' => ! $existing, 'granted_by' => $this->tenant()->userId(),
             ]);
             $user = User::findOrFail($userId);
             $assignments->replace(request()->user(), $user, $data['assignments'] ?? []);
@@ -124,7 +117,7 @@ class UserController extends Controller
         if (! $existing) {
             $passwords->sendInvitation($user, $this->organizationName());
         }
-        $this->audit->log($existing ? 'user_attached' : 'user_invited', 'users', $user->id, newValues: ['email' => $email]);
+        $this->audit()->log($existing ? 'user_attached' : 'user_invited', 'users', $user->id, newValues: ['email' => $email]);
 
         return response()->json(['data' => [
             ...$this->present($this->findMember($user->id), $this->assignmentsFor([$user->id])[$user->id] ?? []),
@@ -146,9 +139,9 @@ class UserController extends Controller
         if (isset($data['membership_status'])) {
             $this->forbidSelf($user);
             DB::table('user_organizations')
-                ->where('organization_id', $this->tenant->organizationId())->where('user_id', $user->id)
+                ->where('organization_id', $this->tenant()->organizationId())->where('user_id', $user->id)
                 ->update(['status' => $data['membership_status'], 'updated_at' => now()]);
-            $this->audit->log('membership_'.$data['membership_status'], 'users', $user->id, sensitive: true);
+            $this->audit()->log('membership_'.$data['membership_status'], 'users', $user->id, sensitive: true);
         }
         $user->forceFill(array_intersect_key($data, array_flip(['display_name', 'locale'])))->save();
 
@@ -162,7 +155,7 @@ class UserController extends Controller
         $user = $this->findMember($id);
         if ($user->status === 'locked') {
             $user->forceFill(['status' => 'active', 'failed_login_count' => 0])->save();
-            $this->audit->log('user_unlocked', 'users', $user->id, sensitive: true);
+            $this->audit()->log('user_unlocked', 'users', $user->id, sensitive: true);
         }
 
         return $this->show($user->id);
@@ -209,7 +202,7 @@ class UserController extends Controller
     {
         return User::query()
             ->join('user_organizations as uo', fn ($j) => $j->on('uo.user_id', '=', 'users.id')
-                ->where('uo.organization_id', '=', $this->tenant->organizationId()))
+                ->where('uo.organization_id', '=', $this->tenant()->organizationId()))
             ->select('users.*', 'uo.status as membership_status', 'uo.valid_from as member_since', 'uo.employee_id');
     }
 
@@ -224,7 +217,7 @@ class UserController extends Controller
 
     private function forbidSelf(User $user): void
     {
-        if ($user->id === $this->tenant->userId()) {
+        if ($user->id === $this->tenant()->userId()) {
             throw ApiException::make('self_modification_forbidden', 403);
         }
     }
@@ -238,7 +231,7 @@ class UserController extends Controller
 
         return DB::table('user_role_assignments as a')
             ->join('roles as r', 'r.id', '=', 'a.role_id')
-            ->where('a.organization_id', $this->tenant->organizationId())
+            ->where('a.organization_id', $this->tenant()->organizationId())
             ->whereIn('a.user_id', $userIds)
             ->orderBy('r.code')
             ->get(['a.id', 'a.user_id', 'a.role_id', 'r.code', 'r.name', 'a.scope_type', 'a.scope_id', 'a.valid_from', 'a.valid_to'])

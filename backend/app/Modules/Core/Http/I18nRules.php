@@ -11,6 +11,10 @@ final class I18nRules
     /** @return array<string, list<string>> */
     public static function for(string $field, bool $required = true, int $max = 255, bool $sometimes = false): array
     {
+        // Modification partielle : le libellé absent de la requête n'est pas validé.
+        if ($sometimes && ! request()->has($field)) {
+            return [$field => ['sometimes']];
+        }
         $presence = $sometimes ? ['sometimes'] : [];
         if (! $required) {
             return [

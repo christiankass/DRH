@@ -3,6 +3,7 @@
 namespace App\Modules\Identity\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Modules\Identity\Http\Requests\LoginRequest;
 use App\Modules\Identity\Http\Resources\MembershipResource;
 use App\Modules\Identity\Http\Resources\UserResource;
@@ -12,19 +13,18 @@ use App\Modules\Identity\Services\PermissionResolver;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
-    public function __construct(private readonly AuthenticationService $auth) {}
-
     /**
      * Étape 1 : e-mail et mot de passe. Renvoie soit le jeton d'accès, soit, pour un compte
      * protégé par la vérification en deux étapes, { mfa_required: true, challenge_token }.
      */
-    public function login(LoginRequest $request): JsonResponse
+    public function login(LoginRequest $request, AuthenticationService $auth): JsonResponse
     {
-        $result = $this->auth->login(
+        $result = $auth->login(
             $request->string('email')->toString(),
             $request->string('password')->toString(),
             $request->string('device_name')->toString() ?: 'web',
@@ -42,14 +42,14 @@ class AuthController extends Controller
     }
 
     /** Étape 2 : code à 6 chiffres de l'application d'authentification, ou code de secours. */
-    public function verifyMfa(Request $request): JsonResponse
+    public function verifyMfa(Request $request, AuthenticationService $auth): JsonResponse
     {
         $data = $request->validate([
             'challenge_token' => ['required', 'string', 'max:2000'],
             'code' => ['required', 'string', 'max:20'],
         ]);
 
-        return $this->session($this->auth->verifyMfa($data['challenge_token'], $data['code']));
+        return $this->session($auth->verifyMfa($data['challenge_token'], $data['code']));
     }
 
     /** Mot de passe oublié : réponse identique, que le compte existe ou non. */
@@ -83,9 +83,9 @@ class AuthController extends Controller
         return response()->json(['data' => ['message' => __('api.auth.password_reset_done')]]);
     }
 
-    public function logout(Request $request): Response
+    public function logout(Request $request, AuthenticationService $auth): Response
     {
-        $this->auth->logout($request->user());
+        $auth->logout($request->user());
 
         return response()->noContent();
     }
@@ -107,7 +107,7 @@ class AuthController extends Controller
         ]]);
     }
 
-    /** @param array{user: \App\Models\User, token: string, expires_at: \Illuminate\Support\Carbon} $result */
+    /** @param array{user: User, token: string, expires_at: Carbon} $result */
     private function session(array $result): JsonResponse
     {
         $memberships = collect(DB::select('select * from app_current_user_memberships()'))

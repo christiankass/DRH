@@ -3,11 +3,9 @@
 namespace App\Modules\Identity\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Core\Audit\AuditLogger;
 use App\Modules\Core\Exceptions\ApiException;
 use App\Modules\Core\Http\I18nRules;
 use App\Modules\Core\I18n\I18nText;
-use App\Modules\Core\Tenancy\TenantContext;
 use App\Modules\Identity\Models\Role;
 use App\Modules\Identity\Permissions;
 use App\Modules\Identity\Services\PermissionResolver;
@@ -27,20 +25,15 @@ use Illuminate\Validation\Rule;
  */
 class RoleController extends Controller
 {
-    public function __construct(
-        private readonly TenantContext $tenant,
-        private readonly AuditLogger $audit,
-    ) {}
-
     public function index(): JsonResponse
     {
         $this->authorizeView();
         $roles = Role::query()
-            ->where(fn ($q) => $q->whereNull('organization_id')->orWhere('organization_id', $this->tenant->organizationId()))
+            ->where(fn ($q) => $q->whereNull('organization_id')->orWhere('organization_id', $this->tenant()->organizationId()))
             ->with('permissions:id,code')
             ->orderByRaw('organization_id is null')->orderBy('code')
             ->get();
-        $counts = DB::table('user_role_assignments')->where('organization_id', $this->tenant->organizationId())
+        $counts = DB::table('user_role_assignments')->where('organization_id', $this->tenant()->organizationId())
             ->groupBy('role_id')->selectRaw('role_id, count(*) as n')->pluck('n', 'role_id');
 
         return response()->json(['data' => $roles->map(fn (Role $r) => $this->present($r, (int) ($counts[$r->id] ?? 0)))]);
@@ -70,10 +63,15 @@ class RoleController extends Controller
             $codes = $this->find($data['copy_from'])->permissions->pluck('code')->all();
         }
         $guard->assertCanGrant($request->user(), $codes);
+        $taken = DB::table('roles')->where('code', $data['code'])
+            ->where(fn ($q) => $q->whereNull('organization_id')->orWhere('organization_id', $this->tenant()->organizationId()))->exists();
+        if ($taken) {
+            throw ApiException::make('duplicate_code', 409, ['code' => [__('api.errors.duplicate_code')]]);
+        }
 
         $role = DB::transaction(function () use ($data, $codes) {
             $role = Role::create([
-                'organization_id' => $this->tenant->organizationId(),
+                'organization_id' => $this->tenant()->organizationId(),
                 'code' => $data['code'],
                 'name' => I18nRules::clean($data['name']),
                 'scope_level' => 'organization',
@@ -83,7 +81,7 @@ class RoleController extends Controller
 
             return $role;
         });
-        $this->audit->log('role_created', 'roles', $role->id, sensitive: true, newValues: ['permissions' => $codes]);
+        $this->audit()->log('role_created', 'roles', $role->id, sensitive: true, newValues: ['permissions' => $codes]);
 
         return response()->json(['data' => $this->present($role->fresh('permissions'), 0)], 201);
     }
@@ -113,7 +111,7 @@ class RoleController extends Controller
             }
         });
         $resolver->flush();
-        $this->audit->log('role_updated', 'roles', $role->id, sensitive: true, newValues: $data);
+        $this->audit()->log('role_updated', 'roles', $role->id, sensitive: true, newValues: $data);
 
         return $this->show($role->id);
     }
@@ -126,7 +124,7 @@ class RoleController extends Controller
             throw ApiException::make('role_in_use', 409);
         }
         $role->delete();
-        $this->audit->log('role_deleted', 'roles', $role->id, sensitive: true);
+        $this->audit()->log('role_deleted', 'roles', $role->id, sensitive: true);
 
         return response()->noContent();
     }
@@ -158,7 +156,7 @@ class RoleController extends Controller
         }
 
         return Role::query()->with('permissions:id,code')
-            ->where(fn ($q) => $q->whereNull('organization_id')->orWhere('organization_id', $this->tenant->organizationId()))
+            ->where(fn ($q) => $q->whereNull('organization_id')->orWhere('organization_id', $this->tenant()->organizationId()))
             ->findOrFail($id);
     }
 
@@ -181,7 +179,7 @@ class RoleController extends Controller
 
     private function assignmentCount(Role $role): int
     {
-        return DB::table('user_role_assignments')->where('organization_id', $this->tenant->organizationId())->where('role_id', $role->id)->count();
+        return DB::table('user_role_assignments')->where('organization_id', $this->tenant()->organizationId())->where('role_id', $role->id)->count();
     }
 
     private function present(Role $role, int $assignments): array

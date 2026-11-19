@@ -3,10 +3,8 @@
 namespace App\Modules\Organization\Http\Controllers;
 
 use App\Http\Controllers\Controller;
-use App\Modules\Core\Audit\AuditLogger;
 use App\Modules\Core\Exceptions\ApiException;
 use App\Modules\Core\Http\I18nRules;
-use App\Modules\Core\Tenancy\TenantContext;
 use App\Modules\Organization\Http\Resources\OrganizationResource;
 use App\Modules\Organization\Models\Organization;
 use Illuminate\Http\JsonResponse;
@@ -22,12 +20,10 @@ class PlatformOrganizationController extends Controller
 {
     public const TYPES = ['ministry', 'directorate', 'institute', 'emergency_center', 'provincial_division', 'hospital', 'program', 'project', 'other'];
 
-    public function __construct(private readonly TenantContext $tenant, private readonly AuditLogger $audit) {}
-
     public function index(Request $request): JsonResponse
     {
         $this->guard($request);
-        $items = $this->tenant->asPlatformAdmin(fn () => Organization::query()->orderBy('code')->get());
+        $items = $this->tenant()->asPlatformAdmin(fn () => Organization::query()->orderBy('code')->get());
 
         return response()->json(['data' => OrganizationResource::collection($items)]);
     }
@@ -36,8 +32,8 @@ class PlatformOrganizationController extends Controller
     {
         $this->guard($request);
         $data = $this->validated($request, null);
-        $organization = $this->tenant->asPlatformAdmin(fn () => Organization::create($data));
-        $this->audit->log('organization_created', 'organizations', $organization->id, sensitive: true, organizationId: $organization->id, newValues: ['code' => $organization->code]);
+        $organization = $this->tenant()->asPlatformAdmin(fn () => Organization::create($data));
+        $this->audit()->log('organization_created', 'organizations', $organization->id, sensitive: true, organizationId: $organization->id, newValues: ['code' => $organization->code]);
 
         return response()->json(['data' => new OrganizationResource($organization)], 201);
     }
@@ -48,13 +44,13 @@ class PlatformOrganizationController extends Controller
         if (! Str::isUuid($id)) {
             throw ApiException::make('not_found', 404);
         }
-        $organization = $this->tenant->asPlatformAdmin(function () use ($request, $id) {
+        $organization = $this->tenant()->asPlatformAdmin(function () use ($request, $id) {
             $organization = Organization::findOrFail($id);
             $organization->fill($this->validated($request, $organization))->save();
 
             return $organization;
         });
-        $this->audit->log('organization_updated', 'organizations', $organization->id, sensitive: true, organizationId: $organization->id, newValues: $request->all());
+        $this->audit()->log('organization_updated', 'organizations', $organization->id, sensitive: true, organizationId: $organization->id, newValues: $request->all());
 
         return response()->json(['data' => new OrganizationResource($organization)]);
     }
@@ -70,7 +66,7 @@ class PlatformOrganizationController extends Controller
     {
         $creating = $organization === null;
         $req = $creating ? 'required' : 'sometimes';
-        $data = $this->tenant->asPlatformAdmin(fn () => $request->validate([
+        $data = $this->tenant()->asPlatformAdmin(fn () => $request->validate([
             'code' => [$req, 'string', 'max:30', 'regex:/^[A-Za-z0-9_.-]+$/', Rule::unique('organizations', 'code')->ignore($organization?->id)],
             'acronym' => [$req, 'string', 'max:30'],
             ...I18nRules::for('name', sometimes: ! $creating),

@@ -2,13 +2,14 @@
 
 namespace Tests;
 
+use App\Modules\Identity\Services\Totp;
+use Database\Seeders\PermissionSeeder;
 use Illuminate\Database\Connection;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
-use App\Modules\Identity\Services\Totp;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 
 /**
@@ -29,6 +30,10 @@ abstract class TestCase extends BaseTestCase
             RateLimiter::clear($limiter);
         }
         $this->app['cache']->store()->clear();
+        // TRUNCATE organizations ... CASCADE vide aussi les rôles modèles nationaux : on les recrée.
+        if (! $this->owner()->table('roles')->whereNull('organization_id')->exists()) {
+            $this->artisan('db:seed', ['--class' => PermissionSeeder::class, '--database' => 'pgsql_owner', '--force' => true]);
+        }
     }
 
     protected function tearDown(): void

@@ -20,7 +20,6 @@ class PasswordTest extends TestCase
         Notification::fake();
     }
 
-
     public function test_forgot_password_is_identical_for_unknown_accounts(): void
     {
         $known = $this->postJson('/api/v1/auth/password/forgot', ['email' => 'inconnu@insp.test'], ['Accept-Language' => 'en'])
