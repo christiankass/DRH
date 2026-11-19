@@ -28,9 +28,10 @@ frontend/src/
 │   │       ├── page.tsx               tableau de bord
 │   │       ├── me/page.tsx            portail agent : mon espace
 │   │       └── [module]/page.tsx      modules à venir (page d'attente traduite)
-│   └── api/auth/{login,logout}/route.ts, api/organization/route.ts   BFF : cookies
+
 ├── components/                        Sidebar, OrgSwitcher, LocaleSwitcher, ComingSoon...
 ├── i18n/                              routing.ts, request.ts, navigation.ts
+├── lib/actions.ts                     actions serveur : connexion, déconnexion, institution, langue
 ├── lib/api.ts                         client serveur de l'API Laravel
 ├── lib/session.ts                     lecture des cookies, utilisateur courant
 ├── lib/navigation.ts                  définition du menu (modules, permissions requises)
@@ -59,7 +60,7 @@ traduite qui indique le lot prévu.
 
 ## 4. Sessions et sécurité
 
-1. `POST /fr/login` (action) -> gestionnaire `api/auth/login` -> `POST /api/v1/auth/login`.
+1. Formulaire de connexion -> action serveur `login` -> `POST /api/v1/auth/login`.
 2. Le jeton est posé dans le cookie `sigrh_token` (`httpOnly`, `Secure` en production,
    `SameSite=Lax`, durée alignée sur Sanctum). L'institution active est dans `sigrh_org`.
 3. `lib/api.ts` ajoute à chaque appel `Authorization: Bearer`, `X-Organization-Id`,
@@ -74,6 +75,7 @@ traduite qui indique le lot prévu.
 
 - `messages/fr.json` et `messages/en.json` ont exactement les mêmes clés (vérifié par
   `npm run i18n:check` dans la CI).
+- Les messages d'erreur de l'API arrivent déjà traduits (`Accept-Language` = langue de l'URL).
 - Les libellés métier (`i18n_text`) arrivent de l'API déjà résolus (`name_display`) ; les
   écrans d'administration éditent les deux langues côte à côte.
 - Dates, nombres et montants : `Intl` avec la langue de l'URL et le fuseau de l'institution

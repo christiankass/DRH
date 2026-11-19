@@ -15,7 +15,7 @@ class DemoSeeder extends Seeder
     public function run(): void
     {
         $db = DB::connection($this->command?->option('database') ?? null);
-        $password = Hash::make(env('DEMO_PASSWORD', 'Sigrh-Demo-2026!'));
+        $password = Hash::make(env('DEMO_PASSWORD') ?: 'Sigrh-Demo-2026!');
 
         $orgs = [
             'INSP' => ['id' => '0193a000-0000-7000-8000-00000000000a', 'type' => 'institute',
@@ -43,8 +43,8 @@ class DemoSeeder extends Seeder
         foreach ($users as $u) {
             $db->table('users')->upsert([[
                 'id' => $u['id'], 'email' => $u['email'], 'display_name' => $u['display_name'],
-                'password_hash' => $password, 'is_platform_admin' => $u['admin'], 'status' => 'active', 'locale' => 'fr',
-            ]], ['id'], ['password_hash', 'status']);
+                'password_hash' => $password, 'is_platform_admin' => $u['admin'], 'status' => 'active', 'locale' => 'fr', 'failed_login_count' => 0,
+            ]], ['id'], ['password_hash', 'status', 'failed_login_count']);
             foreach ($u['orgs'] as $i => $code) {
                 $orgId = $orgs[$code]['id'];
                 $db->table('user_organizations')->upsert([[

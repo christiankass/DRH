@@ -58,7 +58,8 @@ documentées.
 ## 3. Authentification et institution
 
 1. `POST /auth/login` renvoie un jeton et la liste des institutions du compte.
-2. Le client envoie `X-Organization-Id` choisi parmi ces institutions. Un identifiant hors
+2. Le client envoie `X-Organization-Id` choisi parmi ces institutions. Sans en-tête,
+   l'institution par défaut du compte (sinon la première) est utilisée. Un identifiant hors
    liste donne `403 organization_forbidden`.
 3. Toutes les données renvoyées sont filtrées par cette institution, par l'application
    **et** par PostgreSQL (RLS).
@@ -86,7 +87,7 @@ Format unique, message dans la langue de la requête :
 | 401 | `invalid_credentials` | Email ou mot de passe incorrect (message identique dans les deux cas) |
 | 403 | `forbidden` | Permission manquante |
 | 403 | `organization_forbidden` | Institution non autorisée pour ce compte |
-| 403 | `organization_required` | Compte rattaché à plusieurs institutions sans institution par défaut ni en-tête |
+| 403 | `organization_required` | Route métier appelée par un compte sans aucune institution active (ex. administrateur national sans rattachement ni en-tête) |
 | 403 | `justification_required` | Accès national sans `X-Access-Justification` |
 | 403 | `account_locked` / `account_disabled` | Compte verrouillé (trop d'échecs) ou désactivé |
 | 403 | `mfa_required` | Second facteur exigé pour ce compte |
@@ -125,7 +126,8 @@ idempotency_conflict`. Les pointages Edge sont en plus dédupliqués par leur UU
 | GET | `/auth/me` | Compte, institution active, institutions disponibles, permissions | authentifié |
 | PUT | `/me/locale` | Change la langue préférée (`fr`/`en`) | authentifié |
 | GET | `/organizations` | Institutions accessibles au compte | authentifié |
-| GET | `/organizations/{id}` | Détail d'une institution accessible | `organizations.view` |
+| GET | `/organizations/{id}` | Détail de l'institution active (une autre institution : `404`) | `organizations.view` |
+| GET | `/sites` | Sites de l'institution active, paginés | `organizations.view` |
 
 ### `POST /auth/login`
 

@@ -1,0 +1,43 @@
+# Architecture applicative SIGRH
+
+Étapes 5 à 7 du cahier des charges (§14), après la conception de la base de données
+([docs/database](../database/README.md)).
+
+| Document | Contenu |
+|---|---|
+| [01-backend-laravel.md](01-backend-laravel.md) | Monolithe modulaire Laravel : modules, contexte multi-organisations et RLS, Sanctum, permissions, modèles, jobs, langues |
+| [02-frontend-nextjs.md](02-frontend-nextjs.md) | Next.js : arborescence, navigation par espace, sessions, langues, composants |
+| [03-specification-api.md](03-specification-api.md) | Conventions REST, erreurs, pagination, idempotence, endpoints livrés et catalogue cible |
+| [openapi.yaml](openapi.yaml) | Contrat OpenAPI 3.1 des endpoints livrés |
+
+## Vue d'ensemble
+
+```mermaid
+flowchart LR
+    B[Navigateur] -->|HTTPS, cookie httpOnly| N[Next.js<br/>/fr /en]
+    N -->|Bearer + X-Organization-Id<br/>+ Accept-Language| L[API Laravel /api/v1]
+    L -->|rôle sigrh_api<br/>app.user_id, app.organization_ids| P[(PostgreSQL<br/>RLS forcée)]
+    L --> R[(Redis<br/>cache, files)]
+    L --> M[(MinIO<br/>documents)]
+    W[Workers Laravel] --> P
+    W --> R
+    E[Serveurs Edge] -->|POST /edge/sync idempotent| L
+```
+
+## Lot L01 livré
+
+- Migrations Laravel qui exécutent le MPD SQL tel quel (`database/schema/*.sql`), plus
+  `12_application.sql` (fonction d'amorçage des rattachements, droits par défaut).
+- Connexion Sanctum avec historique, verrouillage, limitation de débit, audit.
+- Contexte d'institution poussé dans PostgreSQL à chaque requête ; accès national tracé.
+- Permissions du catalogue, rôles modèles nationaux, `Gate::before`.
+- Réponses, erreurs et validations en français et en anglais.
+- Interface Next.js : connexion, tableau de bord, mon compte, changement d'institution et de
+  langue, menu complet des 18 modules (pages « à venir » pour les lots suivants).
+- 27 tests backend sur PostgreSQL réel avec RLS, CI GitHub Actions, Docker Compose.
+
+## Reste à faire dans le lot L01
+
+- Second facteur TOTP (les comptes `mfa_enabled` sont aujourd'hui refusés à la connexion).
+- Réinitialisation du mot de passe par e-mail (FR/EN).
+- Administration des utilisateurs et rôles (écrans M01), prévue avec le lot L02.

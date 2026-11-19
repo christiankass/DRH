@@ -106,14 +106,14 @@ sequenceDiagram
   (RLS). Deux fonctions `SECURITY DEFINER`, déjà dans le schéma ou ajoutées par
   `12_laravel.sql`, couvrent ce moment : `app_find_user_for_login(email)` pour la connexion et
   `app_user_memberships(user_id)` pour la liste des institutions d'un compte. Le jeton Sanctum
-  positionne `app.user_id` avant le chargement du compte, ce qui suffit à la politique
+  positionne `app.user_id` avant le chargement du compte (modèle `PersonalAccessToken`), ce qui suffit à la politique
   `users_read` (`id = app_current_user_id()`).
 - **Choix de l'institution.** En-tête `X-Organization-Id` ; à défaut, l'institution
-  `is_default` du compte, sinon la seule institution du compte. Un identifiant hors des
+  `is_default` du compte, sinon la première par code. Un identifiant hors des
   rattachements actifs donne `403 organization_forbidden`.
-- **Administration nationale.** `app.platform_admin = on` uniquement pour un compte
-  `is_platform_admin` **et** sur les routes d'administration nationale
-  (middleware `organization:platform`). Un administrateur national qui consulte une
+- **Administration nationale.** `app.platform_admin = on` n'est activé que ponctuellement,
+  par `TenantContext::asPlatformAdmin()` (vérification d'existence d'une institution, routes
+  d'administration nationale à venir), jamais pour toute une requête métier. Un administrateur national qui consulte une
   institution dont il n'est pas membre doit fournir `X-Access-Justification` ; l'accès est
   tracé dans `audit_logs` (`cross_org_access`), comme l'exige RG014.
 - **Défense en profondeur côté Eloquent.** Le trait `BelongsToOrganization` ajoute une portée

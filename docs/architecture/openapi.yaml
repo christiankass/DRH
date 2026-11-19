@@ -24,7 +24,7 @@ components:
       name: X-Organization-Id
       in: header
       required: false
-      description: Institution active. Défaut : institution par défaut du compte.
+      description: "Institution active. Défaut : institution par défaut du compte."
       schema: { type: string, format: uuid }
     AcceptLanguage:
       name: Accept-Language
@@ -257,3 +257,36 @@ paths:
         '401': { $ref: '#/components/responses/Unauthenticated' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /sites:
+    get:
+      tags: [organizations]
+      summary: Sites de l'institution active (permission organizations.view)
+      parameters:
+        - $ref: '#/components/parameters/OrganizationId'
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - { name: page, in: query, schema: { type: integer, minimum: 1 } }
+        - { name: per_page, in: query, schema: { type: integer, minimum: 1, maximum: 100 } }
+      responses:
+        '200':
+          description: Liste paginée
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string, format: uuid }
+                        code: { type: string }
+                        name: { $ref: '#/components/schemas/I18nText' }
+                        name_display: { type: string }
+                        site_type: { type: string }
+                        city: { type: [string, 'null'] }
+                        is_active: { type: boolean }
+                  meta: { type: object }
+                  links: { type: object }
+        '401': { $ref: '#/components/responses/Unauthenticated' }
+        '403': { $ref: '#/components/responses/Forbidden' }

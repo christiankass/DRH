@@ -5,6 +5,8 @@ import { api, ApiError } from "./api";
 import { TOKEN_COOKIE } from "./cookies";
 import type { Me } from "./types";
 
+export { can } from "./session-utils";
+
 export type SessionResult = { status: "ok"; me: Me } | { status: "anonymous" } | { status: "error"; error: ApiError };
 
 /** Utilisateur courant, institution active et permissions (un appel par rendu). */
@@ -28,7 +30,3 @@ export const getSession = cache(async (locale: string): Promise<SessionResult> =
     return { status: "error", error: e };
   }
 });
-
-export function can(me: Me, permission?: string): boolean {
-  return !permission || me.user.is_platform_admin || me.permissions.includes(permission);
-}
