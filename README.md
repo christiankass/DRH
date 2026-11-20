@@ -10,7 +10,7 @@ is bilingual (French and English).*
 ## Pile technique
 
 Next.js + TypeScript (interface), Laravel (API et règles métier), PostgreSQL (données, RLS),
-Redis (cache, files), MinIO/S3 (documents), Docker. Hébergement hybride : Cloud central et
+Redis (cache, files), stockage S3 (documents ; SeaweedFS en développement), Docker. Hébergement hybride : Cloud central et
 serveurs locaux (Edge) pour la collecte des pointages hors connexion.
 
 ## État
@@ -31,6 +31,7 @@ docker compose run --rm api php artisan key:generate --show   # copier la valeur
 docker compose up -d --build
 docker compose exec api php artisan migrate --database=pgsql_owner --force
 docker compose exec api php artisan db:seed --database=pgsql_owner --force
+docker compose exec storage sh -c 'echo "s3.bucket.create -name sigrh-documents" | weed shell'
 ```
 
 Interface : http://localhost:3000 · API : http://localhost:8000/api/v1/health
