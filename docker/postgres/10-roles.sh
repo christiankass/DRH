@@ -10,4 +10,7 @@ CREATE ROLE sigrh_app NOLOGIN;
 CREATE ROLE sigrh_api LOGIN PASSWORD '${SIGRH_API_PASSWORD}' IN ROLE sigrh_app;
 CREATE EXTENSION IF NOT EXISTS btree_gist;
 CREATE EXTENSION IF NOT EXISTS citext;
+-- Les fonctions SECURITY DEFINER fixent app.platform_admin (SET dans la définition) :
+-- PostgreSQL 15+ exige ce droit pour un propriétaire non super-utilisateur.
+GRANT SET ON PARAMETER app.platform_admin TO sigrh_owner;
 SQL
