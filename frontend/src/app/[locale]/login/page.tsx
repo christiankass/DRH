@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleLinks } from "@/components/LocaleSwitcher";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { LoginForm } from "./LoginForm";
 import styles from "./login.module.css";
 
@@ -35,6 +36,7 @@ export default async function LoginPage({
         <nav className={styles.locales} aria-label="Language">
           <LocaleLinks current={locale} path="/login" />
         </nav>
+        <div className={styles.locales}><ThemeSwitcher /></div>
       </div>
     </main>
   );

@@ -12,7 +12,7 @@ navigation. Le frontend se trouve dans [`frontend/`](../../frontend).
 | Appels API | Uniquement depuis le serveur Next.js (composants serveur, actions serveur, gestionnaires de routes) | Le jeton Sanctum reste dans un cookie `httpOnly` ; le navigateur ne parle qu'à Next.js. |
 | État serveur | Rendu serveur + `revalidatePath` ; TanStack Query pour les écrans très interactifs (plannings, saisie de paie) au besoin | Pas de magasin global côté client. |
 | Formulaires | Actions serveur + validation `zod` partagée, messages traduits ; les erreurs de champ de l'API (`errors`) sont affichées telles quelles | Double validation : Next.js pour le confort, Laravel pour la règle. |
-| Style | CSS Modules et variables CSS (thème clair/sombre), composants maison accessibles | Pas de dépendance lourde ; contraste et navigation clavier (WCAG 2.1 AA). |
+| Style | CSS Modules et variables CSS ; thème clair par défaut, sombre ou « système » au choix (cookie `sigrh_theme`, attribut `data-theme` sur `<html>`), composants maison accessibles | Pas de dépendance lourde ; contraste et navigation clavier (WCAG 2.1 AA). |
 | Responsive | Mise en page fluide, menu repliable sous 960 px | Ordinateur, tablette et smartphone (§9). |
 
 ## 2. Arborescence

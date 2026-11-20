@@ -14,3 +14,10 @@ export const cookieOptions = {
   sameSite: "lax" as const,
   path: "/",
 };
+
+/** Thème de l'interface choisi par l'utilisateur (clair par défaut). */
+export const THEME_COOKIE = "sigrh_theme";
+export const THEMES = ["light", "dark", "system"] as const;
+export type Theme = (typeof THEMES)[number];
+export const DEFAULT_THEME: Theme = "light";
+export const isTheme = (v: unknown): v is Theme => (THEMES as readonly unknown[]).includes(v);

@@ -450,5 +450,12 @@
     "chart_date": "Organigramme au",
     "chart_show": "Afficher",
     "chart_empty": "Aucune unité en vigueur à cette date."
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "system_hint": "Suivre le réglage de l'appareil"
   }
 }

@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { LocaleLinks } from "@/components/LocaleSwitcher";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import styles from "@/app/[locale]/login/login.module.css";
 
 /** Cadre des pages publiques (connexion, mot de passe oublié, réinitialisation). */
@@ -18,6 +19,7 @@ export async function PublicCard({ locale, path, title, subtitle, children }: {
         <nav className={styles.locales} aria-label="Language">
           <LocaleLinks current={locale} path={path} />
         </nav>
+        <div className={styles.locales}><ThemeSwitcher /></div>
       </div>
     </main>
   );
