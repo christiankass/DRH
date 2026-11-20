@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/LocaleSwitcher";
 import { OrgSwitcher } from "@/components/OrgSwitcher";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { Sidebar } from "@/components/Sidebar";
 import styles from "@/components/shell.module.css";
 import { logout } from "@/lib/actions";
@@ -50,6 +51,7 @@ export default async function AppLayout({
           <div className={styles.headerRight}>
             <span className="muted">{me.user.display_name}</span>
             <LocaleSwitcher current={locale} />
+            <ThemeSwitcher />
             <form action={logout.bind(null, locale)}>
               <button className="button secondary" type="submit">{t("header.logout")}</button>
             </form>

@@ -10,13 +10,38 @@
   --danger: #b42318;
   --danger-bg: #fdecea;
   --success: #1a7f37;
+  --warning: #8a4b00;
+  --warning-bg: #fff4e5;
   --radius: 10px;
   --sidebar: 264px;
   color-scheme: light;
 }
 
+/*
+ * Thème : attribut data-theme sur <html>, choisi par l'utilisateur (cookie sigrh_theme).
+ *   light (défaut) : thème clair ci-dessus ;
+ *   dark           : thème sombre ;
+ *   system         : suit le réglage du système d'exploitation.
+ */
+:root[data-theme="dark"] {
+  --bg: #11161d;
+  --surface: #18202a;
+  --text: #e6ebf1;
+  --muted: #9aa6b4;
+  --border: #2a3542;
+  --primary: #5aa2ec;
+  --primary-contrast: #0b1420;
+  --accent-bg: #1c2b3d;
+  --danger: #f97066;
+  --danger-bg: #3a1d1b;
+  --success: #4ac26b;
+  --warning: #f5b86b;
+  --warning-bg: #3a2a12;
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root[data-theme="system"] {
     --bg: #11161d;
     --surface: #18202a;
     --text: #e6ebf1;
@@ -28,6 +53,8 @@
     --danger: #f97066;
     --danger-bg: #3a1d1b;
     --success: #4ac26b;
+    --warning: #f5b86b;
+    --warning-bg: #3a2a12;
     color-scheme: dark;
   }
 }
@@ -101,11 +128,9 @@ label.inline { display: inline-flex; align-items: center; font-weight: 400; marg
 .button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
 .button.small { min-height: 32px; padding: 0 0.7rem; font-size: 0.9rem; }
 .alert.success { color: var(--success); }
-.alert.warning { background: #fff4e5; color: #8a4b00; }
-@media (prefers-color-scheme: dark) { .alert.warning { background: #3a2a12; color: #f5b86b; } }
-.badge.warn { color: #8a4b00; background: #fff4e5; }
+.alert.warning { background: var(--warning-bg); color: var(--warning); }
+.badge.warn { color: var(--warning); background: var(--warning-bg); }
 .badge.danger { color: var(--danger); background: var(--danger-bg); }
-@media (prefers-color-scheme: dark) { .badge.warn { color: #f5b86b; background: #3a2a12; } }
 
 .toolbar { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin: 0 0 1rem; }
 .toolbar .field { margin: 0; min-width: 180px; }
@@ -139,3 +164,7 @@ ul.tree li { margin: 0.35rem 0; }
 .qr { background: #fff; padding: 0.75rem; border-radius: 8px; width: max-content; }
 .qr svg { display: block; width: 200px; height: 200px; }
 code.secret { word-break: break-all; font-size: 1rem; }
+
+/* Sélecteur de thème (clair / sombre / système) */
+.theme-switcher { display: flex; gap: 0.25rem; margin: 0; padding: 0; border: 0; align-items: center; }
+.theme-switcher legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }

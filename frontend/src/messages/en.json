@@ -450,5 +450,12 @@
     "chart_date": "Org chart as of",
     "chart_show": "Show",
     "chart_empty": "No unit in force at this date."
+  },
+  "theme": {
+    "label": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "system_hint": "Follow the device setting"
   }
 }
