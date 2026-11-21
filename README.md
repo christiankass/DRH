@@ -24,14 +24,19 @@ serveurs locaux (Edge) pour la collecte des pointages hors connexion.
 
 ## Démarrage rapide (Docker)
 
+**Windows :** installer Docker Desktop, puis double-cliquer sur `demarrer.bat` à la racine du dépôt.
+Le script prépare la configuration, démarre tout et ouvre l'interface. Arrêt : `arreter.bat`.
+Guide pas à pas (français et anglais) : [docs/docker/README.md](docs/docker/README.md).
+
+*Windows: install Docker Desktop, then double-click `demarrer.bat`. Step-by-step guide (French and
+English): [docs/docker/README.md](docs/docker/README.md).*
+
+Autres systèmes :
+
 ```bash
-cp .env.docker.example .env        # renseigner les mots de passe
-cp backend/.env.example backend/.env
-docker compose run --rm api php artisan key:generate --show   # copier la valeur dans APP_KEY de backend/.env
-docker compose up -d --build
-docker compose exec api php artisan migrate --database=pgsql_owner --force
-docker compose exec api php artisan db:seed --database=pgsql_owner --force
-docker compose exec storage sh -c 'echo "s3.bucket.create -name sigrh-documents" | weed shell'
+cp .env.docker.example .env           # renseigner les mots de passe
+cp backend/.env.example backend/.env  # renseigner APP_KEY
+docker compose up -d --build          # migrations, données et stockage sont préparés au démarrage
 ```
 
 Interface : http://localhost:3000 · API : http://localhost:8000/api/v1/health
