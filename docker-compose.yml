@@ -13,9 +13,10 @@
 # Les ports de l'hôte se changent dans .env (SIGRH_WEB_PORT, SIGRH_API_PORT, SIGRH_DB_PORT,
 # SIGRH_REDIS_PORT, SIGRH_S3_PORT) quand ils sont déjà pris sur le poste.
 
+# L'image est construite une seule fois (service api) ; setup et worker la réutilisent.
 x-backend: &backend
-  build: { context: ., dockerfile: backend/Dockerfile }
   image: sigrh-api:local
+  pull_policy: never
   env_file: backend/.env
   environment: &backend-env
     APP_URL: http://localhost:${SIGRH_API_PORT:-8000}
@@ -79,6 +80,7 @@ services:
       S3_ACCESS_KEY: ${S3_ACCESS_KEY:?définir S3_ACCESS_KEY}
       S3_SECRET_KEY: ${S3_SECRET_KEY:?définir S3_SECRET_KEY}
     volumes: [storage:/data]
+    stop_grace_period: 30s
     ports: ["${SIGRH_S3_PORT:-9000}:9000"]
     restart: unless-stopped
 
@@ -110,6 +112,8 @@ services:
 
   api:
     <<: *backend
+    build: { context: ., dockerfile: backend/Dockerfile }
+    pull_policy: build
     environment:
       <<: *backend-env
       PHP_CLI_SERVER_WORKERS: "4"
