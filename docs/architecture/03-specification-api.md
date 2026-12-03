@@ -261,6 +261,19 @@ Corps `{ "locale": "en" }` (valeurs `fr`, `en`). Réponse `200` avec l'utilisate
 | CRUD | `/reference-values` | Listes de valeurs bilingues (`domain`) ; lecture pour tout membre de l'institution | `settings.manage` |
 | GET/PUT | `/settings`, `/settings/{key}` | Paramètres versionnés de l'institution (âge de retraite, tolérances...) | `settings.manage` |
 
+### 7.5 Contrats et carrières (L04)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/contract-types` | Types de contrats (durée déterminée ou non, statutaire) | `contracts.view` / `contracts.manage` |
+| GET/POST | `/contracts` | Contrats (`employee_id`, `status`, `contract_type_id`, `expiring` selon le paramètre `contracts.expiry_warning_days`) ; création en brouillon, fin obligatoire si le type est à durée déterminée | `contracts.view` / `contracts.manage` |
+| GET/PATCH/DELETE | `/contracts/{id}` | Fiche ; modification et suppression seulement en brouillon (409 `locked`) | idem |
+| POST | `/contracts/{id}/{submit,approve,suspend,resume,end,terminate,cancel}` | Cycle de vie (transitions contrôlées, 409 `invalid_transition`) ; la validation clôt le contrat renouvelé la veille et refuse les chevauchements (409 `period_overlap`) | `contracts.manage`, `careers.approve` pour `approve` |
+| POST | `/contracts/{id}/renew` | Renouvellement : nouveau contrat en brouillon chaîné au précédent | `contracts.manage` |
+| CRUD | `/career-events` | Actes de carrière (nomination, promotion, avancement d'échelon, mutation, détachement, suspension, réintégration...) en brouillon | `careers.view` / `careers.manage` |
+| POST | `/career-events/{id}/{submit,approve,reject,cancel}` | Circuit de validation ; la validation applique l'acte (affectation ou grade clos la veille et nouvelle période ouverte, statut de l'agent pour suspension et réintégration) | `careers.manage`, `careers.approve` |
+| GET | `/employees/{id}/career`, `/me/career` | Situation courante et historique (affectations, grades, contrats, actes) | `careers.view` / compte rattaché |
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

@@ -487,6 +487,13 @@
       "settings": {
         "parameters": "Settings",
         "reference-values": "Value lists"
+      },
+      "contracts": {
+        "list": "Contracts",
+        "types": "Contract types and statuses"
+      },
+      "careers": {
+        "events": "Career decisions"
       }
     },
     "intro": {
@@ -495,6 +502,13 @@
       },
       "settings": {
         "reference-values": "Bilingual value lists used in forms (administrative situations, identity documents, sanction types...). National values are shared and cannot be changed here."
+      },
+      "contracts": {
+        "list": "Contracts and appointment decisions: drafted, submitted, approved by an authority, then ended or renewed. An approved contract is never deleted.",
+        "types": "Employment types of the institution (civil servant, contract staff, consultant...). No official status is imposed."
+      },
+      "careers": {
+        "events": "Appointments, promotions, step advancements, transfers and secondments. Once approved, the decision is applied: the previous assignment or grade ends the day before and the history is kept."
       }
     },
     "add": {
@@ -503,6 +517,13 @@
       },
       "settings": {
         "reference-values": "Add a value"
+      },
+      "contracts": {
+        "list": "Record a contract",
+        "types": "Add a contract type"
+      },
+      "careers": {
+        "events": "Record a career decision"
       }
     },
     "fields": {
@@ -524,11 +545,36 @@
       "position_id": "Position",
       "job_grade_id": "Grade",
       "start_date": "Start",
-      "end_date": "End"
+      "end_date": "End",
+      "employee_id": "Employee",
+      "employee": "Employee",
+      "contract_type_id": "Contract type",
+      "reference_number": "Reference",
+      "probation_end_date": "End of probation",
+      "weekly_hours": "Hours per week",
+      "has_end_date": "Has an end date",
+      "is_statutory": "Civil service status",
+      "termination_reason": "Reason for termination",
+      "event_type": "Type of decision",
+      "effective_date": "Effective date",
+      "to_department_id": "New unit",
+      "to_position_id": "New position",
+      "to_site_id": "New site",
+      "to_supervisor_employee_id": "New line manager",
+      "to_job_grade_id": "New grade",
+      "to_step": "Step",
+      "decision_reference": "Decision reference",
+      "decision_date": "Decision date",
+      "decision_authority": "Signing authority",
+      "comment": "Comment",
+      "expiring": "Ending soon"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
-      "is_required_for_employee": "Records without this document appear in the \"missing documents\" alerts."
+      "is_required_for_employee": "Records without this document appear in the \"missing documents\" alerts.",
+      "is_statutory": "Civil servant (appointment decision rather than a contract).",
+      "to_department_id": "Required for a transfer, assignment, appointment or secondment.",
+      "to_job_grade_id": "For a promotion or grade change. A step advancement adds one step to the current grade."
     },
     "options": {
       "document_category": {
@@ -566,11 +612,46 @@
         "active": "Active",
         "archived": "Archived",
         "superseded": "Superseded",
-        "draft": "Draft"
+        "draft": "Draft",
+        "pending_approval": "Awaiting approval",
+        "suspended": "Suspended",
+        "ended": "Ended",
+        "terminated": "Terminated",
+        "cancelled": "Cancelled",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "applied": "Applied",
+        "planned": "Planned"
+      },
+      "career_event_type": {
+        "nomination": "Appointment",
+        "promotion": "Promotion",
+        "step_advancement": "Step advancement",
+        "grade_change": "Grade change",
+        "function_change": "Change of function",
+        "assignment": "Assignment",
+        "transfer": "Transfer",
+        "secondment": "Secondment",
+        "suspension": "Suspension",
+        "reinstatement": "Reinstatement",
+        "contract_renewal": "Contract renewal",
+        "other": "Other",
+        "hiring": "Hiring",
+        "exit": "Exit"
       }
     },
     "actions": {
-      "placeholder": "Action"
+      "placeholder": "Action",
+      "submit": "Submit for approval",
+      "approve": "Approve",
+      "approve_apply": "Approve and apply",
+      "renew": "Renew",
+      "suspend": "Suspend",
+      "resume": "Resume",
+      "end": "End",
+      "terminate": "Terminate the contract",
+      "cancel": "Cancel",
+      "reject": "Reject"
     }
   },
   "settings": {
@@ -741,7 +822,8 @@
       "assignment": "Initial assignment and grade",
       "contacts": "Contact details",
       "documents": "Documents",
-      "history": "Status history"
+      "history": "Status history",
+      "career": "Career"
     },
     "sections": "Record sections",
     "created": "Record created.",
@@ -770,5 +852,14 @@
     "sensitive": "Personal data",
     "sensitive_hidden": "Restricted to authorised people.",
     "no_file": "No staff record is linked to your account in this institution. Please contact the HR department."
+  },
+  "career": {
+    "title": "Career",
+    "assignments": "Successive assignments",
+    "grades": "Grades and steps",
+    "events": "Career decisions",
+    "interim": "acting",
+    "new_contract": "Manage contracts",
+    "new_event": "Record a career decision"
   }
 }

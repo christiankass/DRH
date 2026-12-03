@@ -29,7 +29,9 @@ export async function ResourceItemPage({ locale, module, resource, id, query = {
   const refs = await loadRefOptions([...def.fields, ...(def.actions ?? []).flatMap((a) => a.fields ?? [])], locale);
   const refLabels = Object.fromEntries(Object.values(refs).flatMap((o) => (o ?? []).map((x) => [x.value, x.label])));
   const display = item[`${def.label}_display`] ?? item[def.label] ?? item.code ?? item.reference_number;
-  const title = typeof display === "object" && display ? Object.values(display as object).join(" / ") : String(display ?? "");
+  const labelCol = def.columns.find((c) => c.key === def.label && c.kind === "badge");
+  const title = labelCol && typeof display === "string" ? t(`res.options.${labelCol.options}.${display}`)
+    : typeof display === "object" && display ? Object.values(display as object).join(" / ") : String(display ?? "");
   const manage = can(session.me, def.manage);
   const locked = item.is_national === true || item.editable === false;
   const editable = manage && def.editable !== false && !locked;

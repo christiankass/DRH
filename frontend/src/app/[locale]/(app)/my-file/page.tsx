@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DocumentTable, type DocumentRow } from "@/components/DocumentTable";
+import { CareerSection } from "@/components/CareerSection";
 import { EmployeeIdentity } from "@/components/EmployeeIdentity";
 import { api } from "@/lib/api";
 import type { EmployeeDetail } from "@/lib/employees";
@@ -38,6 +39,7 @@ export default async function MyFilePage({ params }: { params: Promise<{ locale:
               ))}
             </ul>
           </section>
+          <CareerSection employeeId={e.id} locale={locale} self />
           <section>
             <h2>{t("employees.section.documents")}</h2>
             <DocumentTable docs={docs.data} locale={locale} self showEmployee={false} />

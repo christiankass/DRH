@@ -487,6 +487,13 @@
       "settings": {
         "parameters": "Paramètres",
         "reference-values": "Listes de valeurs"
+      },
+      "contracts": {
+        "list": "Contrats",
+        "types": "Types de contrat et statuts"
+      },
+      "careers": {
+        "events": "Actes de carrière"
       }
     },
     "intro": {
@@ -495,6 +502,13 @@
       },
       "settings": {
         "reference-values": "Listes de valeurs bilingues utilisées dans les formulaires (situations administratives, pièces d'identité, types de sanction...). Les valeurs nationales sont communes et non modifiables ici."
+      },
+      "contracts": {
+        "list": "Contrats et actes d'engagement : saisis en brouillon, soumis, validés par une autorité, puis terminés ou renouvelés. Un contrat validé n'est jamais supprimé.",
+        "types": "Types d'engagement de l'institution (statutaire, contractuel, consultant...). Aucun statut officiel n'est imposé."
+      },
+      "careers": {
+        "events": "Nominations, promotions, avancements, mutations et détachements. Une fois validé, l'acte est appliqué : l'affectation ou le grade précédent est clos la veille et l'historique est conservé."
       }
     },
     "add": {
@@ -503,6 +517,13 @@
       },
       "settings": {
         "reference-values": "Ajouter une valeur"
+      },
+      "contracts": {
+        "list": "Saisir un contrat",
+        "types": "Ajouter un type de contrat"
+      },
+      "careers": {
+        "events": "Saisir un acte de carrière"
       }
     },
     "fields": {
@@ -524,11 +545,36 @@
       "position_id": "Poste",
       "job_grade_id": "Grade",
       "start_date": "Début",
-      "end_date": "Fin"
+      "end_date": "Fin",
+      "employee_id": "Agent",
+      "employee": "Agent",
+      "contract_type_id": "Type de contrat",
+      "reference_number": "Référence",
+      "probation_end_date": "Fin de période d'essai",
+      "weekly_hours": "Heures par semaine",
+      "has_end_date": "Avec date de fin",
+      "is_statutory": "Statutaire",
+      "termination_reason": "Motif de la rupture",
+      "event_type": "Nature de l'acte",
+      "effective_date": "Date d'effet",
+      "to_department_id": "Nouvelle unité",
+      "to_position_id": "Nouveau poste",
+      "to_site_id": "Nouveau site",
+      "to_supervisor_employee_id": "Nouveau supérieur",
+      "to_job_grade_id": "Nouveau grade",
+      "to_step": "Échelon",
+      "decision_reference": "Référence de la décision",
+      "decision_date": "Date de la décision",
+      "decision_authority": "Autorité signataire",
+      "comment": "Commentaire",
+      "expiring": "Fin prochaine"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
-      "is_required_for_employee": "Les dossiers sans cette pièce apparaissent dans les alertes « pièces manquantes »."
+      "is_required_for_employee": "Les dossiers sans cette pièce apparaissent dans les alertes « pièces manquantes ».",
+      "is_statutory": "Agent sous statut de la fonction publique (acte de nomination plutôt que contrat).",
+      "to_department_id": "Obligatoire pour une mutation, une affectation, une nomination ou un détachement.",
+      "to_job_grade_id": "Pour une promotion ou un changement de grade. Un avancement d'échelon ajoute un échelon au grade actuel."
     },
     "options": {
       "document_category": {
@@ -566,11 +612,46 @@
         "active": "Actif",
         "archived": "Archivé",
         "superseded": "Remplacé",
-        "draft": "Brouillon"
+        "draft": "Brouillon",
+        "pending_approval": "En attente de validation",
+        "suspended": "Suspendu",
+        "ended": "Terminé",
+        "terminated": "Rompu",
+        "cancelled": "Annulé",
+        "approved": "Validé",
+        "rejected": "Rejeté",
+        "applied": "Appliqué",
+        "planned": "Prévu"
+      },
+      "career_event_type": {
+        "nomination": "Nomination",
+        "promotion": "Promotion",
+        "step_advancement": "Avancement d'échelon",
+        "grade_change": "Changement de grade",
+        "function_change": "Changement de fonction",
+        "assignment": "Affectation",
+        "transfer": "Mutation",
+        "secondment": "Détachement",
+        "suspension": "Suspension",
+        "reinstatement": "Réintégration",
+        "contract_renewal": "Renouvellement de contrat",
+        "other": "Autre",
+        "hiring": "Engagement",
+        "exit": "Départ"
       }
     },
     "actions": {
-      "placeholder": "Action"
+      "placeholder": "Action",
+      "submit": "Soumettre pour validation",
+      "approve": "Valider",
+      "approve_apply": "Valider et appliquer",
+      "renew": "Renouveler",
+      "suspend": "Suspendre",
+      "resume": "Reprendre",
+      "end": "Mettre fin",
+      "terminate": "Rompre le contrat",
+      "cancel": "Annuler",
+      "reject": "Rejeter"
     }
   },
   "settings": {
@@ -741,7 +822,8 @@
       "assignment": "Affectation et grade initiaux",
       "contacts": "Coordonnées",
       "documents": "Documents",
-      "history": "Historique des statuts"
+      "history": "Historique des statuts",
+      "career": "Carrière"
     },
     "sections": "Sections du dossier",
     "created": "Dossier créé.",
@@ -770,5 +852,14 @@
     "sensitive": "Données personnelles",
     "sensitive_hidden": "Réservées aux personnes habilitées.",
     "no_file": "Aucun dossier agent n'est rattaché à votre compte dans cette institution. Contactez le service RH."
+  },
+  "career": {
+    "title": "Carrière",
+    "assignments": "Affectations successives",
+    "grades": "Grades et échelons",
+    "events": "Actes de carrière",
+    "interim": "intérim",
+    "new_contract": "Gérer les contrats",
+    "new_event": "Saisir un acte de carrière"
   }
 }

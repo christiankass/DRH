@@ -1,5 +1,9 @@
 <?php
 
+use App\Modules\Career\Http\Controllers\CareerEventController;
+use App\Modules\Career\Http\Controllers\CareerHistoryController;
+use App\Modules\Career\Http\Controllers\ContractController;
+use App\Modules\Career\Http\Controllers\ContractTypeController;
 use App\Modules\Core\Http\HealthController;
 use App\Modules\Identity\Http\Controllers\Admin\RoleController;
 use App\Modules\Identity\Http\Controllers\Admin\UserController;
@@ -113,6 +117,22 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('documents/{document}/versions', [DocumentController::class, 'newVersion'])->name('documents.version');
         Route::post('documents/{document}/archive', [DocumentController::class, 'archive'])->name('documents.archive');
         Route::get('documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
+
+        // M05 Contrats et statuts
+        Route::apiResource('contract-types', ContractTypeController::class)->parameters(['contract-types' => 'id']);
+        Route::post('contracts/{id}/renew', [ContractController::class, 'renew'])->name('contracts.renew');
+        Route::post('contracts/{id}/{action}', [ContractController::class, 'action'])
+            ->whereIn('action', ['submit', 'approve', 'suspend', 'resume', 'end', 'terminate', 'cancel'])->name('contracts.action');
+        Route::apiResource('contracts', ContractController::class)->parameters(['contracts' => 'id']);
+
+        // M06 Carrières
+        Route::post('career-events/{id}/submit', [CareerEventController::class, 'submit'])->name('career-events.submit');
+        Route::post('career-events/{id}/approve', [CareerEventController::class, 'approve'])->name('career-events.approve');
+        Route::post('career-events/{id}/reject', [CareerEventController::class, 'reject'])->name('career-events.reject');
+        Route::post('career-events/{id}/cancel', [CareerEventController::class, 'cancel'])->name('career-events.cancel');
+        Route::apiResource('career-events', CareerEventController::class)->parameters(['career-events' => 'id']);
+        Route::get('employees/{employee}/career', [CareerHistoryController::class, 'show'])->whereUuid('employee')->name('employees.career');
+        Route::get('me/career', [CareerHistoryController::class, 'mine'])->name('me.career');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

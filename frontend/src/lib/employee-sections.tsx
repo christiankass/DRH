@@ -1,4 +1,6 @@
+import { CareerSection } from "@/components/CareerSection";
 import type { EmployeeDetail } from "./employees";
+import { can } from "./session-utils";
 import type { Me } from "./types";
 
 /**
@@ -11,4 +13,12 @@ export type EmployeeSection = {
   render: (ctx: { employee: EmployeeDetail; locale: string; me: Me }) => Promise<React.ReactNode>;
 };
 
-export const employeeSections: EmployeeSection[] = [];
+export const employeeSections: EmployeeSection[] = [
+  {
+    key: "career",
+    permission: "employees.view",
+    render: async ({ employee, locale, me }) => (
+      <CareerSection employeeId={employee.id} locale={locale} withContracts={can(me, "contracts.view")} withEvents={can(me, "careers.view")} />
+    ),
+  },
+];

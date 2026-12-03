@@ -35,8 +35,8 @@ export const navigation: NavGroup[] = [
     items: [
       { key: "employees", href: "/employees", module: "M03", lot: "L03", permission: "employees.view", available: true },
       { key: "recruitment", href: "/recruitment", module: "M04", lot: "L09", permission: "recruitment.view" },
-      { key: "contracts", href: "/contracts", module: "M05", lot: "L04", permission: "contracts.view" },
-      { key: "careers", href: "/careers", module: "M06", lot: "L04", permission: "careers.view" },
+      { key: "contracts", href: "/contracts", module: "M05", lot: "L04", permission: "contracts.view", available: true },
+      { key: "careers", href: "/careers", module: "M06", lot: "L04", permission: "careers.view", available: true },
       { key: "attendance", href: "/attendance", module: "M07", lot: "L05", permission: "attendance.view" },
       { key: "leave", href: "/leave", module: "M08", lot: "L06", permission: "leave.view" },
       { key: "training", href: "/training", module: "M11", lot: "L10", permission: "training.view" },
