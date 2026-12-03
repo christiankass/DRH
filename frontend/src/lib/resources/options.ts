@@ -17,6 +17,7 @@ const SOURCES: Record<string, string> = {
   "document-types": "/document-types?per_page=500",
   "contract-types": "/contract-types?per_page=500",
   "work-schedules": "/work-schedules?per_page=500",
+  "work-shifts": "/work-shifts?per_page=500",
   teams: "/teams?per_page=500",
   "leave-types": "/leave-types?per_page=500",
   "salary-grids": "/salary-grids?per_page=500",
@@ -37,6 +38,10 @@ const SOURCES: Record<string, string> = {
 function labelOf(source: OptionSource, r: Row): string {
   if (source === "employees") return `${r.employee_number} · ${r.full_name}`;
   if (source === "provinces" || source === "currencies") return String(r.name_display ?? r.code);
+  if (source === "work-shifts") {
+    const schedule = r.work_schedule as { code?: string } | null;
+    return `${schedule?.code ?? ""} · ${r.code} (${r.start_time}–${r.end_time})`;
+  }
   const name = r.name_display ?? r.title_display ?? r.label_display ?? r.title ?? r.reference ?? r.code;
   return r.code && r.code !== name ? `${r.code} · ${name}` : String(name);
 }

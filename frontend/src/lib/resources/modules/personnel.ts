@@ -3,7 +3,7 @@ import type { ModuleDef } from "../types";
 export const DOCUMENT_CATEGORIES = ["identity", "education", "contract", "decision", "payroll", "mission", "attendance", "discipline", "training", "recruitment", "other"] as const;
 export const CONFIDENTIALITY = ["public", "internal", "confidential", "restricted"] as const;
 export const REFERENCE_DOMAINS = ["administrative_situation", "id_document_type", "marital_status", "relationship", "sanction_type", "award_type",
-  "exit_reason", "mission_expense_type", "training_domain", "benefit_type"] as const;
+  "exit_reason", "mission_expense_type", "training_domain", "benefit_type", "absence_reason", "overtime_type"] as const;
 
 /** Lot L03 : documents (M16) et paramètres (M01). Les dossiers agents ont leurs propres écrans. */
 export const personnelModules: ModuleDef[] = [

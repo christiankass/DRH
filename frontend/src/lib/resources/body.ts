@@ -23,7 +23,8 @@ export function fieldValue(f: FieldDef, form: FormData, creating: boolean): unkn
     }
     case "datetime": {
       const v = str(form, f.name);
-      return v === null ? null : new Date(v).toISOString();
+      // Heure locale sans fuseau : l'API l'interprète dans le fuseau de l'institution.
+      return v;
     }
     case "file":
       return undefined;

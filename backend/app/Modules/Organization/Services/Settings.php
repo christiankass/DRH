@@ -22,6 +22,7 @@ class Settings
         'attendance.default_start_time' => ['type' => 'time', 'module' => 'M07'],
         'attendance.default_end_time' => ['type' => 'time', 'module' => 'M07'],
         'attendance.duplicate_window_seconds' => ['type' => 'integer', 'module' => 'M07'],
+        'attendance.web_check_in' => ['type' => 'boolean', 'module' => 'M07'],
         'leave.count_saturday' => ['type' => 'boolean', 'module' => 'M08'],
         'leave.max_carry_over_days' => ['type' => 'decimal', 'module' => 'M08'],
         'payroll.variation_alert_percent' => ['type' => 'decimal', 'module' => 'M09'],

@@ -274,6 +274,30 @@ Corps `{ "locale": "en" }` (valeurs `fr`, `en`). Réponse `200` avec l'utilisate
 | POST | `/career-events/{id}/{submit,approve,reject,cancel}` | Circuit de validation ; la validation applique l'acte (affectation ou grade clos la veille et nouvelle période ouverte, statut de l'agent pour suspension et réintégration) | `careers.manage`, `careers.approve` |
 | GET | `/employees/{id}/career`, `/me/career` | Situation courante et historique (affectations, grades, contrats, actes) | `careers.view` / compte rattaché |
 
+### 7.6 Temps et présences (L05)
+
+Les heures envoyées sans fuseau (`2026-11-04T08:00`, formulaires) sont interprétées dans le fuseau de l'institution (`organizations.timezone`) ; les horodatages sont renvoyés avec leur décalage.
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/work-schedules`, `/work-shifts`, `/employee-schedules` | Régimes horaires (modèle hebdomadaire `pattern_mon`…`pattern_sun` = code du poste), postes, régime de référence de chaque agent | `attendance.view` / `attendance.manage` |
+| CRUD | `/shift-assignments` | Planning nominatif (gardes, permanences, mobilisations) ; chevauchements refusés (409 `period_overlap`) | idem |
+| CRUD | `/teams`, `/team-members`, `/public-holidays` | Équipes, membres et disponibilité ; jours fériés (nationaux en lecture seule) | idem |
+| CRUD | `/attendance-devices`, `/device-enrollments` | Pointeuses et identifiants des agents dans les terminaux (aucune donnée biométrique) | idem |
+| GET/POST | `/attendance-events` | Pointages bruts (`employee_id`, `from`, `to`, `validation_status`, `capture_method`) ; saisie manuelle avec `justification` obligatoire. Ni modification ni suppression (405) | `attendance.view` / `attendance.adjust` |
+| POST | `/attendance-events/import` | Import CSV (`employee_number` ou `external_user_ref`, `event_type`, `occurred_at`) ; identifiants dérivés de chaque ligne : un fichier réimporté ne crée pas de doublon | `attendance.adjust` |
+| POST | `/attendance-events/{id}/match`, `/attendance-events/{id}/adjust` | Rattachement d'un pointage non identifié (une seule fois) ; demande de correction d'un pointage | `attendance.adjust` |
+| CRUD | `/attendance-adjustments` | Corrections (ajout, annulation, changement d'heure ou de type, excuse) | `attendance.view` / `attendance.adjust` |
+| POST | `/attendance-adjustments/{id}/{approve,reject,cancel}` | Décision par une autre personne que le demandeur (403 `same_requester`) ; la validation recalcule la journée | `attendance.adjust` |
+| GET | `/attendance-summaries`, `/attendance-summaries/{id}` | Journées calculées (`from`, `to`, `employee_id`, `department_id`, `day_status`, `unvalidated`) | `attendance.view` |
+| POST | `/attendance-summaries/consolidate` | Calcul d'une période (62 jours au plus) pour un agent, une unité ou l'institution ; les journées verrouillées par la paie ne changent pas | `attendance.adjust` |
+| POST | `/attendance-summaries/validate`, `/attendance-summaries/{id}/validate` | Validation RH des journées | `attendance.adjust` |
+| GET | `/attendance-summaries/monthly?month=AAAA-MM` | Synthèse mensuelle par agent (absentéisme, ponctualité, retards, heures supplémentaires) | `attendance.view` |
+| CRUD | `/absence-records`, `/overtime-records` (+ `/{id}/{approve,reject}`) | Absences (justifiée = journée excusée) ; heures supplémentaires calculées ou déclarées, à valider avant la paie | `attendance.view` / `attendance.adjust` |
+| GET/POST | `/me/attendance`, `/me/attendance/check`, `/me/attendance/adjustments` | Portail agent : journées et pointages du mois, pointage Web si le paramètre `attendance.web_check_in` est actif (sinon 403 `web_check_in_disabled`), demande de correction | compte rattaché |
+
+**Règles de calcul.** Le poste attendu vient du planning nominatif, sinon du régime de l'agent, sinon des heures par défaut des paramètres (lundi à vendredi). Le statut de la journée suit l'ordre : congé, mission, jour férié, repos, excusé, absent, pointage incomplet, retard (au-delà de la tolérance du régime ou des paramètres), présent. Les minutes travaillées vont de la première entrée à la dernière sortie, pauses pointées déduites ; les heures au-delà du temps prévu (ou travaillées un jour férié ou de repos) donnent une heure supplémentaire « calculée » à valider. Les doublons de pointage sont écartés selon `attendance.duplicate_window_seconds`.
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

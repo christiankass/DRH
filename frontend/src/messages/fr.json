@@ -494,6 +494,23 @@
       },
       "careers": {
         "events": "Actes de carrière"
+      },
+      "attendance": {
+        "overview": "Synthèse",
+        "days": "Journées",
+        "events": "Pointages",
+        "adjustments": "Corrections",
+        "overtime": "Heures supplémentaires",
+        "absences": "Absences",
+        "planning": "Planning",
+        "schedules": "Régimes horaires",
+        "shifts": "Postes",
+        "employee-schedules": "Horaires des agents",
+        "teams": "Équipes",
+        "team-members": "Membres des équipes",
+        "holidays": "Jours fériés",
+        "devices": "Pointeuses",
+        "enrollments": "Enrôlements"
       }
     },
     "intro": {
@@ -509,6 +526,22 @@
       },
       "careers": {
         "events": "Nominations, promotions, avancements, mutations et détachements. Une fois validé, l'acte est appliqué : l'affectation ou le grade précédent est clos la veille et l'historique est conservé."
+      },
+      "attendance": {
+        "days": "Une ligne par agent et par jour, calculée à partir des pointages, du planning, des congés, des missions et des corrections validées. Un agent ne peut pas être à la fois présent et absent.",
+        "events": "Pointages bruts : pointeuses (biométrie, badge), saisie manuelle justifiée et imports. Ils ne sont jamais modifiés ni supprimés ; une erreur se corrige par une demande de correction.",
+        "adjustments": "Ajout d'un pointage oublié, annulation, changement d'heure ou excuse. Toute correction est justifiée puis validée par une autre personne que le demandeur.",
+        "overtime": "Heures supplémentaires calculées ou déclarées, à valider avant leur transmission à la paie. Leur valorisation dépend des règles de paie de l'institution.",
+        "absences": "Absences constatées ou autorisées (maladie, sortie autorisée...). Une absence justifiée rend la journée « excusée ».",
+        "planning": "Gardes, permanences, rotations et mobilisations. Un agent ne peut pas être planifié sur deux créneaux qui se chevauchent.",
+        "schedules": "Régimes horaires de l'institution. Pour chaque jour, indiquez le code du poste travaillé (vide = repos). Les durées et tolérances sont fixées par l'institution.",
+        "shifts": "Postes (vacations) de chaque régime horaire, par exemple JOUR 08:00-16:00 ou NUIT 20:00-08:00.",
+        "employee-schedules": "Régime horaire de référence de chaque agent. Sans régime, la présence est attendue du lundi au vendredi aux heures par défaut des paramètres.",
+        "teams": "Équipes de rotation, cellules d'urgence et équipes d'intervention rapide.",
+        "team-members": "Membres des équipes et leur disponibilité pour une mobilisation.",
+        "holidays": "Jours fériés pris en compte dans le calcul des présences et des congés. Le calendrier national est saisi par l'administration nationale ; aucune date n'est pré-remplie.",
+        "devices": "Terminaux de pointage. Le terminal vérifie l'empreinte ou le visage : aucune donnée biométrique n'est transmise ni conservée.",
+        "enrollments": "Identifiant de chaque agent dans les pointeuses (numéro d'enrôlement ou badge), pour rattacher les pointages reçus."
       }
     },
     "add": {
@@ -524,6 +557,21 @@
       },
       "careers": {
         "events": "Saisir un acte de carrière"
+      },
+      "attendance": {
+        "events": "Saisir un pointage manuel",
+        "adjustments": "Demander une correction",
+        "overtime": "Déclarer des heures supplémentaires",
+        "absences": "Enregistrer une absence",
+        "planning": "Planifier un poste",
+        "schedules": "Ajouter un régime horaire",
+        "shifts": "Ajouter un poste",
+        "employee-schedules": "Affecter un régime horaire",
+        "teams": "Ajouter une équipe",
+        "team-members": "Ajouter un membre",
+        "holidays": "Ajouter un jour férié",
+        "devices": "Ajouter une pointeuse",
+        "enrollments": "Enrôler un agent"
       }
     },
     "fields": {
@@ -555,7 +603,7 @@
       "has_end_date": "Avec date de fin",
       "is_statutory": "Statutaire",
       "termination_reason": "Motif de la rupture",
-      "event_type": "Nature de l'acte",
+      "event_type": "Type",
       "effective_date": "Date d'effet",
       "to_department_id": "Nouvelle unité",
       "to_position_id": "Nouveau poste",
@@ -567,14 +615,92 @@
       "decision_date": "Date de la décision",
       "decision_authority": "Autorité signataire",
       "comment": "Commentaire",
-      "expiring": "Fin prochaine"
+      "expiring": "Fin prochaine",
+      "from": "Du",
+      "to": "Au",
+      "work_date": "Journée",
+      "day_status": "Statut du jour",
+      "first_in_at": "Première entrée",
+      "last_out_at": "Dernière sortie",
+      "worked_minutes": "Minutes travaillées",
+      "late_minutes": "Minutes de retard",
+      "overtime_minutes": "Minutes supplémentaires",
+      "unvalidated": "À valider seulement",
+      "clock_event_type": "Type de pointage",
+      "occurred_at": "Date et heure",
+      "justification": "Justification",
+      "capture_method": "Méthode",
+      "external_user_ref": "Identifiant de pointeuse",
+      "validation_status": "Traitement",
+      "adjustment_type": "Type de correction",
+      "corrected_occurred_at": "Heure retenue",
+      "corrected_event_type": "Type retenu",
+      "reason": "Motif",
+      "minutes": "Minutes",
+      "overtime_type_id": "Nature",
+      "source": "Origine",
+      "absence_reason_id": "Motif d'absence",
+      "start_at": "Début",
+      "end_at": "Fin",
+      "is_justified": "Justifiée",
+      "is_paid": "Rémunérée",
+      "work_shift_id": "Poste",
+      "team_id": "Équipe",
+      "assignment_type": "Type de planification",
+      "starts_at": "Début prévu",
+      "ends_at": "Fin prévue",
+      "schedule_type": "Type de régime",
+      "late_tolerance_minutes": "Tolérance de retard (min)",
+      "rotation_cycle_days": "Cycle de rotation (jours)",
+      "valid_from": "Valable à partir du",
+      "valid_to": "Jusqu'au",
+      "work_schedule_id": "Régime horaire",
+      "start_time": "Début",
+      "end_time": "Fin",
+      "break_minutes": "Pause (min)",
+      "duration_minutes": "Durée (min)",
+      "is_guard": "Garde",
+      "crosses_midnight": "Finit le lendemain",
+      "team_type": "Type d'équipe",
+      "members_count": "Membres",
+      "team_role": "Rôle dans l'équipe",
+      "availability": "Disponibilité",
+      "holiday_date": "Date",
+      "province_id": "Province",
+      "year": "Année",
+      "vendor": "Fabricant",
+      "model": "Modèle",
+      "serial_number": "N° de série",
+      "protocol": "Mode d'intégration",
+      "timezone": "Fuseau horaire",
+      "last_event_at": "Dernier pointage",
+      "attendance_device_id": "Pointeuse",
+      "enrolled_at": "Enrôlé le",
+      "revoked": "Révoqué",
+      "pattern_mon": "Poste du lundi",
+      "pattern_tue": "Poste du mardi",
+      "pattern_wed": "Poste du mercredi",
+      "pattern_thu": "Poste du jeudi",
+      "pattern_fri": "Poste du vendredi",
+      "pattern_sat": "Poste du samedi",
+      "pattern_sun": "Poste du dimanche"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
       "is_required_for_employee": "Les dossiers sans cette pièce apparaissent dans les alertes « pièces manquantes ».",
       "is_statutory": "Agent sous statut de la fonction publique (acte de nomination plutôt que contrat).",
       "to_department_id": "Obligatoire pour une mutation, une affectation, une nomination ou un détachement.",
-      "to_job_grade_id": "Pour une promotion ou un changement de grade. Un avancement d'échelon ajoute un échelon au grade actuel."
+      "to_job_grade_id": "Pour une promotion ou un changement de grade. Un avancement d'échelon ajoute un échelon au grade actuel.",
+      "justification": "Obligatoire : la saisie manuelle est journalisée avec son auteur.",
+      "adjustment_type": "Pour annuler ou déplacer un pointage existant, ouvrez-le dans l'onglet Pointages.",
+      "is_justified": "Une absence justifiée rend les journées concernées « excusées ».",
+      "pattern_mon": "Code d'un poste de ce régime (ex. JOUR). Laissez vide les jours de repos.",
+      "late_tolerance_minutes": "Vide : tolérance définie dans les paramètres de l'institution.",
+      "code": "Code repris dans le modèle hebdomadaire du régime (ex. JOUR, NUIT, GARDE24).",
+      "duration_minutes": "Calculée à partir des heures si vide (1440 pour une garde de 24 h).",
+      "province_id": "Seulement pour un jour férié propre à une province.",
+      "capture_method": "Aucun gabarit biométrique n'est stocké : seul l'identifiant de l'agent et l'heure sont transmis.",
+      "attendance_device_id": "Vide : identifiant valable sur toutes les pointeuses de l'institution."
     },
     "options": {
       "document_category": {
@@ -606,7 +732,9 @@
         "exit_reason": "Motifs de départ",
         "mission_expense_type": "Types de frais de mission",
         "training_domain": "Domaines de formation",
-        "benefit_type": "Types d'avantage"
+        "benefit_type": "Types d'avantage",
+        "absence_reason": "Motifs d'absence",
+        "overtime_type": "Natures d'heures supplémentaires"
       },
       "status": {
         "active": "Actif",
@@ -621,7 +749,20 @@
         "approved": "Validé",
         "rejected": "Rejeté",
         "applied": "Appliqué",
-        "planned": "Prévu"
+        "planned": "Prévu",
+        "valid": "Valide",
+        "duplicate": "Doublon",
+        "unmatched": "Non rapproché",
+        "pending": "En attente",
+        "requested": "Demandée",
+        "paid": "Payée",
+        "confirmed": "Confirmé",
+        "completed": "Effectué",
+        "maintenance": "En maintenance",
+        "disabled": "Désactivé",
+        "retired": "Retiré",
+        "validated": "Validée",
+        "to_validate": "À valider"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -638,6 +779,89 @@
         "other": "Autre",
         "hiring": "Engagement",
         "exit": "Départ"
+      },
+      "day_status": {
+        "present": "Présent",
+        "late": "En retard",
+        "absent": "Absent",
+        "on_leave": "En congé",
+        "on_mission": "En mission",
+        "holiday": "Jour férié",
+        "rest_day": "Repos",
+        "incomplete": "Pointage incomplet",
+        "excused": "Excusé"
+      },
+      "clock_event_type": {
+        "check_in": "Entrée",
+        "check_out": "Sortie",
+        "break_start": "Début de pause",
+        "break_end": "Fin de pause",
+        "authorized_exit": "Sortie autorisée",
+        "return": "Retour",
+        "other": "Autre"
+      },
+      "capture_method": {
+        "fingerprint": "Empreinte",
+        "face": "Visage",
+        "rfid": "Badge RFID",
+        "nfc": "NFC",
+        "pin": "Code PIN",
+        "web": "Web",
+        "manual": "Saisie manuelle",
+        "import": "Import"
+      },
+      "device_capture": {
+        "fingerprint": "Empreinte",
+        "face": "Visage",
+        "rfid": "Badge RFID",
+        "nfc": "NFC",
+        "pin": "Code PIN",
+        "multi": "Plusieurs méthodes"
+      },
+      "event_validation": {
+        "pending": "En attente",
+        "valid": "Valide",
+        "duplicate": "Doublon",
+        "unmatched": "Non rapproché",
+        "rejected": "Rejeté"
+      },
+      "adjustment_type": {
+        "add_event": "Ajout d'un pointage oublié",
+        "void_event": "Annulation d'un pointage",
+        "change_time": "Changement d'heure",
+        "change_type": "Changement de type",
+        "excuse": "Excuse"
+      },
+      "overtime_source": {
+        "computed": "Calculée",
+        "declared": "Déclarée"
+      },
+      "assignment_type": {
+        "planned": "Planifié",
+        "on_call": "Permanence",
+        "mobilization": "Mobilisation",
+        "replacement": "Remplacement"
+      },
+      "schedule_type": {
+        "standard": "Journée",
+        "night": "Nuit",
+        "guard": "Gardes",
+        "on_call": "Permanence",
+        "rotation": "Rotation",
+        "exceptional": "Mobilisation exceptionnelle"
+      },
+      "team_type": {
+        "rotation_team": "Équipe de rotation",
+        "emergency_cell": "Cellule d'urgence",
+        "rapid_response": "Intervention rapide",
+        "project": "Projet",
+        "other": "Autre"
+      },
+      "availability": {
+        "available": "Disponible",
+        "on_call": "D'astreinte",
+        "unavailable": "Indisponible",
+        "deployed": "Mobilisé"
       }
     },
     "actions": {
@@ -651,7 +875,10 @@
       "end": "Mettre fin",
       "terminate": "Rompre le contrat",
       "cancel": "Annuler",
-      "reject": "Rejeter"
+      "reject": "Rejeter",
+      "validate": "Valider la journée",
+      "match": "Rattacher à un agent",
+      "adjust": "Demander une correction"
     }
   },
   "settings": {
@@ -727,6 +954,10 @@
       "missions_default_per_diem_currency": {
         "label": "Devise des frais de mission",
         "help": "Code ISO (CDF, USD)."
+      },
+      "attendance_web_check_in": {
+        "label": "Pointage Web autorisé",
+        "help": "Permet aux agents de pointer depuis « Mes présences » (méthode « Web », tracée avec l'adresse IP)."
       }
     }
   },
@@ -861,5 +1092,42 @@
     "interim": "intérim",
     "new_contract": "Gérer les contrats",
     "new_event": "Saisir un acte de carrière"
+  },
+  "attendance": {
+    "intro": "Calcul des journées de présence, import des pointages et synthèse du mois. Les pointages bruts sont conservés tels quels ; les corrections passent par une demande validée.",
+    "consolidate_title": "Calculer les journées",
+    "consolidate_intro": "Recalcule les journées d'une période (62 jours au plus) à partir des pointages, du planning, des congés, des missions et des corrections. Les journées déjà payées ne changent pas.",
+    "consolidate_submit": "Calculer",
+    "consolidated": "Journées calculées.",
+    "import_title": "Importer des pointages",
+    "import_file": "Fichier CSV",
+    "import_submit": "Importer",
+    "import_help": "Colonnes : employee_number ou external_user_ref, event_type (check_in, check_out...), occurred_at (AAAA-MM-JJ HH:MM, heure de l'institution). Réimporter le même fichier ne crée pas de doublon.",
+    "import_result": "{imported} pointage(s) importé(s), {duplicates} déjà présent(s), {unmatched} à rapprocher.",
+    "import_line": "Ligne {line}",
+    "monthly_title": "Synthèse du mois",
+    "month": "Mois",
+    "monthly_empty": "Aucune journée calculée pour ce mois.",
+    "cols": {
+      "days_expected": "Jours attendus",
+      "days_present": "Présences",
+      "days_late": "Retards",
+      "days_absent": "Absences",
+      "late_minutes": "Retard (min)",
+      "overtime_minutes": "Heures sup. (min)",
+      "absenteeism_rate": "Absentéisme",
+      "punctuality_rate": "Ponctualité"
+    },
+    "web_check_in": "Pointer depuis le Web",
+    "checked": "Pointage enregistré.",
+    "my_days": "Mes journées",
+    "no_days": "Aucune journée calculée pour ce mois.",
+    "my_events": "Mes pointages",
+    "no_events": "Aucun pointage ce mois-ci.",
+    "request_title": "Demander une correction",
+    "request_intro": "Pointage oublié ou absence à excuser : votre demande sera examinée par une autre personne.",
+    "request_submit": "Envoyer la demande",
+    "requested": "Demande envoyée.",
+    "request_time_help": "Pour un pointage oublié : heure réelle d'arrivée ou de départ."
   }
 }

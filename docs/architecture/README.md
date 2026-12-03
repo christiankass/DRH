@@ -43,6 +43,7 @@ flowchart LR
 | L02 | Structure administrative : sites, types d'unités, organigramme, catégories, grades, postes |
 | L03 | Dossiers agents (M03), gestion documentaire (M16), paramètres et listes de valeurs (M01), portail « Mon dossier » ; socle générique `CrudController` (API) et moteur de ressources déclaratives (`frontend/src/lib/resources`) réutilisés par les lots suivants |
 | L04 | Contrats (M05) et carrières (M06) : types de contrats, cycle de vie et renouvellement des contrats, actes de carrière validés puis appliqués à l'affectation, au grade et au statut ; onglet Carrière du dossier et de « Mon dossier » |
+| L05 | Présences (M07) : régimes horaires, postes, planning, équipes, jours fériés, pointeuses et enrôlements ; pointages bruts immuables (saisie manuelle justifiée, import CSV idempotent, pointage Web paramétrable) ; corrections validées par une autre personne ; moteur de calcul des journées, heures supplémentaires, synthèse mensuelle ; portail « Mes présences » |
 
 ## Reste à faire dans le lot L01 (historique)
 

@@ -18,7 +18,8 @@ class ReferenceValue extends Model
 
     /** Domaines utilisés par l'application (d'autres peuvent être ajoutés sans code). */
     public const DOMAINS = ['administrative_situation', 'id_document_type', 'marital_status', 'relationship',
-        'sanction_type', 'award_type', 'exit_reason', 'mission_expense_type', 'training_domain', 'benefit_type'];
+        'sanction_type', 'award_type', 'exit_reason', 'mission_expense_type', 'training_domain', 'benefit_type',
+        'absence_reason', 'overtime_type'];
 
     protected $fillable = ['organization_id', 'domain', 'code', 'label', 'sort_order', 'is_active', 'metadata'];
 

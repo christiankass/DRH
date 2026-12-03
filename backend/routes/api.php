@@ -1,5 +1,20 @@
 <?php
 
+use App\Modules\Attendance\Http\Controllers\AbsenceRecordController;
+use App\Modules\Attendance\Http\Controllers\AttendanceAdjustmentController;
+use App\Modules\Attendance\Http\Controllers\AttendanceDeviceController;
+use App\Modules\Attendance\Http\Controllers\AttendanceEventController;
+use App\Modules\Attendance\Http\Controllers\AttendanceSummaryController;
+use App\Modules\Attendance\Http\Controllers\DeviceEnrollmentController;
+use App\Modules\Attendance\Http\Controllers\EmployeeScheduleController;
+use App\Modules\Attendance\Http\Controllers\MyAttendanceController;
+use App\Modules\Attendance\Http\Controllers\OvertimeRecordController;
+use App\Modules\Attendance\Http\Controllers\PublicHolidayController;
+use App\Modules\Attendance\Http\Controllers\ShiftAssignmentController;
+use App\Modules\Attendance\Http\Controllers\TeamController;
+use App\Modules\Attendance\Http\Controllers\TeamMemberController;
+use App\Modules\Attendance\Http\Controllers\WorkScheduleController;
+use App\Modules\Attendance\Http\Controllers\WorkShiftController;
 use App\Modules\Career\Http\Controllers\CareerEventController;
 use App\Modules\Career\Http\Controllers\CareerHistoryController;
 use App\Modules\Career\Http\Controllers\ContractController;
@@ -133,6 +148,37 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::apiResource('career-events', CareerEventController::class)->parameters(['career-events' => 'id']);
         Route::get('employees/{employee}/career', [CareerHistoryController::class, 'show'])->whereUuid('employee')->name('employees.career');
         Route::get('me/career', [CareerHistoryController::class, 'mine'])->name('me.career');
+
+        // M07 Temps et présences
+        foreach ([
+            'teams' => TeamController::class, 'team-members' => TeamMemberController::class, 'public-holidays' => PublicHolidayController::class,
+            'work-schedules' => WorkScheduleController::class, 'work-shifts' => WorkShiftController::class,
+            'employee-schedules' => EmployeeScheduleController::class, 'shift-assignments' => ShiftAssignmentController::class,
+            'attendance-devices' => AttendanceDeviceController::class, 'device-enrollments' => DeviceEnrollmentController::class,
+            'absence-records' => AbsenceRecordController::class,
+        ] as $uri => $controller) {
+            Route::apiResource($uri, $controller)->parameters([$uri => 'id']);
+        }
+        Route::post('attendance-events/import', [AttendanceEventController::class, 'import'])->name('attendance-events.import');
+        Route::post('attendance-events/{id}/match', [AttendanceEventController::class, 'match'])->name('attendance-events.match');
+        Route::post('attendance-events/{id}/adjust', [AttendanceEventController::class, 'adjust'])->name('attendance-events.adjust');
+        Route::apiResource('attendance-events', AttendanceEventController::class)->only(['index', 'show', 'store'])->parameters(['attendance-events' => 'id']);
+        Route::post('attendance-adjustments/{id}/approve', [AttendanceAdjustmentController::class, 'approve'])->name('attendance-adjustments.approve');
+        Route::post('attendance-adjustments/{id}/reject', [AttendanceAdjustmentController::class, 'reject'])->name('attendance-adjustments.reject');
+        Route::post('attendance-adjustments/{id}/cancel', [AttendanceAdjustmentController::class, 'cancel'])->name('attendance-adjustments.cancel');
+        Route::apiResource('attendance-adjustments', AttendanceAdjustmentController::class)->parameters(['attendance-adjustments' => 'id']);
+        Route::post('overtime-records/{id}/approve', [OvertimeRecordController::class, 'approve'])->name('overtime-records.approve');
+        Route::post('overtime-records/{id}/reject', [OvertimeRecordController::class, 'reject'])->name('overtime-records.reject');
+        Route::apiResource('overtime-records', OvertimeRecordController::class)->parameters(['overtime-records' => 'id']);
+        Route::get('attendance-summaries/monthly', [AttendanceSummaryController::class, 'monthly'])->name('attendance-summaries.monthly');
+        Route::post('attendance-summaries/consolidate', [AttendanceSummaryController::class, 'consolidate'])->name('attendance-summaries.consolidate');
+        Route::post('attendance-summaries/validate', [AttendanceSummaryController::class, 'validateDays'])->name('attendance-summaries.validate');
+        Route::post('attendance-summaries/{id}/validate', [AttendanceSummaryController::class, 'validateOne'])->name('attendance-summaries.validate-one');
+        Route::get('attendance-summaries', [AttendanceSummaryController::class, 'index'])->name('attendance-summaries.index');
+        Route::get('attendance-summaries/{id}', [AttendanceSummaryController::class, 'show'])->name('attendance-summaries.show');
+        Route::get('me/attendance', [MyAttendanceController::class, 'show'])->name('me.attendance');
+        Route::post('me/attendance/check', [MyAttendanceController::class, 'check'])->name('me.attendance.check');
+        Route::post('me/attendance/adjustments', [MyAttendanceController::class, 'requestAdjustment'])->name('me.attendance.adjustments');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

@@ -83,12 +83,13 @@ export async function uploadTo(locale: string, path: string, revalidate: string,
       body.append(k, v.trim());
     }
   }
+  let res: { data?: Record<string, unknown> } | null;
   try {
-    await apiMultipart(path, body, locale);
+    res = await apiMultipart<{ data?: Record<string, unknown> } | null>(path, body, locale);
   } catch (e) {
     if (e instanceof ApiError) return { ok: false, code: e.code, message: e.message, errors: e.errors };
     throw e;
   }
   revalidatePath(revalidate, "layout");
-  return { ok: true };
+  return { ok: true, data: res?.data };
 }

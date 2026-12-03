@@ -494,6 +494,23 @@
       },
       "careers": {
         "events": "Career decisions"
+      },
+      "attendance": {
+        "overview": "Overview",
+        "days": "Days",
+        "events": "Clock events",
+        "adjustments": "Corrections",
+        "overtime": "Overtime",
+        "absences": "Absences",
+        "planning": "Roster",
+        "schedules": "Work schedules",
+        "shifts": "Shifts",
+        "employee-schedules": "Staff schedules",
+        "teams": "Teams",
+        "team-members": "Team members",
+        "holidays": "Public holidays",
+        "devices": "Time clocks",
+        "enrollments": "Enrolments"
       }
     },
     "intro": {
@@ -509,6 +526,22 @@
       },
       "careers": {
         "events": "Appointments, promotions, step advancements, transfers and secondments. Once approved, the decision is applied: the previous assignment or grade ends the day before and the history is kept."
+      },
+      "attendance": {
+        "days": "One row per employee and day, computed from clock events, roster, leave, missions and approved corrections. An employee cannot be both present and absent.",
+        "events": "Raw clock events: time clocks (biometrics, badge), justified manual entries and imports. They are never changed or deleted; a mistake is fixed through a correction request.",
+        "adjustments": "Missed clock event, cancellation, time change or excuse. Every correction is justified, then approved by someone other than the requester.",
+        "overtime": "Computed or declared overtime, to approve before it goes to payroll. How it is paid depends on the institution's payroll rules.",
+        "absences": "Recorded or authorised absences (sickness, authorised exit...). A justified absence makes the day \"excused\".",
+        "planning": "Guard duty, on-call, rotations and mobilisations. An employee cannot be rostered on two overlapping slots.",
+        "schedules": "Work schedules of the institution. For each day, enter the code of the shift worked (empty = rest day). Durations and tolerances are set by the institution.",
+        "shifts": "Shifts of each work schedule, for example DAY 08:00-16:00 or NIGHT 20:00-08:00.",
+        "employee-schedules": "Reference work schedule of each employee. Without one, attendance is expected Monday to Friday at the default hours from the settings.",
+        "teams": "Rotation teams, emergency cells and rapid response teams.",
+        "team-members": "Team members and their availability for mobilisation.",
+        "holidays": "Public holidays used in attendance and leave calculations. The national calendar is entered by the national administration; no date is pre-filled.",
+        "devices": "Time clocks. The device checks the fingerprint or face itself: no biometric data is sent or stored.",
+        "enrollments": "Each employee's ID in the time clocks (enrolment number or badge), used to match incoming clock events."
       }
     },
     "add": {
@@ -524,6 +557,21 @@
       },
       "careers": {
         "events": "Record a career decision"
+      },
+      "attendance": {
+        "events": "Record a manual clock event",
+        "adjustments": "Request a correction",
+        "overtime": "Declare overtime",
+        "absences": "Record an absence",
+        "planning": "Roster a shift",
+        "schedules": "Add a work schedule",
+        "shifts": "Add a shift",
+        "employee-schedules": "Assign a work schedule",
+        "teams": "Add a team",
+        "team-members": "Add a member",
+        "holidays": "Add a public holiday",
+        "devices": "Add a time clock",
+        "enrollments": "Enrol an employee"
       }
     },
     "fields": {
@@ -555,7 +603,7 @@
       "has_end_date": "Has an end date",
       "is_statutory": "Civil service status",
       "termination_reason": "Reason for termination",
-      "event_type": "Type of decision",
+      "event_type": "Type",
       "effective_date": "Effective date",
       "to_department_id": "New unit",
       "to_position_id": "New position",
@@ -567,14 +615,92 @@
       "decision_date": "Decision date",
       "decision_authority": "Signing authority",
       "comment": "Comment",
-      "expiring": "Ending soon"
+      "expiring": "Ending soon",
+      "from": "From",
+      "to": "To",
+      "work_date": "Day",
+      "day_status": "Day status",
+      "first_in_at": "First in",
+      "last_out_at": "Last out",
+      "worked_minutes": "Minutes worked",
+      "late_minutes": "Minutes late",
+      "overtime_minutes": "Overtime minutes",
+      "unvalidated": "To approve only",
+      "clock_event_type": "Clock event type",
+      "occurred_at": "Date and time",
+      "justification": "Justification",
+      "capture_method": "Method",
+      "external_user_ref": "Time clock ID",
+      "validation_status": "Processing",
+      "adjustment_type": "Type of correction",
+      "corrected_occurred_at": "Corrected time",
+      "corrected_event_type": "Corrected type",
+      "reason": "Reason",
+      "minutes": "Minutes",
+      "overtime_type_id": "Kind",
+      "source": "Origin",
+      "absence_reason_id": "Absence reason",
+      "start_at": "Start",
+      "end_at": "End",
+      "is_justified": "Justified",
+      "is_paid": "Paid",
+      "work_shift_id": "Shift",
+      "team_id": "Team",
+      "assignment_type": "Roster type",
+      "starts_at": "Planned start",
+      "ends_at": "Planned end",
+      "schedule_type": "Schedule type",
+      "late_tolerance_minutes": "Late tolerance (min)",
+      "rotation_cycle_days": "Rotation cycle (days)",
+      "valid_from": "Valid from",
+      "valid_to": "Until",
+      "work_schedule_id": "Work schedule",
+      "start_time": "Start",
+      "end_time": "End",
+      "break_minutes": "Break (min)",
+      "duration_minutes": "Duration (min)",
+      "is_guard": "Guard duty",
+      "crosses_midnight": "Ends next day",
+      "team_type": "Team type",
+      "members_count": "Members",
+      "team_role": "Role in the team",
+      "availability": "Availability",
+      "holiday_date": "Date",
+      "province_id": "Province",
+      "year": "Year",
+      "vendor": "Manufacturer",
+      "model": "Model",
+      "serial_number": "Serial number",
+      "protocol": "Integration mode",
+      "timezone": "Time zone",
+      "last_event_at": "Last clock event",
+      "attendance_device_id": "Time clock",
+      "enrolled_at": "Enrolled on",
+      "revoked": "Revoked",
+      "pattern_mon": "Monday shift",
+      "pattern_tue": "Tuesday shift",
+      "pattern_wed": "Wednesday shift",
+      "pattern_thu": "Thursday shift",
+      "pattern_fri": "Friday shift",
+      "pattern_sat": "Saturday shift",
+      "pattern_sun": "Sunday shift"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
       "is_required_for_employee": "Records without this document appear in the \"missing documents\" alerts.",
       "is_statutory": "Civil servant (appointment decision rather than a contract).",
       "to_department_id": "Required for a transfer, assignment, appointment or secondment.",
-      "to_job_grade_id": "For a promotion or grade change. A step advancement adds one step to the current grade."
+      "to_job_grade_id": "For a promotion or grade change. A step advancement adds one step to the current grade.",
+      "justification": "Required: manual entries are logged with their author.",
+      "adjustment_type": "To cancel or move an existing clock event, open it in the Clock events tab.",
+      "is_justified": "A justified absence makes the days concerned \"excused\".",
+      "pattern_mon": "Code of a shift of this schedule (e.g. DAY). Leave rest days empty.",
+      "late_tolerance_minutes": "Empty: tolerance set in the institution settings.",
+      "code": "Code used in the schedule's weekly pattern (e.g. DAY, NIGHT, GUARD24).",
+      "duration_minutes": "Computed from the times if empty (1440 for 24-hour guard duty).",
+      "province_id": "Only for a holiday specific to one province.",
+      "capture_method": "No biometric template is stored: only the employee ID and the time are sent.",
+      "attendance_device_id": "Empty: ID valid on all time clocks of the institution."
     },
     "options": {
       "document_category": {
@@ -606,7 +732,9 @@
         "exit_reason": "Exit reasons",
         "mission_expense_type": "Mission expense types",
         "training_domain": "Training areas",
-        "benefit_type": "Benefit types"
+        "benefit_type": "Benefit types",
+        "absence_reason": "Absence reasons",
+        "overtime_type": "Overtime kinds"
       },
       "status": {
         "active": "Active",
@@ -621,7 +749,20 @@
         "approved": "Approved",
         "rejected": "Rejected",
         "applied": "Applied",
-        "planned": "Planned"
+        "planned": "Planned",
+        "valid": "Valid",
+        "duplicate": "Duplicate",
+        "unmatched": "Unmatched",
+        "pending": "Pending",
+        "requested": "Requested",
+        "paid": "Paid",
+        "confirmed": "Confirmed",
+        "completed": "Completed",
+        "maintenance": "Under maintenance",
+        "disabled": "Disabled",
+        "retired": "Retired",
+        "validated": "Approved",
+        "to_validate": "To approve"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -638,6 +779,89 @@
         "other": "Other",
         "hiring": "Hiring",
         "exit": "Exit"
+      },
+      "day_status": {
+        "present": "Present",
+        "late": "Late",
+        "absent": "Absent",
+        "on_leave": "On leave",
+        "on_mission": "On mission",
+        "holiday": "Public holiday",
+        "rest_day": "Rest day",
+        "incomplete": "Incomplete clocking",
+        "excused": "Excused"
+      },
+      "clock_event_type": {
+        "check_in": "Clock in",
+        "check_out": "Clock out",
+        "break_start": "Break start",
+        "break_end": "Break end",
+        "authorized_exit": "Authorised exit",
+        "return": "Return",
+        "other": "Other"
+      },
+      "capture_method": {
+        "fingerprint": "Fingerprint",
+        "face": "Face",
+        "rfid": "RFID badge",
+        "nfc": "NFC",
+        "pin": "PIN code",
+        "web": "Web",
+        "manual": "Manual entry",
+        "import": "Import"
+      },
+      "device_capture": {
+        "fingerprint": "Fingerprint",
+        "face": "Face",
+        "rfid": "RFID badge",
+        "nfc": "NFC",
+        "pin": "PIN code",
+        "multi": "Several methods"
+      },
+      "event_validation": {
+        "pending": "Pending",
+        "valid": "Valid",
+        "duplicate": "Duplicate",
+        "unmatched": "Unmatched",
+        "rejected": "Rejected"
+      },
+      "adjustment_type": {
+        "add_event": "Missed clock event",
+        "void_event": "Cancel a clock event",
+        "change_time": "Change of time",
+        "change_type": "Change of type",
+        "excuse": "Excuse"
+      },
+      "overtime_source": {
+        "computed": "Computed",
+        "declared": "Declared"
+      },
+      "assignment_type": {
+        "planned": "Planned",
+        "on_call": "On call",
+        "mobilization": "Mobilisation",
+        "replacement": "Replacement"
+      },
+      "schedule_type": {
+        "standard": "Day",
+        "night": "Night",
+        "guard": "Guard duty",
+        "on_call": "On call",
+        "rotation": "Rotation",
+        "exceptional": "Exceptional mobilisation"
+      },
+      "team_type": {
+        "rotation_team": "Rotation team",
+        "emergency_cell": "Emergency cell",
+        "rapid_response": "Rapid response",
+        "project": "Project",
+        "other": "Other"
+      },
+      "availability": {
+        "available": "Available",
+        "on_call": "On call",
+        "unavailable": "Unavailable",
+        "deployed": "Deployed"
       }
     },
     "actions": {
@@ -651,7 +875,10 @@
       "end": "End",
       "terminate": "Terminate the contract",
       "cancel": "Cancel",
-      "reject": "Reject"
+      "reject": "Reject",
+      "validate": "Approve the day",
+      "match": "Match to an employee",
+      "adjust": "Request a correction"
     }
   },
   "settings": {
@@ -727,6 +954,10 @@
       "missions_default_per_diem_currency": {
         "label": "Mission expense currency",
         "help": "ISO code (CDF, USD)."
+      },
+      "attendance_web_check_in": {
+        "label": "Web clock-in allowed",
+        "help": "Lets employees clock in from \"My attendance\" (\"Web\" method, logged with the IP address)."
       }
     }
   },
@@ -861,5 +1092,42 @@
     "interim": "acting",
     "new_contract": "Manage contracts",
     "new_event": "Record a career decision"
+  },
+  "attendance": {
+    "intro": "Attendance day calculation, clock event import and monthly overview. Raw clock events are kept as received; corrections go through an approved request.",
+    "consolidate_title": "Compute days",
+    "consolidate_intro": "Recomputes the days of a period (62 days at most) from clock events, roster, leave, missions and corrections. Days already paid do not change.",
+    "consolidate_submit": "Compute",
+    "consolidated": "Days computed.",
+    "import_title": "Import clock events",
+    "import_file": "CSV file",
+    "import_submit": "Import",
+    "import_help": "Columns: employee_number or external_user_ref, event_type (check_in, check_out...), occurred_at (YYYY-MM-DD HH:MM, institution time). Importing the same file again creates no duplicates.",
+    "import_result": "{imported} clock event(s) imported, {duplicates} already present, {unmatched} to match.",
+    "import_line": "Line {line}",
+    "monthly_title": "Monthly overview",
+    "month": "Month",
+    "monthly_empty": "No computed days for this month.",
+    "cols": {
+      "days_expected": "Expected days",
+      "days_present": "Present",
+      "days_late": "Late",
+      "days_absent": "Absent",
+      "late_minutes": "Late (min)",
+      "overtime_minutes": "Overtime (min)",
+      "absenteeism_rate": "Absenteeism",
+      "punctuality_rate": "Punctuality"
+    },
+    "web_check_in": "Clock in from the web",
+    "checked": "Clock event recorded.",
+    "my_days": "My days",
+    "no_days": "No computed days for this month.",
+    "my_events": "My clock events",
+    "no_events": "No clock events this month.",
+    "request_title": "Request a correction",
+    "request_intro": "Missed clock event or absence to excuse: your request will be reviewed by someone else.",
+    "request_submit": "Send the request",
+    "requested": "Request sent.",
+    "request_time_help": "For a missed clock event: actual arrival or departure time."
   }
 }
