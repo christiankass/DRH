@@ -62,3 +62,40 @@ export async function api<T>(path: string, opts: ApiOptions): Promise<T> {
   }
   return json as T;
 }
+
+/** Envoi multipart (dépôt de fichier) depuis le serveur Next.js. */
+export async function apiMultipart<T>(path: string, form: FormData, locale: string): Promise<T> {
+  const jar = await cookies();
+  const headers: Record<string, string> = {
+    Accept: "application/json",
+    "Accept-Language": locale,
+    "X-Request-Id": crypto.randomUUID(),
+  };
+  const token = jar.get(TOKEN_COOKIE)?.value;
+  const org = jar.get(ORG_COOKIE)?.value;
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (org) headers["X-Organization-Id"] = org;
+  let res: Response;
+  try {
+    res = await fetch(`${API_URL}${path}`, { method: "POST", headers, body: form, cache: "no-store" });
+  } catch {
+    throw new ApiError(503, "api_unreachable", "API unreachable");
+  }
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const e = json?.error ?? {};
+    throw new ApiError(res.status, e.code ?? "server_error", e.message ?? res.statusText, e.errors ?? {}, e.request_id);
+  }
+  return json as T;
+}
+
+/** Téléchargement d'un fichier de l'API (flux transmis tel quel au navigateur). */
+export async function apiDownload(path: string, locale: string): Promise<Response> {
+  const jar = await cookies();
+  const headers: Record<string, string> = { "Accept-Language": locale, "X-Request-Id": crypto.randomUUID() };
+  const token = jar.get(TOKEN_COOKIE)?.value;
+  const org = jar.get(ORG_COOKIE)?.value;
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (org) headers["X-Organization-Id"] = org;
+  return fetch(`${API_URL}${path}`, { headers, cache: "no-store" });
+}

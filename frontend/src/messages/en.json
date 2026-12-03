@@ -71,7 +71,8 @@
       "settings": "Settings",
       "audit": "Audit and synchronisation",
       "roles": "Roles and permissions",
-      "security": "Account security"
+      "security": "Account security",
+      "my_file": "My file"
     }
   },
   "dashboard": {
@@ -457,5 +458,317 @@
     "dark": "Dark",
     "system": "System",
     "system_hint": "Follow the device setting"
+  },
+  "res": {
+    "all": "All",
+    "filter": "Filter",
+    "empty": "Nothing here yet.",
+    "count": "Number of items",
+    "created": "Item created.",
+    "deleted": "Item deleted.",
+    "edit": "Edit",
+    "delete_title": "Delete",
+    "delete_intro": "Deletion is refused while the item is used elsewhere.",
+    "delete_confirm": "Permanently delete this item?",
+    "confirm": "Do you confirm this operation?",
+    "action_done": "Done.",
+    "yes": "Yes",
+    "no": "No",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page_of": "Page {page} of {pages}",
+    "tabs": {
+      "documents": {
+        "library": "Library",
+        "missing": "Missing documents",
+        "types": "Document types"
+      },
+      "settings": {
+        "parameters": "Settings",
+        "reference-values": "Value lists"
+      }
+    },
+    "intro": {
+      "documents": {
+        "types": "Document types for staff records: category, confidentiality, mandatory document, expiry and retention period. National types are shared by all institutions."
+      },
+      "settings": {
+        "reference-values": "Bilingual value lists used in forms (administrative situations, identity documents, sanction types...). National values are shared and cannot be changed here."
+      }
+    },
+    "add": {
+      "documents": {
+        "types": "Add a document type"
+      },
+      "settings": {
+        "reference-values": "Add a value"
+      }
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Label",
+      "category": "Category",
+      "confidentiality": "Confidentiality",
+      "retention_years": "Retention (years)",
+      "is_required_for_employee": "Mandatory document",
+      "has_expiry": "Has an expiry date",
+      "is_national": "National",
+      "domain": "List",
+      "label": "Label",
+      "sort_order": "Order",
+      "is_active": "Active",
+      "status": "Status",
+      "department_id": "Unit",
+      "site_id": "Site",
+      "position_id": "Position",
+      "job_grade_id": "Grade",
+      "start_date": "Start",
+      "end_date": "End"
+    },
+    "help": {
+      "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
+      "is_required_for_employee": "Records without this document appear in the \"missing documents\" alerts."
+    },
+    "options": {
+      "document_category": {
+        "identity": "Identity",
+        "education": "Degrees and education",
+        "contract": "Contract",
+        "decision": "Decision",
+        "payroll": "Payroll",
+        "mission": "Mission",
+        "attendance": "Attendance",
+        "discipline": "Discipline",
+        "training": "Training",
+        "recruitment": "Recruitment",
+        "other": "Other"
+      },
+      "confidentiality": {
+        "public": "Public",
+        "internal": "Internal",
+        "confidential": "Confidential",
+        "restricted": "Restricted"
+      },
+      "reference_domain": {
+        "administrative_situation": "Administrative situations",
+        "id_document_type": "Identity documents",
+        "marital_status": "Marital statuses",
+        "relationship": "Relationships",
+        "sanction_type": "Sanction types",
+        "award_type": "Award types",
+        "exit_reason": "Exit reasons",
+        "mission_expense_type": "Mission expense types",
+        "training_domain": "Training areas",
+        "benefit_type": "Benefit types"
+      },
+      "status": {
+        "active": "Active",
+        "archived": "Archived",
+        "superseded": "Superseded",
+        "draft": "Draft"
+      }
+    },
+    "actions": {
+      "placeholder": "Action"
+    }
+  },
+  "settings": {
+    "intro": "Institution settings, versioned over time: a new value applies from its date and the previous one stays in the history. No official value is pre-filled.",
+    "modules": {
+      "M15": "Retirement and exits",
+      "M07": "Attendance",
+      "M08": "Leave",
+      "M09": "Payroll",
+      "M05": "Contracts",
+      "M16": "Documents",
+      "M12": "Performance",
+      "M13": "Missions"
+    },
+    "not_set": "not set",
+    "since": "since {date}",
+    "value": "Value",
+    "valid_from": "Applies from",
+    "valid_to": "Until",
+    "keys": {
+      "retirement_age_limit": {
+        "label": "Retirement age limit",
+        "help": "In years. Used for projected retirements (decision D-RET-1)."
+      },
+      "retirement_notice_months": {
+        "label": "Retirement notice (months)",
+        "help": "Months before the retirement date to start the procedure."
+      },
+      "attendance_late_tolerance_minutes": {
+        "label": "Late arrival tolerance (minutes)",
+        "help": "Beyond this, an arrival counts as late (decision D-TEMPS-1)."
+      },
+      "attendance_default_start_time": {
+        "label": "Default start time",
+        "help": "Used when no schedule is assigned to the employee."
+      },
+      "attendance_default_end_time": {
+        "label": "Default end time",
+        "help": "Used when no schedule is assigned to the employee."
+      },
+      "attendance_duplicate_window_seconds": {
+        "label": "Duplicate clock-in window (seconds)",
+        "help": "Two identical clock events within this window count as a duplicate."
+      },
+      "leave_count_saturday": {
+        "label": "Count Saturday as a working day",
+        "help": "For counting leave days."
+      },
+      "leave_max_carry_over_days": {
+        "label": "Maximum leave carry-over (days)",
+        "help": "Unused leave days that can be carried over to the next year (decision D-CONG-1)."
+      },
+      "payroll_variation_alert_percent": {
+        "label": "Payroll variation alert threshold (%)",
+        "help": "Difference with the previous period beyond which an anomaly is flagged."
+      },
+      "payroll_payment_day": {
+        "label": "Payment day",
+        "help": "Day of the month on which salaries are paid."
+      },
+      "contracts_expiry_warning_days": {
+        "label": "Contract end alert (days)",
+        "help": "Days before a contract ends to raise the renewal alert."
+      },
+      "documents_default_language": {
+        "label": "Default language of generated documents",
+        "help": "When the employee's language is not set."
+      },
+      "performance_rating_scale_max": {
+        "label": "Maximum performance rating",
+        "help": "Upper bound of the rating scale."
+      },
+      "missions_default_per_diem_currency": {
+        "label": "Mission expense currency",
+        "help": "ISO code (CDF, USD)."
+      }
+    }
+  },
+  "documents": {
+    "intro": "All documents of the institution: search, download, versions, archiving and expiry dates. Access depends on each document's confidentiality.",
+    "empty": "No documents.",
+    "title_col": "Title",
+    "type": "Document type",
+    "employee": "Employee",
+    "version": "Version",
+    "expires_on": "Expires on",
+    "issued_on": "Issued on",
+    "size": "Size",
+    "download": "Download",
+    "upload": "Upload a document",
+    "uploaded": "Document saved.",
+    "file": "File",
+    "language": "Document language",
+    "visible_to_employee": "Visible to the employee in their space",
+    "type_default": "Same as the document type",
+    "confidentiality_label": "Confidentiality",
+    "confidentiality": {
+      "public": "Public",
+      "internal": "Internal",
+      "confidential": "Confidential",
+      "restricted": "Restricted"
+    },
+    "search": "Search (title, file name)",
+    "expiring": "Expired or expiring soon",
+    "status": {
+      "active": "Current",
+      "archived": "Archived",
+      "superseded": "Previous version"
+    },
+    "missing_intro": "Mandatory documents missing or expired in the records of employees in service.",
+    "none_missing": "No mandatory document is missing.",
+    "checksum": "SHA-256 fingerprint",
+    "uploaded_at": "Uploaded on",
+    "new_version": "Upload a new version",
+    "new_version_intro": "The current version is kept in the history as a \"previous version\".",
+    "archive": "Archive",
+    "archive_intro": "The document remains available to authorised people but leaves the current lists.",
+    "previous_versions": "Previous versions"
+  },
+  "employees": {
+    "hire": "Hire an employee",
+    "hire_submit": "Create the record",
+    "hire_intro": "If the identity document matches a person already known (employee of another institution), the new record is linked to them without duplicating their identity.",
+    "search": "Search",
+    "search_placeholder": "Name or staff number",
+    "empty": "No employee matches.",
+    "in_service": "In service",
+    "number": "Staff number",
+    "number_help": "Leave empty for automatic numbering (CODE-YEAR-00001).",
+    "name": "Full name",
+    "hire_date": "Hire date",
+    "seniority_date": "Seniority date",
+    "status_label": "Status",
+    "status": {
+      "pre_hire": "Recruited, not yet started",
+      "active": "Active",
+      "suspended": "Suspended",
+      "exited": "Left"
+    },
+    "sex": "Sex",
+    "sex_F": "Female",
+    "sex_M": "Male",
+    "step": "step {step}",
+    "last_name": "Last name",
+    "middle_name": "Middle name",
+    "first_name": "First name",
+    "birth_date": "Date of birth",
+    "birth_place": "Place of birth",
+    "nationality": "Nationality",
+    "nationality_help": "Two-letter ISO country code (CD, CG...).",
+    "marital_status": "Marital status",
+    "id_document_type": "Identity document",
+    "id_document_number": "Document number",
+    "id_document_help": "Used to detect an employee already known by another institution.",
+    "administrative_number": "Civil service number",
+    "service_card_number": "Service card number",
+    "situation": "Administrative situation",
+    "preferred_locale": "Language of the employee's documents",
+    "decision_reference": "Decision reference",
+    "supervisor": "Line manager",
+    "grade_step": "Step",
+    "emergency_name": "Emergency contact",
+    "emergency_phone": "Emergency contact phone",
+    "relationship": "Relationship",
+    "section": {
+      "identity": "Identity",
+      "administration": "Administrative situation",
+      "assignment": "Initial assignment and grade",
+      "contacts": "Contact details",
+      "documents": "Documents",
+      "history": "Status history"
+    },
+    "sections": "Record sections",
+    "created": "Record created.",
+    "edit": "Edit identity and record",
+    "missing_documents": "Missing mandatory documents: {list}.",
+    "no_contacts": "No contact details.",
+    "primary": "Primary",
+    "add_contact": "Add contact details",
+    "contact_type_label": "Type",
+    "contact_value": "Value",
+    "contact_label": "Note",
+    "contact_type": {
+      "phone": "Phone",
+      "email": "Email address",
+      "address": "Address",
+      "emergency_contact": "Emergency contact"
+    },
+    "reason": "Reason",
+    "change_status": "Change status",
+    "effective_date": "Effective date",
+    "account": "Employee user account",
+    "account_linked": "Linked account: {email}. The employee can open \"My file\".",
+    "account_none": "No linked account: the employee cannot view their record online.",
+    "account_user": "Account",
+    "contract": "Current contract",
+    "sensitive": "Personal data",
+    "sensitive_hidden": "Restricted to authorised people.",
+    "no_file": "No staff record is linked to your account in this institution. Please contact the HR department."
   }
 }

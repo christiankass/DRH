@@ -1,0 +1,18 @@
+import type { ModuleDef, ResourceDef } from "./types";
+import { personnelModules } from "./modules/personnel";
+
+/**
+ * Modules métier décrits de façon déclarative. Chaque lot ajoute son fichier dans ./modules.
+ * L'URL d'une ressource générique est /<module>/<ressource> ; d'une fiche /<module>/<ressource>/<id>.
+ */
+export const modules: Record<string, ModuleDef> = Object.fromEntries(
+  [...personnelModules].map((m) => [m.key, m]),
+);
+
+export function findModule(key: string): ModuleDef | undefined {
+  return modules[key];
+}
+
+export function findResource(moduleKey: string, resourceKey: string): ResourceDef | undefined {
+  return modules[moduleKey]?.resources.find((r) => r.key === resourceKey);
+}

@@ -116,7 +116,7 @@ réponse (en-tête `Idempotent-Replayed: true`) ; avec un contenu différent : `
 idempotency_conflict`. Les pointages Edge sont en plus dédupliqués par leur UUID d'origine
 (`INSERT … ON CONFLICT (id) DO NOTHING`).
 
-## 7. Endpoints livrés (lots L01 et L02)
+## 7. Endpoints livrés (lots L01 et suivants)
 
 ### 7.1 Authentification et compte (L01)
 
@@ -238,6 +238,28 @@ Erreurs : `401 invalid_credentials`, `403 account_locked`, `403 account_disabled
 ### `PUT /me/locale`
 
 Corps `{ "locale": "en" }` (valeurs `fr`, `en`). Réponse `200` avec l'utilisateur mis à jour.
+
+### 7.4 Dossiers agents, documents et paramètres (L03)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/employees` | Annuaire (`q`, `status`, `department_id`, `site_id`, `job_category_id`, `contract_type_id`, `sex`) ; les sortis sont exclus sauf `status=exited` | `employees.view` |
+| GET | `/employees/lookup` | Liste légère (matricule, nom) pour les listes de choix des autres modules | `employees.view` ou gestion d'un module RH |
+| POST | `/employees` | Engagement : identité (personne retrouvée par sa pièce d'identité si elle existe déjà, §3.4), dossier, matricule automatique `CODE-AAAA-00001`, statut initial, coordonnées, affectation et grade initiaux | `employees.manage` |
+| GET/PATCH | `/employees/{id}` | Dossier complet (affectation, grade, contrat en cours, coordonnées, historique, pièces manquantes) ; données sensibles seulement avec `employees.view_sensitive` (consultation journalisée) | `employees.view` / `employees.manage` |
+| POST | `/employees/{id}/status` | Changement de statut ou de situation administrative à une date (période précédente close la veille) | `employees.manage` |
+| PUT | `/employees/{id}/account` | Rattache le compte utilisateur de l'agent (accès au portail) | `users.manage` |
+| POST/PATCH/DELETE | `/employees/{id}/contacts[/{contact}]` | Coordonnées et contacts d'urgence | `employees.manage` |
+| CRUD | `/document-types` | Types de pièces (nationaux en lecture seule) | `documents.view` / `documents.manage` |
+| GET/POST | `/documents` | Recherche (`q`, `employee_id`, `category`, `status`, `expiring`, `owner_type`, `owner_id`) ; dépôt multipart (`file`, 20 Mo, extensions contrôlées, empreinte SHA-256) | `documents.view` / `documents.manage` |
+| GET/PATCH | `/documents/{id}` | Fiche et versions précédentes ; métadonnées | idem |
+| POST | `/documents/{id}/versions` | Nouvelle version (l'ancienne passe à `superseded`) | `documents.manage` |
+| POST | `/documents/{id}/archive` | Archivage électronique | `documents.manage` |
+| GET | `/documents/{id}/download` | Téléchargement (journalisé ; pièces confidentielles : `employees.view_sensitive`) | `documents.view` |
+| GET | `/documents/missing` | Pièces obligatoires manquantes ou expirées | `documents.view` |
+| GET | `/me/employee`, `/me/documents`, `/me/documents/{id}/download` | Portail agent : mon dossier et les pièces rendues visibles | authentifié, compte rattaché |
+| CRUD | `/reference-values` | Listes de valeurs bilingues (`domain`) ; lecture pour tout membre de l'institution | `settings.manage` |
+| GET/PUT | `/settings`, `/settings/{key}` | Paramètres versionnés de l'institution (âge de retraite, tolérances...) | `settings.manage` |
 
 ## 8. Catalogue cible par module (lots L02 à L14)
 

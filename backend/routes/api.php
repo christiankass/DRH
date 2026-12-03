@@ -12,7 +12,12 @@ use App\Modules\Organization\Http\Controllers\OrganizationController;
 use App\Modules\Organization\Http\Controllers\OrgUnitTypeController;
 use App\Modules\Organization\Http\Controllers\PlatformOrganizationController;
 use App\Modules\Organization\Http\Controllers\PositionController;
+use App\Modules\Organization\Http\Controllers\ReferenceValueController;
+use App\Modules\Organization\Http\Controllers\SettingController;
 use App\Modules\Organization\Http\Controllers\SiteController;
+use App\Modules\Personnel\Http\Controllers\DocumentController;
+use App\Modules\Personnel\Http\Controllers\DocumentTypeController;
+use App\Modules\Personnel\Http\Controllers\EmployeeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -80,5 +85,38 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('users/{user}/invitation', [UserController::class, 'resendInvitation'])->name('users.invitation');
         Route::get('permissions', [RoleController::class, 'permissions'])->name('permissions.index');
         Route::apiResource('roles', RoleController::class);
+
+        // M01 Paramètres : listes de valeurs et paramètres versionnés
+        Route::apiResource('reference-values', ReferenceValueController::class)->parameters(['reference-values' => 'id']);
+        Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::put('settings/{key}', [SettingController::class, 'update'])->where('key', '[a-z_.]+')->name('settings.update');
+
+        // M03 Dossiers agents
+        Route::get('employees/lookup', [EmployeeController::class, 'lookup'])->name('employees.lookup');
+        Route::get('employees', [EmployeeController::class, 'index'])->name('employees.index');
+        Route::post('employees', [EmployeeController::class, 'store'])->name('employees.store');
+        Route::get('employees/{employee}', [EmployeeController::class, 'show'])->name('employees.show');
+        Route::patch('employees/{employee}', [EmployeeController::class, 'update'])->name('employees.update');
+        Route::post('employees/{employee}/status', [EmployeeController::class, 'changeStatus'])->name('employees.status');
+        Route::put('employees/{employee}/account', [EmployeeController::class, 'linkAccount'])->name('employees.account');
+        Route::post('employees/{employee}/contacts', [EmployeeController::class, 'storeContact'])->name('employees.contacts.store');
+        Route::patch('employees/{employee}/contacts/{contact}', [EmployeeController::class, 'updateContact'])->name('employees.contacts.update');
+        Route::delete('employees/{employee}/contacts/{contact}', [EmployeeController::class, 'destroyContact'])->name('employees.contacts.destroy');
+
+        // M16 Gestion documentaire
+        Route::apiResource('document-types', DocumentTypeController::class)->parameters(['document-types' => 'id']);
+        Route::get('documents/missing', [DocumentController::class, 'missing'])->name('documents.missing');
+        Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
+        Route::post('documents', [DocumentController::class, 'store'])->name('documents.store');
+        Route::get('documents/{document}', [DocumentController::class, 'show'])->name('documents.show');
+        Route::patch('documents/{document}', [DocumentController::class, 'update'])->name('documents.update');
+        Route::post('documents/{document}/versions', [DocumentController::class, 'newVersion'])->name('documents.version');
+        Route::post('documents/{document}/archive', [DocumentController::class, 'archive'])->name('documents.archive');
+        Route::get('documents/{document}/download', [DocumentController::class, 'download'])->name('documents.download');
+
+        // Portail agent (§4) : mon dossier et mes documents
+        Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');
+        Route::get('me/documents', [DocumentController::class, 'mine'])->name('me.documents');
+        Route::get('me/documents/{document}/download', [DocumentController::class, 'downloadMine'])->name('me.documents.download');
     });
 });

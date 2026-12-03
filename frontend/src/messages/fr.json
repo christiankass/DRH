@@ -71,7 +71,8 @@
       "settings": "Paramètres",
       "audit": "Audit et synchronisation",
       "roles": "Rôles et permissions",
-      "security": "Sécurité du compte"
+      "security": "Sécurité du compte",
+      "my_file": "Mon dossier"
     }
   },
   "dashboard": {
@@ -457,5 +458,317 @@
     "dark": "Sombre",
     "system": "Système",
     "system_hint": "Suivre le réglage de l'appareil"
+  },
+  "res": {
+    "all": "Tous",
+    "filter": "Filtrer",
+    "empty": "Aucun élément pour le moment.",
+    "count": "Nombre d'éléments",
+    "created": "Élément créé.",
+    "deleted": "Élément supprimé.",
+    "edit": "Modifier",
+    "delete_title": "Supprimer",
+    "delete_intro": "La suppression est refusée tant que l'élément est utilisé ailleurs.",
+    "delete_confirm": "Supprimer définitivement cet élément ?",
+    "confirm": "Confirmez-vous cette opération ?",
+    "action_done": "Opération effectuée.",
+    "yes": "Oui",
+    "no": "Non",
+    "pagination": "Pagination",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "page_of": "Page {page} sur {pages}",
+    "tabs": {
+      "documents": {
+        "library": "Bibliothèque",
+        "missing": "Pièces manquantes",
+        "types": "Types de pièces"
+      },
+      "settings": {
+        "parameters": "Paramètres",
+        "reference-values": "Listes de valeurs"
+      }
+    },
+    "intro": {
+      "documents": {
+        "types": "Types de pièces du dossier : catégorie, confidentialité, pièce obligatoire, expiration et durée de conservation. Les types nationaux sont communs à toutes les institutions."
+      },
+      "settings": {
+        "reference-values": "Listes de valeurs bilingues utilisées dans les formulaires (situations administratives, pièces d'identité, types de sanction...). Les valeurs nationales sont communes et non modifiables ici."
+      }
+    },
+    "add": {
+      "documents": {
+        "types": "Ajouter un type de pièce"
+      },
+      "settings": {
+        "reference-values": "Ajouter une valeur"
+      }
+    },
+    "fields": {
+      "code": "Code",
+      "name": "Libellé",
+      "category": "Catégorie",
+      "confidentiality": "Confidentialité",
+      "retention_years": "Conservation (années)",
+      "is_required_for_employee": "Pièce obligatoire",
+      "has_expiry": "Avec date d'expiration",
+      "is_national": "Nationale",
+      "domain": "Liste",
+      "label": "Libellé",
+      "sort_order": "Ordre",
+      "is_active": "Active",
+      "status": "Statut",
+      "department_id": "Unité",
+      "site_id": "Site",
+      "position_id": "Poste",
+      "job_grade_id": "Grade",
+      "start_date": "Début",
+      "end_date": "Fin"
+    },
+    "help": {
+      "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
+      "is_required_for_employee": "Les dossiers sans cette pièce apparaissent dans les alertes « pièces manquantes »."
+    },
+    "options": {
+      "document_category": {
+        "identity": "Identité",
+        "education": "Diplômes et formation",
+        "contract": "Contrat",
+        "decision": "Décision",
+        "payroll": "Paie",
+        "mission": "Mission",
+        "attendance": "Présence",
+        "discipline": "Discipline",
+        "training": "Formation",
+        "recruitment": "Recrutement",
+        "other": "Autre"
+      },
+      "confidentiality": {
+        "public": "Public",
+        "internal": "Interne",
+        "confidential": "Confidentiel",
+        "restricted": "Restreint"
+      },
+      "reference_domain": {
+        "administrative_situation": "Situations administratives",
+        "id_document_type": "Pièces d'identité",
+        "marital_status": "Situations matrimoniales",
+        "relationship": "Liens de parenté",
+        "sanction_type": "Types de sanction",
+        "award_type": "Types de distinction",
+        "exit_reason": "Motifs de départ",
+        "mission_expense_type": "Types de frais de mission",
+        "training_domain": "Domaines de formation",
+        "benefit_type": "Types d'avantage"
+      },
+      "status": {
+        "active": "Actif",
+        "archived": "Archivé",
+        "superseded": "Remplacé",
+        "draft": "Brouillon"
+      }
+    },
+    "actions": {
+      "placeholder": "Action"
+    }
+  },
+  "settings": {
+    "intro": "Paramètres de l'institution, versionnés dans le temps : une nouvelle valeur s'applique à partir de sa date et l'ancienne reste dans l'historique. Aucune valeur officielle n'est pré-remplie.",
+    "modules": {
+      "M15": "Retraite et départs",
+      "M07": "Présences",
+      "M08": "Congés",
+      "M09": "Paie",
+      "M05": "Contrats",
+      "M16": "Documents",
+      "M12": "Évaluations",
+      "M13": "Missions"
+    },
+    "not_set": "non paramétré",
+    "since": "depuis le {date}",
+    "value": "Valeur",
+    "valid_from": "Applicable à partir du",
+    "valid_to": "Jusqu'au",
+    "keys": {
+      "retirement_age_limit": {
+        "label": "Âge limite de départ à la retraite",
+        "help": "En années. Sert aux départs prévisionnels (décision D-RET-1)."
+      },
+      "retirement_notice_months": {
+        "label": "Préavis de retraite (mois)",
+        "help": "Nombre de mois avant la date de retraite pour lancer la procédure."
+      },
+      "attendance_late_tolerance_minutes": {
+        "label": "Tolérance de retard (minutes)",
+        "help": "Au-delà, l'arrivée est comptée en retard (décision D-TEMPS-1)."
+      },
+      "attendance_default_start_time": {
+        "label": "Heure d'arrivée par défaut",
+        "help": "Utilisée lorsqu'aucun horaire n'est affecté à l'agent."
+      },
+      "attendance_default_end_time": {
+        "label": "Heure de départ par défaut",
+        "help": "Utilisée lorsqu'aucun horaire n'est affecté à l'agent."
+      },
+      "attendance_duplicate_window_seconds": {
+        "label": "Fenêtre de doublon des pointages (secondes)",
+        "help": "Deux pointages identiques dans cette fenêtre sont considérés comme un doublon."
+      },
+      "leave_count_saturday": {
+        "label": "Compter le samedi comme jour ouvrable",
+        "help": "Pour le décompte des jours de congé."
+      },
+      "leave_max_carry_over_days": {
+        "label": "Report maximal de congés (jours)",
+        "help": "Jours de congé non pris reportables sur l'année suivante (décision D-CONG-1)."
+      },
+      "payroll_variation_alert_percent": {
+        "label": "Seuil d'alerte de variation de paie (%)",
+        "help": "Écart avec la période précédente au-delà duquel une anomalie est signalée."
+      },
+      "payroll_payment_day": {
+        "label": "Jour de paiement",
+        "help": "Jour du mois prévu pour le paiement des salaires."
+      },
+      "contracts_expiry_warning_days": {
+        "label": "Alerte de fin de contrat (jours)",
+        "help": "Nombre de jours avant la fin d'un contrat pour l'alerte de renouvellement."
+      },
+      "documents_default_language": {
+        "label": "Langue par défaut des documents générés",
+        "help": "À défaut de la langue de l'agent."
+      },
+      "performance_rating_scale_max": {
+        "label": "Note maximale des évaluations",
+        "help": "Borne supérieure de l'échelle de notation."
+      },
+      "missions_default_per_diem_currency": {
+        "label": "Devise des frais de mission",
+        "help": "Code ISO (CDF, USD)."
+      }
+    }
+  },
+  "documents": {
+    "intro": "Tous les documents de l'institution : recherche, téléchargement, versions, archivage et dates d'expiration. L'accès dépend de la confidentialité de chaque pièce.",
+    "empty": "Aucun document.",
+    "title_col": "Titre",
+    "type": "Type de pièce",
+    "employee": "Agent",
+    "version": "Version",
+    "expires_on": "Expire le",
+    "issued_on": "Délivré le",
+    "size": "Taille",
+    "download": "Télécharger",
+    "upload": "Déposer un document",
+    "uploaded": "Document enregistré.",
+    "file": "Fichier",
+    "language": "Langue du document",
+    "visible_to_employee": "Visible par l'agent dans son espace",
+    "type_default": "Celle du type de pièce",
+    "confidentiality_label": "Confidentialité",
+    "confidentiality": {
+      "public": "Public",
+      "internal": "Interne",
+      "confidential": "Confidentiel",
+      "restricted": "Restreint"
+    },
+    "search": "Rechercher (titre, nom de fichier)",
+    "expiring": "Expirés ou bientôt expirés",
+    "status": {
+      "active": "En vigueur",
+      "archived": "Archivé",
+      "superseded": "Ancienne version"
+    },
+    "missing_intro": "Pièces obligatoires absentes ou expirées dans les dossiers des agents en service.",
+    "none_missing": "Aucune pièce obligatoire ne manque.",
+    "checksum": "Empreinte SHA-256",
+    "uploaded_at": "Déposé le",
+    "new_version": "Déposer une nouvelle version",
+    "new_version_intro": "La version actuelle est conservée dans l'historique et passe au statut « ancienne version ».",
+    "archive": "Archiver",
+    "archive_intro": "Le document reste consultable par les personnes habilitées mais sort des listes courantes.",
+    "previous_versions": "Versions précédentes"
+  },
+  "employees": {
+    "hire": "Engager un agent",
+    "hire_submit": "Créer le dossier",
+    "hire_intro": "Si la pièce d'identité correspond à une personne déjà connue (agent d'une autre institution), le nouveau dossier lui est rattaché sans dupliquer son identité.",
+    "search": "Rechercher",
+    "search_placeholder": "Nom, prénom ou matricule",
+    "empty": "Aucun agent ne correspond.",
+    "in_service": "En service",
+    "number": "Matricule",
+    "number_help": "Laisser vide pour une numérotation automatique (CODE-ANNÉE-00001).",
+    "name": "Nom complet",
+    "hire_date": "Date d'engagement",
+    "seniority_date": "Date d'ancienneté",
+    "status_label": "Statut",
+    "status": {
+      "pre_hire": "Recruté, non installé",
+      "active": "Actif",
+      "suspended": "Suspendu",
+      "exited": "Sorti"
+    },
+    "sex": "Sexe",
+    "sex_F": "Féminin",
+    "sex_M": "Masculin",
+    "step": "échelon {step}",
+    "last_name": "Nom",
+    "middle_name": "Postnom",
+    "first_name": "Prénom",
+    "birth_date": "Date de naissance",
+    "birth_place": "Lieu de naissance",
+    "nationality": "Nationalité",
+    "nationality_help": "Code pays ISO à deux lettres (CD, CG...).",
+    "marital_status": "Situation matrimoniale",
+    "id_document_type": "Pièce d'identité",
+    "id_document_number": "Numéro de la pièce",
+    "id_document_help": "Permet de détecter un agent déjà connu d'une autre institution.",
+    "administrative_number": "Matricule administratif",
+    "service_card_number": "N° de carte de service",
+    "situation": "Situation administrative",
+    "preferred_locale": "Langue des documents de l'agent",
+    "decision_reference": "Référence de l'acte",
+    "supervisor": "Supérieur hiérarchique",
+    "grade_step": "Échelon",
+    "emergency_name": "Personne à contacter",
+    "emergency_phone": "Téléphone de la personne à contacter",
+    "relationship": "Lien",
+    "section": {
+      "identity": "Identité",
+      "administration": "Situation administrative",
+      "assignment": "Affectation et grade initiaux",
+      "contacts": "Coordonnées",
+      "documents": "Documents",
+      "history": "Historique des statuts"
+    },
+    "sections": "Sections du dossier",
+    "created": "Dossier créé.",
+    "edit": "Modifier l'identité et le dossier",
+    "missing_documents": "Pièces obligatoires manquantes : {list}.",
+    "no_contacts": "Aucune coordonnée.",
+    "primary": "Principale",
+    "add_contact": "Ajouter une coordonnée",
+    "contact_type_label": "Type",
+    "contact_value": "Valeur",
+    "contact_label": "Précision",
+    "contact_type": {
+      "phone": "Téléphone",
+      "email": "Adresse e-mail",
+      "address": "Adresse",
+      "emergency_contact": "Contact d'urgence"
+    },
+    "reason": "Motif",
+    "change_status": "Changer le statut",
+    "effective_date": "Date d'effet",
+    "account": "Compte utilisateur de l'agent",
+    "account_linked": "Compte rattaché : {email}. L'agent accède à « Mon dossier ».",
+    "account_none": "Aucun compte rattaché : l'agent ne peut pas consulter son dossier en ligne.",
+    "account_user": "Compte",
+    "contract": "Contrat en cours",
+    "sensitive": "Données personnelles",
+    "sensitive_hidden": "Réservées aux personnes habilitées.",
+    "no_file": "Aucun dossier agent n'est rattaché à votre compte dans cette institution. Contactez le service RH."
   }
 }

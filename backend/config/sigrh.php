@@ -34,6 +34,15 @@ return [
     // Adresse de l'interface web, pour les liens envoyés par e-mail ({locale} est remplacé).
     'frontend_url' => env('SIGRH_FRONTEND_URL', 'http://localhost:3000'),
 
+    // Gestion documentaire (M16) : disque privé, taille maximale (Ko), extensions acceptées.
+    'documents' => [
+        'disk' => env('DOCUMENTS_DISK', env('FILESYSTEM_DISK', 's3')),
+        'max_kb' => (int) env('DOCUMENTS_MAX_KB', 20480),
+        'extensions' => ['pdf', 'jpg', 'jpeg', 'png', 'webp', 'doc', 'docx', 'xls', 'xlsx', 'odt', 'ods', 'csv', 'txt'],
+        // Alerte d'expiration : nombre de jours avant la date d'expiration.
+        'expiry_warning_days' => (int) env('DOCUMENTS_EXPIRY_WARNING_DAYS', 60),
+    ],
+
     'tenancy' => [
         'header' => 'X-Organization-Id',
         'justification_header' => 'X-Access-Justification',

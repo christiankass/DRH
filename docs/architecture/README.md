@@ -36,7 +36,14 @@ flowchart LR
   langue, menu complet des 18 modules (pages « à venir » pour les lots suivants).
 - 27 tests backend sur PostgreSQL réel avec RLS, CI GitHub Actions, Docker Compose.
 
-## Reste à faire dans le lot L01
+## Lots livrés ensuite
+
+| Lot | Contenu |
+|---|---|
+| L02 | Structure administrative : sites, types d'unités, organigramme, catégories, grades, postes |
+| L03 | Dossiers agents (M03), gestion documentaire (M16), paramètres et listes de valeurs (M01), portail « Mon dossier » ; socle générique `CrudController` (API) et moteur de ressources déclaratives (`frontend/src/lib/resources`) réutilisés par les lots suivants |
+
+## Reste à faire dans le lot L01 (historique)
 
 - Second facteur TOTP (les comptes `mfa_enabled` sont aujourd'hui refusés à la connexion).
 - Réinitialisation du mot de passe par e-mail (FR/EN).
