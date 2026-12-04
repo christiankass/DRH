@@ -40,7 +40,7 @@ export const navigation: NavGroup[] = [
       { key: "careers", href: "/careers", module: "M06", lot: "L04", permission: "careers.view", available: true },
       { key: "attendance", href: "/attendance", module: "M07", lot: "L05", permission: "attendance.view", available: true },
       { key: "leave", href: "/leave", module: "M08", lot: "L06", permission: "leave.view", available: true },
-      { key: "training", href: "/training", module: "M11", lot: "L10", permission: "training.view" },
+      { key: "training", href: "/training", module: "M11", lot: "L10", permission: "training.view", available: true },
       { key: "performance", href: "/performance", module: "M12", lot: "L11", permission: "performance.view" },
       { key: "missions", href: "/missions", module: "M13", lot: "L12", permission: "missions.view" },
       { key: "discipline", href: "/discipline", module: "M14", lot: "L11", permission: "discipline.view" },

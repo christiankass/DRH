@@ -355,6 +355,22 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 | GET | `/applications/{id}/engagement` | Données de la fiche d'engagement imprimable | `recruitment.view` |
 | CRUD | `/candidate-evaluations` | Présélection, tests, entretiens ; une note fait avancer la candidature (présélectionnée, test passé, entretien passé) | idem |
 
+### 7.10 Formations et compétences (L10)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/competencies` | Référentiel : compétences nationales (lecture seule) et propres à l'institution ; domaine = liste de valeurs `training_domain` | `training.view` / `training.manage` |
+| CRUD | `/training-programs` | Catalogue ; compétences développées et niveau visé (`competencies: [{competency_id, target_level}]` ou `competency_id` + `target_level` pour en ajouter une) ; programme certifiant | idem |
+| CRUD | `/training-sessions` (+ `/{id}/{open,start,complete,cancel}`) | Sessions : dates, lieu, modalité, formateurs, langue, coût et financement, capacité ; l'annulation annule les inscriptions | idem |
+| CRUD | `/employee-trainings` (+ `/{id}/result`, `/{id}/cancel`) | Inscriptions dans la limite des places (409 `session_full`, `session_not_open`), une par agent et par session ; formations externes déclarées ; résultat (présent, réussi, échec, absent, note, avis 1 à 5) une fois la session commencée (409 `session_not_started`) | idem |
+| CRUD | `/employee-certifications` (`?expiring=1&days=90`) | Certifications et attestations ; statut valide, bientôt expirée ou expirée | idem |
+| GET/POST | `/employee-competencies` | Évaluations de compétences en ajout seul (niveau 1 à 5, échelle à confirmer) | idem |
+| GET | `/competency-matrix` (`?department_id=&competency_id=&min_level=`) | Cartographie : dernier niveau de chaque agent en activité, couverture et niveau moyen par compétence | `training.view` |
+| CRUD | `/training-needs` (+ `/{id}/{plan,address,dismiss}`) | Besoins individuels ou par unité | idem |
+| GET | `/me/trainings` | Portail agent : mes formations | compte rattaché |
+
+**Formation réussie.** Les compétences du programme sont portées au niveau visé (nouvelle ligne d'historique, jamais à la baisse) ; un programme certifiant crée l'attestation ; les besoins de l'agent sur ces compétences sont marqués traités.
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

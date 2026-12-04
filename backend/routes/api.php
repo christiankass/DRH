@@ -59,6 +59,13 @@ use App\Modules\Recruitment\Http\Controllers\CandidateEvaluationController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentNeedController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentOfferController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentPlanController;
+use App\Modules\Training\Http\Controllers\CompetencyController;
+use App\Modules\Training\Http\Controllers\EmployeeCertificationController;
+use App\Modules\Training\Http\Controllers\EmployeeCompetencyController;
+use App\Modules\Training\Http\Controllers\EmployeeTrainingController;
+use App\Modules\Training\Http\Controllers\TrainingNeedController;
+use App\Modules\Training\Http\Controllers\TrainingProgramController;
+use App\Modules\Training\Http\Controllers\TrainingSessionController;
 use App\Modules\Workflow\Http\Controllers\InboxController;
 use App\Modules\Workflow\Http\Controllers\WorkflowDefinitionController;
 use App\Modules\Workflow\Http\Controllers\WorkflowStepController;
@@ -289,6 +296,23 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('applications/{id}/engagement', [ApplicationController::class, 'engagement'])->name('applications.engagement');
         Route::apiResource('applications', ApplicationController::class)->parameters(['applications' => 'id']);
         Route::apiResource('candidate-evaluations', CandidateEvaluationController::class)->parameters(['candidate-evaluations' => 'id']);
+
+        // M11 Formations et compétences
+        Route::apiResource('competencies', CompetencyController::class)->parameters(['competencies' => 'id']);
+        Route::get('competency-matrix', [EmployeeCompetencyController::class, 'matrix'])->name('competency-matrix');
+        Route::apiResource('employee-competencies', EmployeeCompetencyController::class)->parameters(['employee-competencies' => 'id']);
+        Route::apiResource('training-programs', TrainingProgramController::class)->parameters(['training-programs' => 'id']);
+        Route::post('training-sessions/{id}/{action}', [TrainingSessionController::class, 'transition'])
+            ->whereIn('action', ['open', 'start', 'complete', 'cancel'])->name('training-sessions.transition');
+        Route::apiResource('training-sessions', TrainingSessionController::class)->parameters(['training-sessions' => 'id']);
+        Route::post('employee-trainings/{id}/result', [EmployeeTrainingController::class, 'result'])->name('employee-trainings.result');
+        Route::post('employee-trainings/{id}/cancel', [EmployeeTrainingController::class, 'cancel'])->name('employee-trainings.cancel');
+        Route::apiResource('employee-trainings', EmployeeTrainingController::class)->parameters(['employee-trainings' => 'id']);
+        Route::apiResource('employee-certifications', EmployeeCertificationController::class)->parameters(['employee-certifications' => 'id']);
+        Route::post('training-needs/{id}/{action}', [TrainingNeedController::class, 'transition'])
+            ->whereIn('action', ['plan', 'address', 'dismiss'])->name('training-needs.transition');
+        Route::apiResource('training-needs', TrainingNeedController::class)->parameters(['training-needs' => 'id']);
+        Route::get('me/trainings', [EmployeeTrainingController::class, 'mine'])->name('me.trainings');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

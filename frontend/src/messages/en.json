@@ -542,6 +542,16 @@
         "evaluations": "Evaluations",
         "needs": "Needs",
         "plans": "Recruitment plans"
+      },
+      "training": {
+        "matrix": "Skills map",
+        "sessions": "Sessions",
+        "participants": "Participations",
+        "programs": "Catalogue",
+        "certifications": "Certifications",
+        "assessments": "Skill assessments",
+        "needs": "Needs",
+        "competencies": "Framework"
       }
     },
     "intro": {
@@ -600,6 +610,15 @@
         "evaluations": "Screening, written or practical tests and interviews. A scored evaluation moves the application to the matching step.",
         "needs": "Staffing needs raised by units. A need is validated by someone other than its author before any offer.",
         "plans": "Annual recruitment plans grouping the needs of the year."
+      },
+      "training": {
+        "sessions": "Scheduled sessions of the programs: venue, trainers, language, cost and funding. Registrations stop at the session's capacity.",
+        "participants": "Employees' training history: session registrations and declared external trainings. A passed training brings the program's skills to the target level and, for a certifying program, creates the certificate.",
+        "programs": "Catalogue of programs and the skills they develop. Add one skill at a time with its target level.",
+        "certifications": "Certifications, professional diplomas and certificates. Tick “Ending soon” to see those to renew within 90 days.",
+        "assessments": "Append-only skill assessments: the history is kept, the skills map uses the latest assessment.",
+        "needs": "Training needs of an employee or a unit. They are marked addressed when the employee passes a training that develops the skill.",
+        "competencies": "Skills framework: national skills are shared by all institutions and cannot be changed here."
       }
     },
     "add": {
@@ -657,6 +676,15 @@
         "evaluations": "Schedule or score an evaluation",
         "needs": "Raise a need",
         "plans": "Create a plan"
+      },
+      "training": {
+        "sessions": "Schedule a session",
+        "participants": "Register an employee or declare an external training",
+        "programs": "Add a program",
+        "certifications": "Record a certification",
+        "assessments": "Assess a skill",
+        "needs": "Raise a need",
+        "competencies": "Add a skill"
       }
     },
     "fields": {
@@ -910,7 +938,37 @@
       "submitted_at": "Submitted on",
       "title": "Title",
       "total_score": "Consolidated score (out of 100)",
-      "years_of_experience": "Years of experience"
+      "years_of_experience": "Years of experience",
+      "assessed_at": "Assessed on",
+      "capacity": "Capacity",
+      "certificate_number": "Number",
+      "competencies_label": "Skills (target level)",
+      "competency_id": "Skill",
+      "cost_amount": "Cost",
+      "cost_currency": "Cost currency",
+      "delivery_mode": "Delivery",
+      "domain_code": "Domain",
+      "duration_hours": "Duration (hours)",
+      "evaluation_comment": "Participant comment",
+      "evaluation_rating": "Participant rating",
+      "expires_on": "Expires on",
+      "external_provider": "Provider (external training)",
+      "external_title": "Title (external training)",
+      "funding_source": "Funding",
+      "is_certifying": "Certifying",
+      "issued_on": "Issued on",
+      "issuer": "Issued by",
+      "language": "Language",
+      "level": "Level",
+      "location": "Venue",
+      "participants_count": "Registered",
+      "provider": "Provider",
+      "sessions_count": "Sessions",
+      "target_level": "Target level",
+      "trainer_employee_id": "Internal trainer",
+      "trainer_names": "External trainers",
+      "training_program_id": "Program",
+      "training_session_id": "Session"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -957,7 +1015,12 @@
       "id_document_type_code": "With the number, finds a person already known.",
       "recruitment_need_id": "Only validated needs are listed.",
       "score": "The score moves the application forward (test taken, interview held).",
-      "openings": "By default: the need's headcount, otherwise 1."
+      "openings": "By default: the need's headcount, otherwise 1.",
+      "competency_id": "Skill developed by the program; it is added to the skills already linked.",
+      "evaluation_rating": "From 1 (dissatisfied) to 5 (very satisfied).",
+      "is_certifying": "A pass automatically creates the employee's certificate.",
+      "level": "From 1 (basic) to 5 (expert). The scale is still to be confirmed by the institution.",
+      "training_session_id": "Leave empty to declare a training taken outside the catalogue (title required)."
     },
     "options": {
       "document_category": {
@@ -1048,7 +1111,16 @@
         "selection": "Selection",
         "shortlisted": "Shortlisted",
         "tested": "Tested",
-        "withdrawn": "Withdrawn"
+        "withdrawn": "Withdrawn",
+        "absent": "Absent",
+        "addressed": "Addressed",
+        "attended": "Attended",
+        "dismissed": "Dismissed",
+        "in_progress": "In progress",
+        "nominated": "Nominated",
+        "registered": "Registered",
+        "expiring": "Expiring soon",
+        "expired": "Expired"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -1286,6 +1358,41 @@
         "medium": "Medium",
         "high": "High",
         "critical": "Critical"
+      },
+      "competency_source": {
+        "self": "Self-assessment",
+        "supervisor": "Supervisor",
+        "certification": "Certification",
+        "evaluation": "Annual review"
+      },
+      "delivery_mode": {
+        "onsite": "On site",
+        "online": "Online",
+        "hybrid": "Hybrid"
+      },
+      "language": {
+        "fr": "French",
+        "en": "English"
+      },
+      "need_source": {
+        "evaluation": "Review",
+        "supervisor": "Supervisor",
+        "self": "Employee",
+        "strategic_plan": "Strategic plan"
+      },
+      "level": {
+        "1": "1 · Basic",
+        "2": "2 · Guided practice",
+        "3": "3 · Independent",
+        "4": "4 · Advanced",
+        "5": "5 · Expert"
+      },
+      "rating": {
+        "1": "1 · Dissatisfied",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5 · Very satisfied"
       }
     },
     "actions": {
@@ -1318,7 +1425,13 @@
       "rank": "Rank candidates",
       "select_candidate": "Select",
       "shortlist": "Shortlist",
-      "withdraw": "Withdraw"
+      "withdraw": "Withdraw",
+      "address": "Mark addressed",
+      "dismiss": "Dismiss",
+      "open_registrations": "Open registrations",
+      "plan": "Plan",
+      "record_result": "Record the result",
+      "start": "Start"
     }
   },
   "settings": {
@@ -1768,5 +1881,18 @@
     "signature_employee": "The employee",
     "print": "Print or save as PDF",
     "back": "Back to the application"
+  },
+  "training": {
+    "matrix_title": "Skills map",
+    "matrix_intro": "Latest assessed level of each active employee, by skill. Filter by unit to see a department's coverage.",
+    "matrix_empty": "No skill assessed for these criteria.",
+    "min_level": "Minimum level",
+    "coverage": "Coverage",
+    "coverage_cell": "{count, plural, one {# employee} other {# employees}} · avg. {average}",
+    "record_assessment": "Assess a skill",
+    "section_title": "Training and skills",
+    "trainings": "Trainings",
+    "certifications": "Certifications",
+    "competencies": "Skills (latest level)"
   }
 }

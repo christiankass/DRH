@@ -13,15 +13,18 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 
 /** Portail agent (§4) : mon dossier, mon historique, mes documents autorisés. */
+type MyTraining = { id: string; title: string | null; provider: string | null; start_date: string | null; end_date: string | null; status: string };
+
 export default async function MyFilePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const session = await getSession(locale);
   if (session.status !== "ok") return null;
   const t = await getTranslations();
-  const [mine, docs] = await Promise.all([
+  const [mine, docs, trainings] = await Promise.all([
     api<{ data: EmployeeDetail | null }>("/me/employee", { locale }),
     api<{ data: DocumentRow[] }>("/me/documents", { locale }),
+    api<{ data: MyTraining[] }>("/me/trainings", { locale }).catch(() => ({ data: [] as MyTraining[] })),
   ]);
   const e = mine.data;
 
@@ -40,6 +43,14 @@ export default async function MyFilePage({ params }: { params: Promise<{ locale:
             </ul>
           </section>
           <CareerSection employeeId={e.id} locale={locale} self />
+          <section>
+            <h2>{t("training.trainings")}</h2>
+            {trainings.data.length === 0 ? <p className="muted">{t("res.empty")}</p> : (
+              <ul className="card">{trainings.data.map((x) => (
+                <li key={x.id}>{x.title}{x.provider ? ` · ${x.provider}` : ""} · {formatDate(x.start_date, locale)} → {formatDate(x.end_date, locale)} · {t(`res.options.status.${x.status}`)}</li>
+              ))}</ul>
+            )}
+          </section>
           <section>
             <h2>{t("employees.section.documents")}</h2>
             <DocumentTable docs={docs.data} locale={locale} self showEmployee={false} />

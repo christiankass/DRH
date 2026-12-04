@@ -542,6 +542,16 @@
         "evaluations": "Évaluations",
         "needs": "Besoins",
         "plans": "Plans de recrutement"
+      },
+      "training": {
+        "matrix": "Cartographie",
+        "sessions": "Sessions",
+        "participants": "Participations",
+        "programs": "Catalogue",
+        "certifications": "Certifications",
+        "assessments": "Évaluations de compétences",
+        "needs": "Besoins",
+        "competencies": "Référentiel"
       }
     },
     "intro": {
@@ -600,6 +610,15 @@
         "evaluations": "Présélection, tests écrits ou pratiques et entretiens. Une évaluation notée fait avancer la candidature à l'étape correspondante.",
         "needs": "Besoins en personnel exprimés par les unités. Un besoin est validé par une autre personne que son auteur avant toute offre.",
         "plans": "Plans de recrutement annuels qui regroupent les besoins de l'exercice."
+      },
+      "training": {
+        "sessions": "Sessions planifiées des programmes : lieu, formateurs, langue, coût et financement. Les inscriptions s'arrêtent à la capacité de la session.",
+        "participants": "Historique de formation des agents : inscriptions aux sessions et formations externes déclarées. Une formation réussie porte les compétences du programme au niveau visé et, pour un programme certifiant, crée l'attestation.",
+        "programs": "Catalogue des programmes et compétences qu'ils développent. Ajoutez une compétence à la fois avec son niveau visé.",
+        "certifications": "Certifications, diplômes professionnels et attestations. Cochez « Fin prochaine » pour voir celles à renouveler dans les 90 jours.",
+        "assessments": "Évaluations de compétences en ajout seul : l'historique est conservé, la cartographie retient la dernière évaluation.",
+        "needs": "Besoins en formation d'un agent ou d'une unité. Ils sont marqués traités quand l'agent réussit une formation qui développe la compétence.",
+        "competencies": "Référentiel des compétences : les compétences nationales sont communes à toutes les institutions et ne se modifient pas ici."
       }
     },
     "add": {
@@ -657,6 +676,15 @@
         "evaluations": "Planifier ou noter une évaluation",
         "needs": "Exprimer un besoin",
         "plans": "Créer un plan"
+      },
+      "training": {
+        "sessions": "Planifier une session",
+        "participants": "Inscrire un agent ou déclarer une formation externe",
+        "programs": "Ajouter un programme",
+        "certifications": "Enregistrer une certification",
+        "assessments": "Évaluer une compétence",
+        "needs": "Exprimer un besoin",
+        "competencies": "Ajouter une compétence"
       }
     },
     "fields": {
@@ -910,7 +938,37 @@
       "submitted_at": "Déposée le",
       "title": "Intitulé",
       "total_score": "Note consolidée (sur 100)",
-      "years_of_experience": "Années d'expérience"
+      "years_of_experience": "Années d'expérience",
+      "assessed_at": "Évaluée le",
+      "capacity": "Capacité",
+      "certificate_number": "Numéro",
+      "competencies_label": "Compétences (niveau visé)",
+      "competency_id": "Compétence",
+      "cost_amount": "Coût",
+      "cost_currency": "Devise du coût",
+      "delivery_mode": "Modalité",
+      "domain_code": "Domaine",
+      "duration_hours": "Durée (heures)",
+      "evaluation_comment": "Commentaire du participant",
+      "evaluation_rating": "Avis du participant",
+      "expires_on": "Expire le",
+      "external_provider": "Organisme (formation externe)",
+      "external_title": "Intitulé (formation externe)",
+      "funding_source": "Financement",
+      "is_certifying": "Certifiant",
+      "issued_on": "Délivrée le",
+      "issuer": "Délivrée par",
+      "language": "Langue",
+      "level": "Niveau",
+      "location": "Lieu",
+      "participants_count": "Inscrits",
+      "provider": "Organisme",
+      "sessions_count": "Sessions",
+      "target_level": "Niveau visé",
+      "trainer_employee_id": "Formateur interne",
+      "trainer_names": "Formateurs externes",
+      "training_program_id": "Programme",
+      "training_session_id": "Session"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -957,7 +1015,12 @@
       "id_document_type_code": "Avec le numéro, permet de retrouver une personne déjà connue.",
       "recruitment_need_id": "Seuls les besoins validés sont proposés.",
       "score": "La note fait avancer la candidature (test passé, entretien passé).",
-      "openings": "Par défaut : l'effectif du besoin, sinon 1."
+      "openings": "Par défaut : l'effectif du besoin, sinon 1.",
+      "competency_id": "Compétence développée par le programme ; elle s'ajoute aux compétences déjà liées.",
+      "evaluation_rating": "De 1 (insatisfait) à 5 (très satisfait).",
+      "is_certifying": "Une réussite crée automatiquement l'attestation de l'agent.",
+      "level": "De 1 (notions) à 5 (expert). L'échelle reste à confirmer par l'institution.",
+      "training_session_id": "Laissez vide pour déclarer une formation suivie hors catalogue (intitulé obligatoire)."
     },
     "options": {
       "document_category": {
@@ -1048,7 +1111,16 @@
         "selection": "En sélection",
         "shortlisted": "Présélectionnée",
         "tested": "Test passé",
-        "withdrawn": "Retirée"
+        "withdrawn": "Retirée",
+        "absent": "Absent",
+        "addressed": "Traité",
+        "attended": "Présent",
+        "dismissed": "Écarté",
+        "in_progress": "En cours",
+        "nominated": "Proposé",
+        "registered": "Inscrit",
+        "expiring": "Bientôt expirée",
+        "expired": "Expirée"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -1286,6 +1358,41 @@
         "medium": "Moyenne",
         "high": "Haute",
         "critical": "Critique"
+      },
+      "competency_source": {
+        "self": "Auto-évaluation",
+        "supervisor": "Supérieur",
+        "certification": "Certification",
+        "evaluation": "Évaluation annuelle"
+      },
+      "delivery_mode": {
+        "onsite": "Présentiel",
+        "online": "À distance",
+        "hybrid": "Hybride"
+      },
+      "language": {
+        "fr": "Français",
+        "en": "Anglais"
+      },
+      "need_source": {
+        "evaluation": "Évaluation",
+        "supervisor": "Supérieur",
+        "self": "Agent",
+        "strategic_plan": "Plan stratégique"
+      },
+      "level": {
+        "1": "1 · Notions",
+        "2": "2 · Pratique guidée",
+        "3": "3 · Autonome",
+        "4": "4 · Avancé",
+        "5": "5 · Expert"
+      },
+      "rating": {
+        "1": "1 · Insatisfait",
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5 · Très satisfait"
       }
     },
     "actions": {
@@ -1318,7 +1425,13 @@
       "rank": "Classer les candidats",
       "select_candidate": "Retenir",
       "shortlist": "Présélectionner",
-      "withdraw": "Retirer"
+      "withdraw": "Retirer",
+      "address": "Marquer traité",
+      "dismiss": "Écarter",
+      "open_registrations": "Ouvrir les inscriptions",
+      "plan": "Planifier",
+      "record_result": "Saisir le résultat",
+      "start": "Démarrer"
     }
   },
   "settings": {
@@ -1768,5 +1881,18 @@
     "signature_employee": "L'agent",
     "print": "Imprimer ou enregistrer en PDF",
     "back": "Retour à la candidature"
+  },
+  "training": {
+    "matrix_title": "Cartographie des compétences",
+    "matrix_intro": "Dernier niveau évalué de chaque agent en activité, par compétence. Filtrez par unité pour voir la couverture d'un service.",
+    "matrix_empty": "Aucune compétence évaluée pour ces critères.",
+    "min_level": "Niveau minimal",
+    "coverage": "Couverture",
+    "coverage_cell": "{count, plural, one {# agent} other {# agents}} · moy. {average}",
+    "record_assessment": "Évaluer une compétence",
+    "section_title": "Formations et compétences",
+    "trainings": "Formations suivies",
+    "certifications": "Certifications",
+    "competencies": "Compétences (dernier niveau)"
   }
 }
