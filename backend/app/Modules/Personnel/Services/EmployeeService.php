@@ -147,6 +147,10 @@ class EmployeeService
     /** Identifiant de la personne (existante ou créée). */
     private function resolvePerson(array $data): string
     {
+        if (! empty($data['person_id'])) {
+            // Personne déjà connue de l'institution (candidat engagé, M04).
+            return $data['person_id'];
+        }
         if (! empty($data['id_document_type_code']) && ! empty($data['id_document_number'])) {
             $existing = DB::selectOne('SELECT app_find_person_by_identity(?, ?) AS id', [$data['id_document_type_code'], $data['id_document_number']])?->id;
             if ($existing) {

@@ -534,6 +534,14 @@
       },
       "benefits": {
         "compensations": "Individual items"
+      },
+      "recruitment": {
+        "offers": "Offers",
+        "applications": "Applications",
+        "candidates": "Candidates",
+        "evaluations": "Evaluations",
+        "needs": "Needs",
+        "plans": "Recruitment plans"
       }
     },
     "intro": {
@@ -584,6 +592,14 @@
       },
       "benefits": {
         "compensations": "Bonuses, allowances, benefits in kind and deductions granted individually to an employee by decision. They enter the payroll once approved by someone other than their author."
+      },
+      "recruitment": {
+        "offers": "Job offers in French and English. An offer linked to a need takes its position and headcount. Ranking computes each application's score: the average of scored evaluations, out of 100.",
+        "applications": "Applications, from receipt to hiring. Hiring creates the employee record from the candidate's identity, without re-entry, and can prepare a draft contract.",
+        "candidates": "The institution's candidates. A person already known (same identity document) is found again. Consent to data processing is required.",
+        "evaluations": "Screening, written or practical tests and interviews. A scored evaluation moves the application to the matching step.",
+        "needs": "Staffing needs raised by units. A need is validated by someone other than its author before any offer.",
+        "plans": "Annual recruitment plans grouping the needs of the year."
       }
     },
     "add": {
@@ -633,6 +649,14 @@
       },
       "benefits": {
         "compensations": "Grant an item"
+      },
+      "recruitment": {
+        "offers": "Write an offer",
+        "applications": "Record an application",
+        "candidates": "Add a candidate",
+        "evaluations": "Schedule or score an evaluation",
+        "needs": "Raise a need",
+        "plans": "Create a plan"
       }
     },
     "fields": {
@@ -842,7 +866,51 @@
       "target_period_id": "Applied in period",
       "unverified": "To verify only",
       "verified": "Verified",
-      "version": "Version"
+      "version": "Version",
+      "application_id": "Application",
+      "applications_count": "Applications",
+      "birth_date": "Date of birth",
+      "birth_place": "Place of birth",
+      "candidate": "Candidate",
+      "candidate_id": "Candidate",
+      "closes_at": "Applications close",
+      "consent": "Candidate consent",
+      "consent_given_at": "Consent given on",
+      "contract_end_date": "Contract end",
+      "create_contract": "Prepare the contract",
+      "description": "Description",
+      "email": "Email",
+      "evaluation_type": "Evaluation type",
+      "final_rank": "Rank",
+      "first_name": "First name",
+      "fiscal_year": "Fiscal year",
+      "full_name": "Full name",
+      "headcount": "Headcount",
+      "highest_degree": "Highest degree",
+      "hire_date": "Hire date",
+      "hired": "Hired",
+      "id_document_number": "Document number",
+      "id_document_type_code": "Identity document",
+      "last_name": "Last name",
+      "max_score": "Maximum score",
+      "middle_name": "Middle name",
+      "needs_count": "Needs",
+      "offer": "Offer",
+      "openings": "Openings",
+      "phone": "Phone",
+      "priority": "Priority",
+      "recruitment_need_id": "Staffing need",
+      "recruitment_offer_id": "Offer",
+      "recruitment_plan_id": "Recruitment plan",
+      "requirements": "Requirements",
+      "scheduled_at": "Scheduled for",
+      "score": "Score",
+      "search": "Search",
+      "sex": "Sex",
+      "submitted_at": "Submitted on",
+      "title": "Title",
+      "total_score": "Consolidated score (out of 100)",
+      "years_of_experience": "Years of experience"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -882,7 +950,14 @@
       "param_unit_base": "For an hourly rate: base components, divided by the divisor, then multiplied by the uplift.",
       "payroll_component_id": "The component describes the benefit (housing, transport...); without a calculation rule, the amount granted here is paid as is.",
       "rate": "1 unit of base currency = rate × quote currency.",
-      "target_period_id": "Open period in which the adjustment will be paid or deducted."
+      "target_period_id": "Open period in which the adjustment will be paid or deducted.",
+      "consent": "Required: the candidate accepts the processing of their data for this recruitment.",
+      "create_contract": "Creates a draft contract (reference ENG-employee number), to be submitted for approval.",
+      "department_id": "By default: the unit of the need or of the offer's position.",
+      "id_document_type_code": "With the number, finds a person already known.",
+      "recruitment_need_id": "Only validated needs are listed.",
+      "score": "The score moves the application forward (test taken, interview held).",
+      "openings": "By default: the need's headcount, otherwise 1."
     },
     "options": {
       "document_category": {
@@ -960,7 +1035,20 @@
         "partially_failed": "Partly failed",
         "failed": "Failed",
         "returned": "Returned by the bank",
-        "flagged": "Anomaly"
+        "flagged": "Anomaly",
+        "filled": "Filled",
+        "hired": "Hired",
+        "identified": "Identified",
+        "in_recruitment": "Being recruited",
+        "interviewed": "Interviewed",
+        "published": "Published",
+        "ranked": "Ranked",
+        "received": "Received",
+        "selected": "Selected",
+        "selection": "Selection",
+        "shortlisted": "Shortlisted",
+        "tested": "Tested",
+        "withdrawn": "Withdrawn"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -1186,6 +1274,18 @@
         "regularization": "Adjustments",
         "final_settlement": "Final settlement",
         "simulation": "Simulation"
+      },
+      "evaluation_type": {
+        "screening": "Screening",
+        "written_test": "Written test",
+        "practical_test": "Practical test",
+        "interview": "Interview"
+      },
+      "priority": {
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "critical": "Critical"
       }
     },
     "actions": {
@@ -1209,7 +1309,16 @@
       "unlock": "Reopen",
       "new_version": "New version",
       "retire": "Retire",
-      "verify": "Verify account"
+      "verify": "Verify account",
+      "close": "Close",
+      "close_applications": "Close applications",
+      "complete": "Complete",
+      "hire": "Hire",
+      "publish": "Publish",
+      "rank": "Rank candidates",
+      "select_candidate": "Select",
+      "shortlist": "Shortlist",
+      "withdraw": "Withdraw"
     }
   },
   "settings": {
@@ -1639,5 +1748,25 @@
     "batch_cancel_confirm": "Cancel this batch? The payslips can be put in a new batch.",
     "no_employee_record": "Your account is not linked to an employee record.",
     "no_payslips": "No published payslip."
+  },
+  "recruitment": {
+    "see_applications": "See applications",
+    "engagement_sheet": "Hiring sheet",
+    "engagement_title": "Hiring sheet",
+    "see_employee": "Open the employee record",
+    "candidate": "Candidate",
+    "offer": "Offer",
+    "employee_number": "Employee number",
+    "hire_date": "Hire date",
+    "assignment": "Assignment",
+    "contract": "Contract",
+    "no_contract": "No contract prepared.",
+    "score": "Consolidated score",
+    "rank": "Rank",
+    "signatures": "Signatures",
+    "signature_hr": "Head of human resources",
+    "signature_employee": "The employee",
+    "print": "Print or save as PDF",
+    "back": "Back to the application"
   }
 }

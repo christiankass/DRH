@@ -341,6 +341,20 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 
 **Calcul.** Net = Brut − Retenues − Cotisations salariales − Impôts. Les éléments individuels sans règle sont calculés d'abord, puis les règles actives à la fin de période dans leur ordre de calcul, puis les régularisations approuvées. Assiettes : codes de rubriques ou agrégats `GROSS`, `TAXABLE`, `CONTRIBUTORY`. Une règle peut être proratisée selon les jours d'absence injustifiée. Les montants en devise étrangère sont convertis au dernier taux connu. Anomalies signalées : net négatif, absence de mode de paiement, variation du net au-delà de `payroll.variation_alert_percent`, grade absent de la grille, taux de change manquant, formule invalide.
 
+### 7.9 Recrutement (L09)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/recruitment-plans` (+ `/{id}/{submit,approve,close}`) | Plans annuels ; effectif cumulé des besoins retenus | `recruitment.view` / `recruitment.manage` |
+| CRUD | `/recruitment-needs` (+ `/{id}/validate`, `/{id}/reject`, `/{id}/cancel`) | Besoins par unité, poste et province ; validation ou rejet (motif) par une autre personne que l'auteur (403 `same_requester`) | idem |
+| CRUD | `/recruitment-offers` (+ `/{id}/{publish,close,selection,complete,cancel}`) | Offres bilingues, référence `OFF-<année>-<n°>` ; une offre liée à un besoin exige qu'il soit validé (409 `need_not_validated`) et reprend son poste et son effectif ; la publication passe le besoin « en recrutement » | idem |
+| POST | `/recruitment-offers/{id}/rank` | Classement : note consolidée = moyenne des évaluations notées ramenées sur 100 ; rang par note décroissante puis date de dépôt | `recruitment.manage` |
+| CRUD | `/candidates` | Identité dans `people` (retrouvée par la pièce d'identité, 409 `candidate_exists`), coordonnées, diplôme, expérience ; consentement obligatoire à la création | idem |
+| CRUD | `/applications` (+ `/{id}/{shortlist,select,reject,withdraw}`) | Candidatures à une offre publiée (409 `offer_not_open`), une par candidat et par offre ; motif obligatoire pour un rejet | idem |
+| POST | `/applications/{id}/hire` | Engagement d'un candidat retenu : dossier agent créé sur la même personne (sans ressaisie), coordonnées, affectation et grade, contrat en brouillon facultatif (`ENG-<matricule>`) ; jamais plus d'engagés que de postes (409 `openings_filled`) ; offre achevée et besoin pourvu une fois les postes occupés | `recruitment.manage` + `employees.manage` |
+| GET | `/applications/{id}/engagement` | Données de la fiche d'engagement imprimable | `recruitment.view` |
+| CRUD | `/candidate-evaluations` | Présélection, tests, entretiens ; une note fait avancer la candidature (présélectionnée, test passé, entretien passé) | idem |
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

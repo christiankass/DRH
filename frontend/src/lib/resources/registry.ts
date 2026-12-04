@@ -4,13 +4,14 @@ import { careerModules } from "./modules/career";
 import { leaveModules } from "./modules/leave";
 import { payrollModules } from "./modules/payroll";
 import { personnelModules } from "./modules/personnel";
+import { recruitmentModules } from "./modules/recruitment";
 
 /**
  * Modules métier décrits de façon déclarative. Chaque lot ajoute son fichier dans ./modules.
  * L'URL d'une ressource générique est /<module>/<ressource> ; d'une fiche /<module>/<ressource>/<id>.
  */
 export const modules: Record<string, ModuleDef> = Object.fromEntries(
-  [...personnelModules, ...careerModules, ...attendanceModules, ...leaveModules, ...payrollModules].map((m) => [m.key, m]),
+  [...personnelModules, ...careerModules, ...attendanceModules, ...leaveModules, ...payrollModules, ...recruitmentModules].map((m) => [m.key, m]),
 );
 
 export function findModule(key: string): ModuleDef | undefined {

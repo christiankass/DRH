@@ -25,6 +25,10 @@ const SOURCES: Record<string, string> = {
   "payroll-periods": "/payroll-periods?per_page=500",
   "benefit-plans": "/benefit-plans?per_page=500",
   "recruitment-offers": "/recruitment-offers?per_page=500",
+  "recruitment-plans": "/recruitment-plans?per_page=500",
+  "recruitment-needs": "/recruitment-needs?per_page=500&status=validated",
+  candidates: "/candidates?per_page=500",
+  applications: "/applications?per_page=500",
   competencies: "/competencies?per_page=500",
   "training-programs": "/training-programs?per_page=500",
   "training-sessions": "/training-sessions?per_page=500",
@@ -38,24 +42,27 @@ const SOURCES: Record<string, string> = {
 
 function labelOf(source: OptionSource, r: Row): string {
   if (source === "employees") return `${r.employee_number} · ${r.full_name}`;
+  if (source === "recruitment-offers") return `${r.reference_number} · ${r.title_display}`;
   if (source === "provinces" || source === "currencies") return String(r.name_display ?? r.code);
   if (source === "work-shifts") {
     const schedule = r.work_schedule as { code?: string } | null;
     return `${schedule?.code ?? ""} · ${r.code} (${r.start_time}–${r.end_time})`;
   }
-  const name = r.name_display ?? r.title_display ?? r.label_display ?? r.title ?? r.reference ?? r.code;
+  const name = r.name_display ?? r.title_display ?? r.label_display ?? r.label ?? r.title ?? r.reference ?? r.code;
   return r.code && r.code !== name ? `${r.code} · ${name}` : String(name);
 }
 
 /** Options d'une liste de choix ; vide si le compte n'a pas le droit de la consulter. */
 export async function loadOptions(source: OptionSource, locale: string): Promise<Option[]> {
-  const path = source.startsWith("ref:")
-    ? `/reference-values?per_page=500&active_only=1&domain=${encodeURIComponent(source.slice(4))}`
+  // « code:<domaine> » : liste de valeurs dont le code (et non l'identifiant) est envoyé.
+  const byCode = source.startsWith("code:");
+  const path = source.startsWith("ref:") || byCode
+    ? `/reference-values?per_page=500&active_only=1&domain=${encodeURIComponent(source.slice(byCode ? 5 : 4))}`
     : SOURCES[source];
   if (!path) return [];
   try {
     const res = await api<{ data: Row[] }>(path, { locale });
-    return res.data.map((r) => ({ value: r.id ?? String(r.code), label: labelOf(source, r) }));
+    return res.data.map((r) => ({ value: byCode ? String(r.code) : (r.id ?? String(r.code)), label: labelOf(source, r) }));
   } catch (e) {
     if (e instanceof ApiError && [403, 404].includes(e.status)) return [];
     throw e;

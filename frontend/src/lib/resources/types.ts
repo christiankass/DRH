@@ -7,9 +7,9 @@
 export type OptionSource =
   | "departments" | "sites" | "positions" | "job-grades" | "job-categories" | "unit-types" | "provinces"
   | "employees" | "document-types" | "contract-types" | "work-schedules" | "work-shifts" | "teams" | "leave-types"
-  | "salary-grids" | "payroll-components" | "payroll-periods" | "benefit-plans" | "recruitment-offers" | "competencies"
+  | "salary-grids" | "payroll-components" | "payroll-periods" | "benefit-plans" | "recruitment-offers" | "recruitment-plans" | "recruitment-needs" | "candidates" | "applications" | "competencies"
   | "training-programs" | "training-sessions" | "performance-cycles" | "attendance-devices" | "edge-nodes" | "roles" | "currencies" | "workflow-definitions"
-  | `ref:${string}`;
+  | `ref:${string}` | `code:${string}`;
 
 export type FieldDef =
   | { name: string; type: "text" | "textarea" | "email"; required?: boolean; max?: number; createOnly?: boolean; help?: boolean }

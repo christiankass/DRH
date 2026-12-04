@@ -534,6 +534,14 @@
       },
       "benefits": {
         "compensations": "Éléments individuels"
+      },
+      "recruitment": {
+        "offers": "Offres",
+        "applications": "Candidatures",
+        "candidates": "Candidats",
+        "evaluations": "Évaluations",
+        "needs": "Besoins",
+        "plans": "Plans de recrutement"
       }
     },
     "intro": {
@@ -584,6 +592,14 @@
       },
       "benefits": {
         "compensations": "Primes, indemnités, avantages en nature et retenues attribués individuellement à un agent, sur décision. Ils entrent dans la paie après validation par une autre personne que leur auteur."
+      },
+      "recruitment": {
+        "offers": "Offres d'emploi en français et en anglais. Une offre liée à un besoin reprend son poste et son effectif. Le classement calcule la note de chaque candidature : moyenne des évaluations notées, ramenées sur 100.",
+        "applications": "Candidatures, de la réception à l'engagement. L'engagement crée le dossier agent à partir de l'identité du candidat, sans ressaisie, et peut préparer le contrat en brouillon.",
+        "candidates": "Candidats de l'institution. Une personne déjà connue (même pièce d'identité) est retrouvée. Le consentement au traitement des données est obligatoire.",
+        "evaluations": "Présélection, tests écrits ou pratiques et entretiens. Une évaluation notée fait avancer la candidature à l'étape correspondante.",
+        "needs": "Besoins en personnel exprimés par les unités. Un besoin est validé par une autre personne que son auteur avant toute offre.",
+        "plans": "Plans de recrutement annuels qui regroupent les besoins de l'exercice."
       }
     },
     "add": {
@@ -633,6 +649,14 @@
       },
       "benefits": {
         "compensations": "Attribuer un élément"
+      },
+      "recruitment": {
+        "offers": "Rédiger une offre",
+        "applications": "Enregistrer une candidature",
+        "candidates": "Ajouter un candidat",
+        "evaluations": "Planifier ou noter une évaluation",
+        "needs": "Exprimer un besoin",
+        "plans": "Créer un plan"
       }
     },
     "fields": {
@@ -842,7 +866,51 @@
       "target_period_id": "Période d'application",
       "unverified": "À vérifier seulement",
       "verified": "Vérifié",
-      "version": "Version"
+      "version": "Version",
+      "application_id": "Candidature",
+      "applications_count": "Candidatures",
+      "birth_date": "Date de naissance",
+      "birth_place": "Lieu de naissance",
+      "candidate": "Candidat",
+      "candidate_id": "Candidat",
+      "closes_at": "Clôture des candidatures",
+      "consent": "Consentement du candidat",
+      "consent_given_at": "Consentement donné le",
+      "contract_end_date": "Fin du contrat",
+      "create_contract": "Préparer le contrat",
+      "description": "Description",
+      "email": "Courriel",
+      "evaluation_type": "Type d'évaluation",
+      "final_rank": "Rang",
+      "first_name": "Prénom",
+      "fiscal_year": "Exercice",
+      "full_name": "Nom complet",
+      "headcount": "Effectif",
+      "highest_degree": "Diplôme le plus élevé",
+      "hire_date": "Date d'engagement",
+      "hired": "Engagés",
+      "id_document_number": "Numéro de la pièce",
+      "id_document_type_code": "Pièce d'identité",
+      "last_name": "Nom",
+      "max_score": "Note maximale",
+      "middle_name": "Postnom",
+      "needs_count": "Besoins",
+      "offer": "Offre",
+      "openings": "Postes ouverts",
+      "phone": "Téléphone",
+      "priority": "Priorité",
+      "recruitment_need_id": "Besoin en personnel",
+      "recruitment_offer_id": "Offre",
+      "recruitment_plan_id": "Plan de recrutement",
+      "requirements": "Profil requis",
+      "scheduled_at": "Date prévue",
+      "score": "Note",
+      "search": "Recherche",
+      "sex": "Sexe",
+      "submitted_at": "Déposée le",
+      "title": "Intitulé",
+      "total_score": "Note consolidée (sur 100)",
+      "years_of_experience": "Années d'expérience"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -882,7 +950,14 @@
       "param_unit_base": "Pour un taux horaire : rubriques de base, à diviser par le diviseur, puis à multiplier par la majoration.",
       "payroll_component_id": "La rubrique décrit l'avantage (logement, transport...) ; sans règle de calcul, le montant attribué ici est versé tel quel.",
       "rate": "1 unité de la devise de base = taux × devise de cotation.",
-      "target_period_id": "Période ouverte sur laquelle la régularisation sera payée ou retenue."
+      "target_period_id": "Période ouverte sur laquelle la régularisation sera payée ou retenue.",
+      "consent": "Obligatoire : le candidat accepte le traitement de ses données pour ce recrutement.",
+      "create_contract": "Crée un contrat en brouillon (référence ENG-matricule), à soumettre ensuite à validation.",
+      "department_id": "Par défaut : l'unité du besoin ou du poste de l'offre.",
+      "id_document_type_code": "Avec le numéro, permet de retrouver une personne déjà connue.",
+      "recruitment_need_id": "Seuls les besoins validés sont proposés.",
+      "score": "La note fait avancer la candidature (test passé, entretien passé).",
+      "openings": "Par défaut : l'effectif du besoin, sinon 1."
     },
     "options": {
       "document_category": {
@@ -960,7 +1035,20 @@
         "partially_failed": "Échecs partiels",
         "failed": "Échec",
         "returned": "Rejeté par la banque",
-        "flagged": "Anomalie"
+        "flagged": "Anomalie",
+        "filled": "Pourvu",
+        "hired": "Engagé",
+        "identified": "Identifié",
+        "in_recruitment": "En recrutement",
+        "interviewed": "Entretien passé",
+        "published": "Publiée",
+        "ranked": "Classée",
+        "received": "Reçue",
+        "selected": "Retenue",
+        "selection": "En sélection",
+        "shortlisted": "Présélectionnée",
+        "tested": "Test passé",
+        "withdrawn": "Retirée"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -1186,6 +1274,18 @@
         "regularization": "Régularisations",
         "final_settlement": "Décompte final",
         "simulation": "Simulation"
+      },
+      "evaluation_type": {
+        "screening": "Présélection",
+        "written_test": "Test écrit",
+        "practical_test": "Test pratique",
+        "interview": "Entretien"
+      },
+      "priority": {
+        "low": "Basse",
+        "medium": "Moyenne",
+        "high": "Haute",
+        "critical": "Critique"
       }
     },
     "actions": {
@@ -1209,7 +1309,16 @@
       "unlock": "Rouvrir",
       "new_version": "Nouvelle version",
       "retire": "Retirer",
-      "verify": "Vérifier le compte"
+      "verify": "Vérifier le compte",
+      "close": "Clôturer",
+      "close_applications": "Clôturer les candidatures",
+      "complete": "Terminer",
+      "hire": "Engager",
+      "publish": "Publier",
+      "rank": "Classer les candidats",
+      "select_candidate": "Retenir",
+      "shortlist": "Présélectionner",
+      "withdraw": "Retirer"
     }
   },
   "settings": {
@@ -1639,5 +1748,25 @@
     "batch_cancel_confirm": "Annuler ce lot ? Les bulletins pourront être repris dans un nouveau lot.",
     "no_employee_record": "Votre compte n'est pas rattaché à un dossier agent.",
     "no_payslips": "Aucun bulletin publié."
+  },
+  "recruitment": {
+    "see_applications": "Voir les candidatures",
+    "engagement_sheet": "Fiche d'engagement",
+    "engagement_title": "Fiche d'engagement",
+    "see_employee": "Ouvrir le dossier agent",
+    "candidate": "Candidat",
+    "offer": "Offre",
+    "employee_number": "Matricule",
+    "hire_date": "Date d'engagement",
+    "assignment": "Affectation",
+    "contract": "Contrat",
+    "no_contract": "Aucun contrat préparé.",
+    "score": "Note consolidée",
+    "rank": "Rang",
+    "signatures": "Signatures",
+    "signature_hr": "Le responsable des ressources humaines",
+    "signature_employee": "L'agent",
+    "print": "Imprimer ou enregistrer en PDF",
+    "back": "Retour à la candidature"
   }
 }

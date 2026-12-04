@@ -53,6 +53,12 @@ use App\Modules\Payroll\Http\Controllers\SalaryScaleController;
 use App\Modules\Personnel\Http\Controllers\DocumentController;
 use App\Modules\Personnel\Http\Controllers\DocumentTypeController;
 use App\Modules\Personnel\Http\Controllers\EmployeeController;
+use App\Modules\Recruitment\Http\Controllers\ApplicationController;
+use App\Modules\Recruitment\Http\Controllers\CandidateController;
+use App\Modules\Recruitment\Http\Controllers\CandidateEvaluationController;
+use App\Modules\Recruitment\Http\Controllers\RecruitmentNeedController;
+use App\Modules\Recruitment\Http\Controllers\RecruitmentOfferController;
+use App\Modules\Recruitment\Http\Controllers\RecruitmentPlanController;
 use App\Modules\Workflow\Http\Controllers\InboxController;
 use App\Modules\Workflow\Http\Controllers\WorkflowDefinitionController;
 use App\Modules\Workflow\Http\Controllers\WorkflowStepController;
@@ -263,6 +269,26 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('payment-batches/{id}/export', [PaymentBatchController::class, 'export'])->name('payment-batches.export');
         Route::get('me/payslips', [PayslipController::class, 'mine'])->name('me.payslips');
         Route::get('me/payslips/{id}', [PayslipController::class, 'showMine'])->name('me.payslips.show');
+
+        // M04 Recrutement
+        Route::post('recruitment-plans/{id}/{action}', [RecruitmentPlanController::class, 'transition'])
+            ->whereIn('action', ['submit', 'approve', 'close'])->name('recruitment-plans.transition');
+        Route::apiResource('recruitment-plans', RecruitmentPlanController::class)->parameters(['recruitment-plans' => 'id']);
+        Route::post('recruitment-needs/{id}/validate', [RecruitmentNeedController::class, 'validateNeed'])->name('recruitment-needs.validate');
+        Route::post('recruitment-needs/{id}/reject', [RecruitmentNeedController::class, 'reject'])->name('recruitment-needs.reject');
+        Route::post('recruitment-needs/{id}/cancel', [RecruitmentNeedController::class, 'cancel'])->name('recruitment-needs.cancel');
+        Route::apiResource('recruitment-needs', RecruitmentNeedController::class)->parameters(['recruitment-needs' => 'id']);
+        Route::post('recruitment-offers/{id}/rank', [RecruitmentOfferController::class, 'rank'])->name('recruitment-offers.rank');
+        Route::post('recruitment-offers/{id}/{action}', [RecruitmentOfferController::class, 'transition'])
+            ->whereIn('action', ['publish', 'close', 'selection', 'complete', 'cancel'])->name('recruitment-offers.transition');
+        Route::apiResource('recruitment-offers', RecruitmentOfferController::class)->parameters(['recruitment-offers' => 'id']);
+        Route::apiResource('candidates', CandidateController::class)->parameters(['candidates' => 'id']);
+        foreach (['shortlist', 'select', 'reject', 'withdraw', 'hire'] as $action) {
+            Route::post("applications/{id}/{$action}", [ApplicationController::class, $action])->name("applications.{$action}");
+        }
+        Route::get('applications/{id}/engagement', [ApplicationController::class, 'engagement'])->name('applications.engagement');
+        Route::apiResource('applications', ApplicationController::class)->parameters(['applications' => 'id']);
+        Route::apiResource('candidate-evaluations', CandidateEvaluationController::class)->parameters(['candidate-evaluations' => 'id']);
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');
