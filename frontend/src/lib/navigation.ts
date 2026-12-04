@@ -59,7 +59,7 @@ export const navigation: NavGroup[] = [
   },
   {
     key: "steering",
-    items: [{ key: "reports", href: "/reports", module: "M17", lot: "L13", permission: "reports.view" }],
+    items: [{ key: "reports", href: "/reports", module: "M17", lot: "L13", permission: "reports.view", available: true }],
   },
   {
     key: "admin",

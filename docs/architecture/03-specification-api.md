@@ -395,6 +395,20 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 | CRUD | `/employee-exits` (+ `/{id}/{validate,settle,archive,cancel}`) | Départs (démission, fin de contrat, licenciement, retraite, décès, mutation) ; un seul départ actif par agent (409 `exit_exists`) ; à la validation, prise d'effet à la date prévue : statut `exited`, affectation, grade et contrat clôturés ; date future appliquée par la commande quotidienne `sigrh:apply-exits` ; annulation impossible après prise d'effet (409 `exit_already_effective`) ; dossier de pension pour une retraite (base, organisme, années de service calculées) ; jamais supprimés | `exits.view` / `exits.manage` |
 | GET | `/retirement-forecast?months=` | Prévisions d'après l'âge limite paramétré (`retirement.age_limit`) ; liste vide et `meta.age_limit = null` tant qu'il n'est pas saisi ; horizon par défaut : `retirement.notice_months` | `exits.view` |
 
+### 7.13 Tableaux de bord et exports (L13)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/reports/overview` | Indicateurs clés : effectif, part des femmes, recrutés à installer, postes vacants, en congé ou en mission aujourd'hui, validations en attente, formations en cours, offres ouvertes, contrats à échéance (selon `contracts.expiry_warning_days`, `null` sans paramètre), pièces manquantes, départs de l'année | `reports.view` |
+| GET | `/reports/workforce?dimension=` | Effectifs par unité, province, catégorie, type de contrat, sexe, statut (libellés dans la langue de la requête) et pyramide des âges | idem |
+| GET | `/reports/positions?vacant_only=` | Postes budgétisés, occupés, vacants (`v_position_occupancy`) | idem |
+| GET | `/reports/attendance?month=AAAA-MM` | Présences du mois par unité (`v_attendance_monthly`) | idem |
+| GET | `/reports/retirements?years=` | Départs à la retraite prévus par année (âge limite paramétré) et départs constatés par type | idem |
+| GET/POST | `/data-exports` | Registre des exports ; demande d'export (`workforce`, `positions`, `attendance`, `retirements`, `directory`) inscrite au registre et au journal d'audit ; la liste nominative (`directory`) exige un motif (422) | `reports.export` (MFA) |
+| GET | `/data-exports/{id}/download` | CSV UTF-8 (« ; »), téléchargeable une fois par l'auteur dans les 15 minutes (410 `export_expired` ensuite) | idem |
+
+Tous les chiffres viennent des vues `v_*` en `security_invoker` : ils respectent la RLS de l'institution active.
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

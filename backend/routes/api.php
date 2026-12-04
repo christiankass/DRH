@@ -70,6 +70,8 @@ use App\Modules\Recruitment\Http\Controllers\CandidateEvaluationController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentNeedController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentOfferController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentPlanController;
+use App\Modules\Reporting\Http\Controllers\DataExportController;
+use App\Modules\Reporting\Http\Controllers\ReportController;
 use App\Modules\Training\Http\Controllers\CompetencyController;
 use App\Modules\Training\Http\Controllers\EmployeeCertificationController;
 use App\Modules\Training\Http\Controllers\EmployeeCompetencyController;
@@ -376,6 +378,14 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('employee-exits/{id}/archive', [EmployeeExitController::class, 'archive'])->name('employee-exits.archive');
         Route::post('employee-exits/{id}/cancel', [EmployeeExitController::class, 'cancel'])->name('employee-exits.cancel');
         Route::apiResource('employee-exits', EmployeeExitController::class)->parameters(['employee-exits' => 'id']);
+
+        // M17 Reporting et exports contrôlés
+        foreach (['overview', 'workforce', 'positions', 'attendance', 'retirements'] as $report) {
+            Route::get("reports/{$report}", [ReportController::class, $report])->name("reports.{$report}");
+        }
+        Route::get('data-exports', [DataExportController::class, 'index'])->name('data-exports.index');
+        Route::post('data-exports', [DataExportController::class, 'store'])->name('data-exports.store');
+        Route::get('data-exports/{id}/download', [DataExportController::class, 'download'])->name('data-exports.download');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

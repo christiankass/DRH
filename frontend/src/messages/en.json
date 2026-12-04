@@ -574,6 +574,14 @@
       "exits": {
         "forecast": "Retirement forecast",
         "records": "Exits"
+      },
+      "reports": {
+        "overview": "Dashboard",
+        "workforce": "Workforce",
+        "positions": "Positions",
+        "attendance": "Attendance",
+        "retirements": "Exits",
+        "exports": "Exports"
       }
     },
     "intro": {
@@ -1591,6 +1599,12 @@
         "invalidity": "Invalidity",
         "early": "Early",
         "other": "Other"
+      },
+      "lifecycle_status": {
+        "pre_hire": "Hired, not yet started",
+        "active": "Active",
+        "suspended": "Suspended",
+        "exited": "Exited"
       }
     },
     "actions": {
@@ -2172,5 +2186,86 @@
     "certificate_closing": "This certificate is issued for all legal purposes.",
     "signature_hr": "Director of Human Resources",
     "years_of_service": "{years} years of service"
+  },
+  "reports": {
+    "overview_intro": "Key indicators for {organization}, computed live from the institution's data.",
+    "kpi": {
+      "headcount": "Active headcount",
+      "women": "Women",
+      "pre_hire": "Hires to onboard",
+      "vacancies": "Vacant positions",
+      "on_leave_today": "On leave today",
+      "on_mission_today": "On mission today",
+      "pending_leave_requests": "Leave to approve",
+      "pending_missions": "Missions to approve",
+      "trainings_in_progress": "Trainings in progress",
+      "open_offers": "Open job offers",
+      "contracts_expiring": "Contracts ending soon",
+      "missing_documents": "Employees with missing documents",
+      "exits_this_year": "Exits this year"
+    },
+    "of_budgeted": "out of {n} budgeted positions",
+    "setting_missing": "Warning period not configured",
+    "within_days": "within {days} days",
+    "workforce_intro": "Active or suspended employees (except for the breakdown by status).",
+    "dimension": {
+      "department": "By unit",
+      "province": "By province",
+      "job_category": "By category",
+      "contract_type": "By contract type",
+      "sex": "By sex",
+      "lifecycle_status": "By status"
+    },
+    "sex": {
+      "F": "Women",
+      "M": "Men"
+    },
+    "unknown": "Not specified",
+    "unassigned": "Unassigned",
+    "age_pyramid": "Age pyramid",
+    "age_band": "Age band",
+    "age_range": "{from} to {to}",
+    "positions_intro": "{budgeted} budgeted positions, {occupied} filled, {vacancies} vacant.",
+    "show_all": "Show all positions",
+    "show_vacant": "Show vacant positions only",
+    "position": "Position",
+    "department": "Unit",
+    "budgeted": "Budgeted",
+    "occupied": "Filled",
+    "vacant": "Vacant",
+    "attendance_intro": "Monthly attendance summary by unit, from consolidated days.",
+    "month": "Month",
+    "no_attendance": "No consolidated day for this month.",
+    "employees": "Employees",
+    "days_present": "Days present",
+    "days_late": "Days late",
+    "days_absent": "Days absent",
+    "absenteeism": "Absenteeism",
+    "overtime_hours": "Overtime (h)",
+    "forecast_title": "Expected retirements",
+    "exits_title": "Recorded exits by type",
+    "export_title": "New export",
+    "export_intro": "CSV file (“;” separator), downloadable once within 15 minutes. Every export is recorded in the registry and the audit log.",
+    "export_type": "Export type",
+    "export_month": "Month (attendance)",
+    "export_month_help": "For the attendance export; defaults to the current month.",
+    "justification": "Reason",
+    "justification_help": "Required for the staff list (personal data).",
+    "personal_data": "personal data",
+    "export_submit": "Prepare the export",
+    "export_download": "Download the file",
+    "export_once": "Link valid once, for 15 minutes.",
+    "export_types": {
+      "workforce": "Headcount by dimension",
+      "positions": "Budgeted and vacant positions",
+      "attendance": "Monthly attendance by unit",
+      "retirements": "Expected and recorded exits",
+      "directory": "Staff list"
+    },
+    "registry": "Export registry",
+    "date": "Date",
+    "user": "Requested by",
+    "rows": "Rows",
+    "not_downloaded": "Not downloaded"
   }
 }

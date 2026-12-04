@@ -574,6 +574,14 @@
       "exits": {
         "forecast": "Prévisions de retraite",
         "records": "Départs"
+      },
+      "reports": {
+        "overview": "Tableau de bord",
+        "workforce": "Effectifs",
+        "positions": "Postes",
+        "attendance": "Présences",
+        "retirements": "Départs",
+        "exports": "Exports"
       }
     },
     "intro": {
@@ -1591,6 +1599,12 @@
         "invalidity": "Invalidité",
         "early": "Anticipée",
         "other": "Autre"
+      },
+      "lifecycle_status": {
+        "pre_hire": "Recruté, non installé",
+        "active": "En activité",
+        "suspended": "Suspendu",
+        "exited": "Sorti"
       }
     },
     "actions": {
@@ -2172,5 +2186,86 @@
     "certificate_closing": "En foi de quoi le présent certificat lui est délivré pour servir et valoir ce que de droit.",
     "signature_hr": "Le Directeur des ressources humaines",
     "years_of_service": "{years} ans de service"
+  },
+  "reports": {
+    "overview_intro": "Indicateurs clés de {organization}, calculés en temps réel sur les données de l'institution.",
+    "kpi": {
+      "headcount": "Effectif en activité",
+      "women": "Femmes",
+      "pre_hire": "Recrutés à installer",
+      "vacancies": "Postes vacants",
+      "on_leave_today": "En congé aujourd'hui",
+      "on_mission_today": "En mission aujourd'hui",
+      "pending_leave_requests": "Congés à valider",
+      "pending_missions": "Missions à valider",
+      "trainings_in_progress": "Formations en cours",
+      "open_offers": "Offres d'emploi ouvertes",
+      "contracts_expiring": "Contrats arrivant à échéance",
+      "missing_documents": "Agents avec pièces manquantes",
+      "exits_this_year": "Départs cette année"
+    },
+    "of_budgeted": "sur {n} postes budgétisés",
+    "setting_missing": "Délai d'alerte non paramétré",
+    "within_days": "dans les {days} jours",
+    "workforce_intro": "Agents en activité ou suspendus (sauf pour la répartition par statut).",
+    "dimension": {
+      "department": "Par unité",
+      "province": "Par province",
+      "job_category": "Par catégorie",
+      "contract_type": "Par type de contrat",
+      "sex": "Par sexe",
+      "lifecycle_status": "Par statut"
+    },
+    "sex": {
+      "F": "Femmes",
+      "M": "Hommes"
+    },
+    "unknown": "Non renseigné",
+    "unassigned": "Non affecté",
+    "age_pyramid": "Pyramide des âges",
+    "age_band": "Tranche d'âge",
+    "age_range": "{from} à {to} ans",
+    "positions_intro": "{budgeted} postes budgétisés, {occupied} occupés, {vacancies} vacants.",
+    "show_all": "Voir tous les postes",
+    "show_vacant": "Voir seulement les postes vacants",
+    "position": "Poste",
+    "department": "Unité",
+    "budgeted": "Budgétisés",
+    "occupied": "Occupés",
+    "vacant": "Vacants",
+    "attendance_intro": "Synthèse mensuelle des présences par unité, à partir des journées consolidées.",
+    "month": "Mois",
+    "no_attendance": "Aucune journée consolidée pour ce mois.",
+    "employees": "Agents",
+    "days_present": "Jours présents",
+    "days_late": "Jours en retard",
+    "days_absent": "Jours d'absence",
+    "absenteeism": "Absentéisme",
+    "overtime_hours": "Heures sup. (h)",
+    "forecast_title": "Départs à la retraite prévus",
+    "exits_title": "Départs constatés par type",
+    "export_title": "Nouvel export",
+    "export_intro": "Fichier CSV (séparateur « ; »), téléchargeable une fois dans les 15 minutes. Chaque export est inscrit au registre et au journal d'audit.",
+    "export_type": "Type d'export",
+    "export_month": "Mois (présences)",
+    "export_month_help": "Pour l'export des présences ; par défaut, le mois en cours.",
+    "justification": "Motif",
+    "justification_help": "Obligatoire pour la liste nominative du personnel (données personnelles).",
+    "personal_data": "données personnelles",
+    "export_submit": "Préparer l'export",
+    "export_download": "Télécharger le fichier",
+    "export_once": "Lien valable une seule fois, 15 minutes.",
+    "export_types": {
+      "workforce": "Effectifs par dimension",
+      "positions": "Postes budgétisés et vacants",
+      "attendance": "Présences du mois par unité",
+      "retirements": "Départs prévus et constatés",
+      "directory": "Liste nominative du personnel"
+    },
+    "registry": "Registre des exports",
+    "date": "Date",
+    "user": "Demandé par",
+    "rows": "Lignes",
+    "not_downloaded": "Non téléchargé"
   }
 }
