@@ -1753,6 +1753,10 @@
         "label": "Jour de paiement",
         "help": "Jour du mois prévu pour le paiement des salaires."
       },
+      "payroll_approval_levels": {
+        "label": "Niveaux de validation de la paie",
+        "help": "Nombre de validations successives, par des personnes différentes, exigées avant qu'un calcul de paie soit approuvé (1 à 5)."
+      },
       "contracts_expiry_warning_days": {
         "label": "Alerte de fin de contrat (jours)",
         "help": "Nombre de jours avant la fin d'un contrat pour l'alerte de renouvellement."
@@ -1868,7 +1872,12 @@
       "contacts": "Coordonnées",
       "documents": "Documents",
       "history": "Historique des statuts",
-      "career": "Carrière"
+      "career": "Carrière",
+      "training": "Formations",
+      "performance": "Évaluations",
+      "discipline": "Discipline et distinctions",
+      "missions": "Missions",
+      "exits": "Départ"
     },
     "sections": "Sections du dossier",
     "created": "Dossier créé.",

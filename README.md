@@ -20,6 +20,7 @@ serveurs locaux (Edge) pour la collecte des pointages hors connexion.
 | Cahier des charges | [docs/cahier-des-charges.md](docs/cahier-des-charges.md) |
 | Conception de la base de données (MCD, MLD, MPD, dictionnaire) | [docs/database](docs/database/README.md) |
 | Architecture Laravel, Next.js, API | [docs/architecture](docs/architecture/README.md) |
+| Guide utilisateur avec captures (français et anglais) · *User guide* | [docs/guide](docs/guide/README.md) |
 | Lot L01 : socle technique, sécurité, multi-organisations | [backend](backend/README.md), [frontend](frontend/README.md) |
 
 ## Démarrage rapide (Docker)
