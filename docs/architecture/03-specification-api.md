@@ -383,6 +383,45 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 | CRUD | `/disciplinary-cases` (+ `/{id}/hearing`, `/{id}/{deliberate,appeal,close,dismiss}`, POST `/{id}/decisions`) | Dossiers `DISC-<année>-<n°>`, consultation journalisée (données sensibles, MFA) ; une procédure exige audition puis délibération avant toute sanction (409 `hearing_required`) ; sanctions de la liste `sanction_type` de l'institution ; jamais supprimés | `discipline.view` / `discipline.manage` |
 | CRUD | `/awards` | Distinctions (liste `award_type` de l'institution) | idem |
 
+### 7.12 Missions, départs et retraites (L12)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/missions` (+ `/{id}/submit`, `/{id}/{approve,reject,send-back}`, `/{id}/{start,complete,close}`, `/{id}/cancel`) | Ordres `OM-<année>-<n°>` ; soumission avec au moins un participant ; circuit `mission` paramétrable (sinon décision par `missions.approve`) ; le demandeur et les participants ne valident jamais (403 `same_requester`) ; un agent déjà en mission ou en congé accordé sur la période est refusé (409 `participant_unavailable`) ; clôture avec un rapport accepté et toutes les dépenses examinées (409 `mission_report_missing`, `expenses_pending`) ; les jours de mission validée apparaissent « en mission » dans les présences | `missions.view` / `missions.manage` / `missions.approve` |
+| CRUD | `/mission-participants` | Participants ; indemnité journalière et jours saisis (aucun barème codé), devise par défaut `missions.default_per_diem_currency` (sinon 422 `currency_required`) ; avance et état de justification | `missions.view` / `missions.manage` |
+| CRUD | `/mission-expenses` (+ `/{id}/{accept,reject}`) | Dépenses à justifier, une fois la mission validée (409 `mission_not_approved`) | idem |
+| CRUD | `/mission-reports` (+ `/{id}/accept`) | Rapports rédigés par un participant | idem |
+| GET/POST | `/me/missions` (+ POST `/{id}/reports`) | Portail : mes missions et dépôt du rapport | compte rattaché |
+| CRUD | `/employee-exits` (+ `/{id}/{validate,settle,archive,cancel}`) | Départs (démission, fin de contrat, licenciement, retraite, décès, mutation) ; un seul départ actif par agent (409 `exit_exists`) ; à la validation, prise d'effet à la date prévue : statut `exited`, affectation, grade et contrat clôturés ; date future appliquée par la commande quotidienne `sigrh:apply-exits` ; annulation impossible après prise d'effet (409 `exit_already_effective`) ; dossier de pension pour une retraite (base, organisme, années de service calculées) ; jamais supprimés | `exits.view` / `exits.manage` |
+| GET | `/retirement-forecast?months=` | Prévisions d'après l'âge limite paramétré (`retirement.age_limit`) ; liste vide et `meta.age_limit = null` tant qu'il n'est pas saisi ; horizon par défaut : `retirement.notice_months` | `exits.view` |
+
+### 7.13 Tableaux de bord et exports (L13)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/reports/overview` | Indicateurs clés : effectif, part des femmes, recrutés à installer, postes vacants, en congé ou en mission aujourd'hui, validations en attente, formations en cours, offres ouvertes, contrats à échéance (selon `contracts.expiry_warning_days`, `null` sans paramètre), pièces manquantes, départs de l'année | `reports.view` |
+| GET | `/reports/workforce?dimension=` | Effectifs par unité, province, catégorie, type de contrat, sexe, statut (libellés dans la langue de la requête) et pyramide des âges | idem |
+| GET | `/reports/positions?vacant_only=` | Postes budgétisés, occupés, vacants (`v_position_occupancy`) | idem |
+| GET | `/reports/attendance?month=AAAA-MM` | Présences du mois par unité (`v_attendance_monthly`) | idem |
+| GET | `/reports/retirements?years=` | Départs à la retraite prévus par année (âge limite paramétré) et départs constatés par type | idem |
+| GET/POST | `/data-exports` | Registre des exports ; demande d'export (`workforce`, `positions`, `attendance`, `retirements`, `directory`) inscrite au registre et au journal d'audit ; la liste nominative (`directory`) exige un motif (422) | `reports.export` (MFA) |
+| GET | `/data-exports/{id}/download` | CSV UTF-8 (« ; »), téléchargeable une fois par l'auteur dans les 15 minutes (410 `export_expired` ensuite) | idem |
+
+Tous les chiffres viennent des vues `v_*` en `security_invoker` : ils respectent la RLS de l'institution active.
+
+### 7.14 Audit et synchronisation Edge (L14)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/audit-logs?action=&entity_type=&entity_id=&user_id=&source=&from=&to=&sensitive_only=` | Journal d'audit de l'institution active, du plus récent au plus ancien ; chaque consultation est inscrite au journal (`view`, sensible) | `audit.view` (MFA) |
+| GET/POST/PATCH/DELETE | `/edge-nodes` | Serveurs Edge par site ; création en `provisioning` ; état : retard de synchronisation, pointages à traiter, terminaux, derniers lots | `edge.manage` |
+| POST | `/edge-nodes/{id}/key` | Nouvelle clé `edge_…` renvoyée une seule fois ; seule son empreinte SHA-256 est stockée, l'ancienne cesse de fonctionner (journal `security`) | idem |
+| GET | `/sync-batches?edge_node_id=&status=`, `/sync-batches/{id}` | Lots reçus, compteurs (acceptés, doublons, rejetés) et motifs de rejet | idem |
+| POST | `/edge/sync` | **Authentifié par la clé du serveur Edge** (`Authorization: Bearer edge_…` ou `X-Edge-Key`), pas par un compte. Corps : `batch_id` (UUID généré par l'Edge), `covers_until`, `software_version`, `events[]` (≤ 5000 : `id` UUID, `device_code`, `external_user_ref` ou `employee_number`, `event_type`, `capture_method`, `occurred_at`, `sequence`). Idempotent : un lot déjà reçu renvoie le même accusé (`replay: true`), un pointage déjà reçu est compté en doublon. Rejets : `invalid_id`, `invalid_event_type`, `invalid_capture_method`, `missing_identity`, `unknown_device`, `invalid_time` (futur au-delà de 5 min). Le premier lot active le serveur ; `last_synced_until` alimente le contrôle de clôture de paie | clé Edge |
+| GET | `/edge/config` | Configuration descendante : terminaux actifs du serveur et enrôlements (badge ↔ matricule, aucune donnée biométrique), heure du serveur | clé Edge |
+
+Erreurs : 401 `edge_unauthenticated` (clé absente ou inconnue), 403 `edge_disabled` (serveur désactivé ou retiré). Les deux routes Edge sont limitées à 60 requêtes par minute et par adresse. Chaque lot est tracé dans `audit_logs` (`action = sync`, `source = edge`).
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

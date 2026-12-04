@@ -30,6 +30,7 @@ export const navigation: NavGroup[] = [
       { key: "my_attendance", href: "/my-attendance", module: "M07", lot: "L05", available: true },
       { key: "my_payslips", href: "/my-payslips", module: "M09", lot: "L07", available: true },
       { key: "my_reviews", href: "/my-reviews", module: "M12", lot: "L11", available: true },
+      { key: "my_missions", href: "/my-missions", module: "M13", lot: "L12", available: true },
     ],
   },
   {
@@ -43,9 +44,9 @@ export const navigation: NavGroup[] = [
       { key: "leave", href: "/leave", module: "M08", lot: "L06", permission: "leave.view", available: true },
       { key: "training", href: "/training", module: "M11", lot: "L10", permission: "training.view", available: true },
       { key: "performance", href: "/performance", module: "M12", lot: "L11", permission: "performance.view", available: true },
-      { key: "missions", href: "/missions", module: "M13", lot: "L12", permission: "missions.view" },
+      { key: "missions", href: "/missions", module: "M13", lot: "L12", permission: "missions.view", available: true },
       { key: "discipline", href: "/discipline", module: "M14", lot: "L11", permission: "discipline.view", available: true },
-      { key: "exits", href: "/exits", module: "M15", lot: "L12", permission: "exits.view" },
+      { key: "exits", href: "/exits", module: "M15", lot: "L12", permission: "exits.view", available: true },
       { key: "documents", href: "/documents", module: "M16", lot: "L03", permission: "documents.view", available: true },
     ],
   },
@@ -58,7 +59,7 @@ export const navigation: NavGroup[] = [
   },
   {
     key: "steering",
-    items: [{ key: "reports", href: "/reports", module: "M17", lot: "L13", permission: "reports.view" }],
+    items: [{ key: "reports", href: "/reports", module: "M17", lot: "L13", permission: "reports.view", available: true }],
   },
   {
     key: "admin",
@@ -67,7 +68,7 @@ export const navigation: NavGroup[] = [
       { key: "users", href: "/users", module: "M01", lot: "L01", permission: "users.view", available: true },
       { key: "roles", href: "/roles", module: "M01", lot: "L01", permission: "users.view", available: true },
       { key: "settings", href: "/settings", module: "M01", lot: "L03", permission: "settings.manage", available: true },
-      { key: "audit", href: "/audit", module: "M18", lot: "L14", permission: "audit.view" },
+      { key: "audit", href: "/audit", module: "M18", lot: "L14", permission: "audit.view", available: true },
     ],
   },
 ];

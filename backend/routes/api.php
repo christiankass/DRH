@@ -19,9 +19,14 @@ use App\Modules\Career\Http\Controllers\CareerEventController;
 use App\Modules\Career\Http\Controllers\CareerHistoryController;
 use App\Modules\Career\Http\Controllers\ContractController;
 use App\Modules\Career\Http\Controllers\ContractTypeController;
+use App\Modules\Core\Audit\AuditLogController;
 use App\Modules\Core\Http\HealthController;
 use App\Modules\Discipline\Http\Controllers\AwardController;
 use App\Modules\Discipline\Http\Controllers\DisciplinaryCaseController;
+use App\Modules\Edge\Http\Controllers\EdgeNodeController;
+use App\Modules\Edge\Http\Controllers\EdgeSyncController;
+use App\Modules\Edge\Http\Controllers\SyncBatchController;
+use App\Modules\Exits\Http\Controllers\EmployeeExitController;
 use App\Modules\Identity\Http\Controllers\Admin\RoleController;
 use App\Modules\Identity\Http\Controllers\Admin\UserController;
 use App\Modules\Identity\Http\Controllers\AuthController;
@@ -30,6 +35,10 @@ use App\Modules\Leave\Http\Controllers\LeaveBalanceController;
 use App\Modules\Leave\Http\Controllers\LeaveRequestController;
 use App\Modules\Leave\Http\Controllers\LeaveTypeController;
 use App\Modules\Leave\Http\Controllers\MyLeaveController;
+use App\Modules\Missions\Http\Controllers\MissionController;
+use App\Modules\Missions\Http\Controllers\MissionExpenseController;
+use App\Modules\Missions\Http\Controllers\MissionParticipantController;
+use App\Modules\Missions\Http\Controllers\MissionReportController;
 use App\Modules\Organization\Http\Controllers\DepartmentController;
 use App\Modules\Organization\Http\Controllers\JobCategoryController;
 use App\Modules\Organization\Http\Controllers\JobGradeController;
@@ -65,6 +74,8 @@ use App\Modules\Recruitment\Http\Controllers\CandidateEvaluationController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentNeedController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentOfferController;
 use App\Modules\Recruitment\Http\Controllers\RecruitmentPlanController;
+use App\Modules\Reporting\Http\Controllers\DataExportController;
+use App\Modules\Reporting\Http\Controllers\ReportController;
 use App\Modules\Training\Http\Controllers\CompetencyController;
 use App\Modules\Training\Http\Controllers\EmployeeCertificationController;
 use App\Modules\Training\Http\Controllers\EmployeeCompetencyController;
@@ -93,6 +104,12 @@ Route::middleware('throttle:password')->group(function () {
     Route::post('auth/password/forgot', [AuthController::class, 'forgotPassword'])->name('auth.password.forgot');
     Route::post('auth/password/check', [AuthController::class, 'inspectResetToken'])->name('auth.password.check');
     Route::post('auth/password/reset', [AuthController::class, 'resetPassword'])->name('auth.password.reset');
+});
+
+// Synchronisation Edge (M18) : authentifiée par la clé du serveur Edge, pas par un compte.
+Route::middleware('throttle:edge')->group(function () {
+    Route::post('edge/sync', [EdgeSyncController::class, 'sync'])->name('edge.sync');
+    Route::get('edge/config', [EdgeSyncController::class, 'config'])->name('edge.config');
 });
 
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
@@ -348,6 +365,44 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
             ->whereIn('action', ['deliberate', 'appeal', 'close', 'dismiss'])->name('disciplinary-cases.transition');
         Route::apiResource('disciplinary-cases', DisciplinaryCaseController::class)->parameters(['disciplinary-cases' => 'id']);
         Route::apiResource('awards', AwardController::class)->parameters(['awards' => 'id']);
+
+        // M13 Missions
+        Route::post('missions/{id}/submit', [MissionController::class, 'submit'])->name('missions.submit');
+        Route::post('missions/{id}/cancel', [MissionController::class, 'cancel'])->name('missions.cancel');
+        Route::post('missions/{id}/{action}', [MissionController::class, 'action'])
+            ->whereIn('action', ['approve', 'reject', 'send-back', 'start', 'complete', 'close'])->name('missions.action');
+        Route::apiResource('missions', MissionController::class)->parameters(['missions' => 'id']);
+        Route::apiResource('mission-participants', MissionParticipantController::class)->parameters(['mission-participants' => 'id']);
+        Route::post('mission-expenses/{id}/{decision}', [MissionExpenseController::class, 'review'])
+            ->whereIn('decision', ['accept', 'reject'])->name('mission-expenses.review');
+        Route::apiResource('mission-expenses', MissionExpenseController::class)->parameters(['mission-expenses' => 'id']);
+        Route::post('mission-reports/{id}/accept', [MissionReportController::class, 'accept'])->name('mission-reports.accept');
+        Route::apiResource('mission-reports', MissionReportController::class)->parameters(['mission-reports' => 'id']);
+        Route::get('me/missions', [MissionController::class, 'mine'])->name('me.missions');
+        Route::post('me/missions/{id}/reports', [MissionController::class, 'reportMine'])->name('me.missions.report');
+
+        // M15 Départs et retraites
+        Route::get('retirement-forecast', [EmployeeExitController::class, 'forecast'])->name('retirement-forecast');
+        Route::post('employee-exits/{id}/validate', [EmployeeExitController::class, 'validateExit'])->name('employee-exits.validate');
+        Route::post('employee-exits/{id}/settle', [EmployeeExitController::class, 'settle'])->name('employee-exits.settle');
+        Route::post('employee-exits/{id}/archive', [EmployeeExitController::class, 'archive'])->name('employee-exits.archive');
+        Route::post('employee-exits/{id}/cancel', [EmployeeExitController::class, 'cancel'])->name('employee-exits.cancel');
+        Route::apiResource('employee-exits', EmployeeExitController::class)->parameters(['employee-exits' => 'id']);
+
+        // M17 Reporting et exports contrôlés
+        foreach (['overview', 'workforce', 'positions', 'attendance', 'retirements'] as $report) {
+            Route::get("reports/{$report}", [ReportController::class, $report])->name("reports.{$report}");
+        }
+        Route::get('data-exports', [DataExportController::class, 'index'])->name('data-exports.index');
+        Route::post('data-exports', [DataExportController::class, 'store'])->name('data-exports.store');
+        Route::get('data-exports/{id}/download', [DataExportController::class, 'download'])->name('data-exports.download');
+
+        // M18 Audit et serveurs Edge
+        Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::post('edge-nodes/{id}/key', [EdgeNodeController::class, 'issueKey'])->name('edge-nodes.key');
+        Route::apiResource('edge-nodes', EdgeNodeController::class)->parameters(['edge-nodes' => 'id']);
+        Route::get('sync-batches', [SyncBatchController::class, 'index'])->name('sync-batches.index');
+        Route::get('sync-batches/{id}', [SyncBatchController::class, 'show'])->name('sync-batches.show');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

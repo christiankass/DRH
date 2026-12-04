@@ -74,15 +74,16 @@
       "security": "Sécurité du compte",
       "my_file": "Mon dossier",
       "my_approvals": "Mes validations",
-      "my_reviews": "Mes évaluations"
+      "my_reviews": "Mes évaluations",
+      "my_missions": "Mes missions"
     }
   },
   "dashboard": {
     "title": "Tableau de bord",
     "welcome": "Bienvenue, {name}",
     "active_organization": "Institution active : {organization}",
-    "roadmap_title": "Avancement des modules",
-    "roadmap_intro": "Le socle (lot L01 : comptes, sécurité, langues) et la structure organisationnelle (lot L02) sont en place. Les modules suivants seront ouverts lot par lot.",
+    "roadmap_title": "Modules",
+    "roadmap_intro": "Les 18 modules du SIGRH sont en service. Seuls ceux autorisés par vos droits sont affichés.",
     "available": "Disponible",
     "planned": "Prévu au lot {lot}"
   },
@@ -563,6 +564,29 @@
       "discipline": {
         "cases": "Dossiers disciplinaires",
         "awards": "Distinctions"
+      },
+      "missions": {
+        "orders": "Ordres de mission",
+        "participants": "Participants",
+        "expenses": "Dépenses",
+        "reports": "Rapports"
+      },
+      "exits": {
+        "forecast": "Prévisions de retraite",
+        "records": "Départs"
+      },
+      "reports": {
+        "overview": "Tableau de bord",
+        "workforce": "Effectifs",
+        "positions": "Postes",
+        "attendance": "Présences",
+        "retirements": "Départs",
+        "exports": "Exports"
+      },
+      "audit": {
+        "log": "Journal d'audit",
+        "nodes": "Serveurs Edge",
+        "batches": "Lots de synchronisation"
       }
     },
     "intro": {
@@ -640,6 +664,19 @@
       "discipline": {
         "cases": "Dossiers disciplinaires. Données sensibles : chaque consultation est journalisée. Dans une procédure, l'agent est entendu (audition puis délibération) avant toute sanction ; les sanctions viennent de la liste « Types de sanction » des paramètres.",
         "awards": "Distinctions, décorations et félicitations. Les types viennent de la liste « Types de distinction » des paramètres."
+      },
+      "missions": {
+        "orders": "Ordres de mission : préparation, participants, validation (circuit paramétré ou titulaires du droit de validation), départ, retour, rapport et clôture. Le demandeur et les participants ne valident jamais leur propre mission. Un agent ne peut être engagé sur deux missions, ni en mission pendant un congé accordé.",
+        "participants": "Participants des missions. L'indemnité journalière et le nombre de jours sont saisis selon le barème de l'institution : aucun taux n'est imposé par le système.",
+        "expenses": "Dépenses à justifier, saisies une fois la mission validée, puis acceptées ou rejetées. Toutes doivent être examinées avant la clôture.",
+        "reports": "Rapports de mission rédigés par les participants (ou depuis leur portail). Un rapport accepté est exigé pour clôturer la mission."
+      },
+      "exits": {
+        "records": "Départs définitifs : démission, fin de contrat, licenciement, retraite, décès, mutation hors institution. À la validation, le départ prend effet à sa date (statut « sorti », affectation, grade et contrat clôturés) ; un départ à date future est appliqué automatiquement le jour venu."
+      },
+      "audit": {
+        "nodes": "Serveurs Edge installés sur les sites : ils collectent les pointages des terminaux, même sans Internet, et les transmettent au Cloud. Un serveur reste « en préparation » jusqu'à sa première synchronisation.",
+        "batches": "Lots reçus des serveurs Edge. Un lot renvoyé après une coupure n'est jamais compté deux fois ; les pointages rejetés sont listés sur la fiche du lot."
       }
     },
     "add": {
@@ -716,6 +753,19 @@
       "discipline": {
         "cases": "Ouvrir un dossier",
         "awards": "Attribuer une distinction"
+      },
+      "missions": {
+        "orders": "Préparer un ordre de mission",
+        "participants": "Ajouter un participant",
+        "expenses": "Saisir une dépense",
+        "reports": "Déposer un rapport"
+      },
+      "exits": {
+        "records": "Initier un départ"
+      },
+      "audit": {
+        "nodes": "Déclarer un serveur Edge",
+        "batches": "Nouveau lot"
       }
     },
     "fields": {
@@ -1033,7 +1083,50 @@
       "sanction_type_id": "Sanction",
       "strengths": "Points forts",
       "target_value": "Valeur cible",
-      "weight": "Pondération"
+      "weight": "Pondération",
+      "participants": "Participants",
+      "purpose": "Objet de la mission",
+      "destination_text": "Destination",
+      "destination_province_id": "Province de destination",
+      "departure_date": "Date de départ",
+      "return_date": "Date de retour",
+      "transport_mode": "Moyen de transport",
+      "budget_line": "Ligne budgétaire",
+      "requesting_department_id": "Unité demandeuse",
+      "mission_type": "Type de mission",
+      "mission_id": "Mission",
+      "role": "Rôle dans la mission",
+      "daily_allowance": "Indemnité journalière",
+      "allowance_days": "Jours indemnisés",
+      "allowance_total": "Indemnités",
+      "advance_amount": "Avance",
+      "advance_paid_at": "Avance versée le",
+      "settlement_status": "Justification",
+      "mission_participant_id": "Participant",
+      "expense_category": "Catégorie",
+      "expense_date": "Date de la dépense",
+      "submitted_by_employee_id": "Auteur",
+      "author": "Auteur",
+      "summary": "Résumé",
+      "accepted_at": "Accepté le",
+      "exit_type": "Type de départ",
+      "notice_date": "Date de préavis",
+      "retirement_basis": "Motif de mise à la retraite",
+      "pension_body": "Organisme de pension",
+      "pension_file_reference": "N° du dossier de pension",
+      "retirement_notes": "Observations (retraite)",
+      "service_years": "Années de service",
+      "is_effective": "Effectif",
+      "last_synced_until": "Synchronisé jusqu'au",
+      "sync_lag_hours": "Retard (h)",
+      "events_to_process": "Pointages à traiter",
+      "received_at": "Reçu le",
+      "item_count": "Pointages",
+      "accepted_count": "Acceptés",
+      "duplicate_count": "Doublons",
+      "rejected_count": "Rejetés",
+      "software_version": "Version logicielle",
+      "expected_sync": "Synchronisation attendue"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -1091,7 +1184,12 @@
       "payroll_impact": "À répercuter par une régularisation de paie.",
       "rating_bands": "Une ligne par appréciation : CODE;seuil;libellé français;English label (ex. TB;16;Très bien;Very good).",
       "rating_scale_max": "Sinon, le paramètre « performance.rating_scale_max » de l'institution.",
-      "reviewer_employee_id": "Par défaut : votre propre dossier agent."
+      "reviewer_employee_id": "Par défaut : votre propre dossier agent.",
+      "daily_allowance": "Montant journalier selon le barème de l'institution (non fourni par le système).",
+      "currency": "Par défaut : le paramètre « missions.default_per_diem_currency ».",
+      "effective_date": "Dernier jour de service ou date de sortie. Le départ prend effet à cette date une fois validé.",
+      "retirement_basis": "Pour un départ à la retraite seulement (par défaut : limite d'âge).",
+      "expected_sync": "Décochez pour un serveur volontairement hors ligne : il n'apparaîtra plus en retard."
     },
     "options": {
       "document_category": {
@@ -1204,7 +1302,10 @@
         "not_achieved": "Non atteint",
         "partially_achieved": "Partiellement atteint",
         "review": "Évaluations",
-        "objectives_setting": "Fixation des objectifs"
+        "objectives_setting": "Fixation des objectifs",
+        "accepted": "Accepté",
+        "initiated": "Initié",
+        "settled": "Soldé"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -1487,6 +1588,60 @@
         "self": "Auto-évaluation",
         "supervisor": "Évaluation par le supérieur",
         "calibration": "Calibrage"
+      },
+      "mission_type": {
+        "domestic": "Mission intérieure",
+        "international": "Mission internationale",
+        "emergency_deployment": "Déploiement d'urgence"
+      },
+      "settlement_status": {
+        "pending": "En attente",
+        "justified": "Justifiée",
+        "settled": "Soldée",
+        "refund_due": "Remboursement dû"
+      },
+      "expense_category": {
+        "transport": "Transport",
+        "accommodation": "Hébergement",
+        "meals": "Restauration",
+        "per_diem": "Per diem",
+        "communication": "Communication",
+        "other": "Autre"
+      },
+      "exit_type": {
+        "resignation": "Démission",
+        "end_of_contract": "Fin de contrat",
+        "dismissal": "Licenciement / révocation",
+        "retirement": "Retraite",
+        "death": "Décès",
+        "permanent_transfer": "Mutation hors institution",
+        "other": "Autre"
+      },
+      "retirement_basis": {
+        "age": "Limite d'âge",
+        "length_of_service": "Ancienneté de service",
+        "invalidity": "Invalidité",
+        "early": "Anticipée",
+        "other": "Autre"
+      },
+      "lifecycle_status": {
+        "pre_hire": "Recruté, non installé",
+        "active": "En activité",
+        "suspended": "Suspendu",
+        "exited": "Sorti"
+      },
+      "edge_status": {
+        "provisioning": "En préparation",
+        "active": "Actif",
+        "disabled": "Désactivé",
+        "retired": "Retiré"
+      },
+      "batch_status": {
+        "received": "Reçu",
+        "processing": "En traitement",
+        "acknowledged": "Accusé",
+        "partially_rejected": "Partiellement rejeté",
+        "failed": "Échec"
       }
     },
     "actions": {
@@ -1534,7 +1689,10 @@
       "finalize": "Rendre définitive",
       "open_review": "Ouvrir les évaluations",
       "schedule_hearing": "Convoquer l'agent",
-      "set_objectives": "Fixer les objectifs"
+      "set_objectives": "Fixer les objectifs",
+      "accept": "Accepter",
+      "settle": "Solder (décompte final)",
+      "archive": "Archiver"
     }
   },
   "settings": {
@@ -2021,5 +2179,194 @@
     "respond_intro": "Prenez connaissance de l'évaluation, avec un commentaire si vous le souhaitez, ou contestez-la en expliquant pourquoi.",
     "acknowledge": "J'en ai pris connaissance",
     "contest": "Contester"
+  },
+  "missions": {
+    "participants": "Participants",
+    "no_participants": "Aucun participant : ajoutez-en avant de soumettre l'ordre.",
+    "add_participant": "Ajouter un participant",
+    "expenses_accepted": "Dépenses acceptées",
+    "expenses_pending": "{count} à examiner",
+    "reports": "Rapports de mission",
+    "period": "Du {from} au {to} ({days} jours).",
+    "print_order": "Ordre de mission imprimable",
+    "print": "Imprimer",
+    "awaiting_you": "En attente de votre décision",
+    "order_title": "Ordre de mission",
+    "order_number": "N° {number}",
+    "draft_copy": "Copie non validée",
+    "not_approved_warning": "Document non valable : la mission n'est pas encore validée.",
+    "dates": "Période",
+    "days": "{days} jours",
+    "signatures": "Visas",
+    "signature_authority": "L'autorité qui ordonne la mission",
+    "signature_arrival": "Visa d'arrivée (lieu de mission)",
+    "submit_report": "Déposer mon rapport",
+    "report_summary": "Résumé de la mission (activités, résultats, recommandations)"
+  },
+  "exits": {
+    "forecast_intro": "Agents atteignant l'âge limite de départ à la retraite fixé par l'institution, sur l'horizon choisi.",
+    "no_age_limit": "L'âge limite de départ à la retraite n'est pas paramétré : aucune prévision n'est calculée.",
+    "open_settings": "Ouvrir les paramètres",
+    "horizon": "Horizon (mois)",
+    "age_limit": "Âge limite : {age} ans",
+    "notice": "préavis : {months} mois",
+    "none_forecast": "Aucun départ prévu dans les {months} prochains mois.",
+    "projected_date": "Date prévisionnelle",
+    "overdue": "Dépassée",
+    "within_notice": "Dans le préavis",
+    "exit_opened": "Départ ouvert",
+    "start_exit": "Initier le départ",
+    "certificate": "Certificat de cessation de service",
+    "certificate_title": "Certificat de cessation de service",
+    "not_effective_warning": "Le départ n'a pas encore pris effet : ce certificat n'est pas définitif.",
+    "certificate_body": "Nous certifions que {name} (matricule {number}) a été au service de l'institution du {from} au {to}.",
+    "certificate_closing": "En foi de quoi le présent certificat lui est délivré pour servir et valoir ce que de droit.",
+    "signature_hr": "Le Directeur des ressources humaines",
+    "years_of_service": "{years} ans de service"
+  },
+  "reports": {
+    "overview_intro": "Indicateurs clés de {organization}, calculés en temps réel sur les données de l'institution.",
+    "kpi": {
+      "headcount": "Effectif en activité",
+      "women": "Femmes",
+      "pre_hire": "Recrutés à installer",
+      "vacancies": "Postes vacants",
+      "on_leave_today": "En congé aujourd'hui",
+      "on_mission_today": "En mission aujourd'hui",
+      "pending_leave_requests": "Congés à valider",
+      "pending_missions": "Missions à valider",
+      "trainings_in_progress": "Formations en cours",
+      "open_offers": "Offres d'emploi ouvertes",
+      "contracts_expiring": "Contrats arrivant à échéance",
+      "missing_documents": "Agents avec pièces manquantes",
+      "exits_this_year": "Départs cette année"
+    },
+    "of_budgeted": "sur {n} postes budgétisés",
+    "setting_missing": "Délai d'alerte non paramétré",
+    "within_days": "dans les {days} jours",
+    "workforce_intro": "Agents en activité ou suspendus (sauf pour la répartition par statut).",
+    "dimension": {
+      "department": "Par unité",
+      "province": "Par province",
+      "job_category": "Par catégorie",
+      "contract_type": "Par type de contrat",
+      "sex": "Par sexe",
+      "lifecycle_status": "Par statut"
+    },
+    "sex": {
+      "F": "Femmes",
+      "M": "Hommes"
+    },
+    "unknown": "Non renseigné",
+    "unassigned": "Non affecté",
+    "age_pyramid": "Pyramide des âges",
+    "age_band": "Tranche d'âge",
+    "age_range": "{from} à {to} ans",
+    "positions_intro": "{budgeted} postes budgétisés, {occupied} occupés, {vacancies} vacants.",
+    "show_all": "Voir tous les postes",
+    "show_vacant": "Voir seulement les postes vacants",
+    "position": "Poste",
+    "department": "Unité",
+    "budgeted": "Budgétisés",
+    "occupied": "Occupés",
+    "vacant": "Vacants",
+    "attendance_intro": "Synthèse mensuelle des présences par unité, à partir des journées consolidées.",
+    "month": "Mois",
+    "no_attendance": "Aucune journée consolidée pour ce mois.",
+    "employees": "Agents",
+    "days_present": "Jours présents",
+    "days_late": "Jours en retard",
+    "days_absent": "Jours d'absence",
+    "absenteeism": "Absentéisme",
+    "overtime_hours": "Heures sup. (h)",
+    "forecast_title": "Départs à la retraite prévus",
+    "exits_title": "Départs constatés par type",
+    "export_title": "Nouvel export",
+    "export_intro": "Fichier CSV (séparateur « ; »), téléchargeable une fois dans les 15 minutes. Chaque export est inscrit au registre et au journal d'audit.",
+    "export_type": "Type d'export",
+    "export_month": "Mois (présences)",
+    "export_month_help": "Pour l'export des présences ; par défaut, le mois en cours.",
+    "justification": "Motif",
+    "justification_help": "Obligatoire pour la liste nominative du personnel (données personnelles).",
+    "personal_data": "données personnelles",
+    "export_submit": "Préparer l'export",
+    "export_download": "Télécharger le fichier",
+    "export_once": "Lien valable une seule fois, 15 minutes.",
+    "export_types": {
+      "workforce": "Effectifs par dimension",
+      "positions": "Postes budgétisés et vacants",
+      "attendance": "Présences du mois par unité",
+      "retirements": "Départs prévus et constatés",
+      "directory": "Liste nominative du personnel"
+    },
+    "registry": "Registre des exports",
+    "date": "Date",
+    "user": "Demandé par",
+    "rows": "Lignes",
+    "not_downloaded": "Non téléchargé"
+  },
+  "audit": {
+    "log_intro": "Toutes les opérations de l'institution : modifications, consultations et exports de données sensibles, connexions, synchronisations. Le journal est en ajout seul et votre consultation y est elle-même inscrite.",
+    "action": "Action",
+    "entity_type": "Objet",
+    "source": "Origine",
+    "from": "Du",
+    "to": "Au",
+    "sensitive_only": "Données sensibles uniquement",
+    "total": "{n, plural, =0 {Aucune entrée} one {# entrée} other {# entrées}}",
+    "date": "Date",
+    "user": "Compte",
+    "details": "Détails",
+    "sensitive": "sensible",
+    "justification": "Motif",
+    "values": "Valeurs",
+    "before": "Avant",
+    "after": "Après",
+    "edge_server": "Serveur Edge",
+    "actions": {
+      "create": "Création",
+      "update": "Modification",
+      "delete": "Suppression",
+      "view": "Consultation",
+      "export": "Export",
+      "approve": "Approbation",
+      "reject": "Rejet",
+      "login": "Connexion",
+      "logout": "Déconnexion",
+      "permission_change": "Droits modifiés",
+      "cross_org_access": "Accès inter-institutions",
+      "sync": "Synchronisation",
+      "security": "Sécurité"
+    },
+    "sources": {
+      "app": "Application",
+      "db": "Base de données",
+      "edge": "Serveur Edge",
+      "api": "API"
+    },
+    "sync_key": "Clé de synchronisation",
+    "issue_key": "Émettre une nouvelle clé",
+    "issue_key_confirm": "La clé actuelle cessera immédiatement de fonctionner. Continuer ?",
+    "key_help": "La clé est à saisir dans la configuration du serveur Edge. Seule son empreinte est conservée : elle n'est affichée qu'une fois.",
+    "key_once": "Copiez cette clé maintenant : elle ne sera plus jamais affichée.",
+    "retired": "Serveur retiré : aucune clé ne peut être émise.",
+    "endpoint_help": "Le serveur Edge envoie ses lots à /api/v1/edge/sync et lit sa configuration à /api/v1/edge/config, avec l'en-tête « Authorization: Bearer <clé> ».",
+    "recent_batches": "Derniers lots reçus",
+    "last_seen": "Dernier contact : {at}. Terminaux rattachés : {devices}.",
+    "no_batches": "Aucun lot reçu pour l'instant.",
+    "rejections": "Pointages rejetés",
+    "no_rejections": "Aucun pointage rejeté dans ce lot.",
+    "position": "Rang",
+    "event_id": "Identifiant du pointage",
+    "reason": "Motif",
+    "checksum": "Empreinte du lot :",
+    "reasons": {
+      "invalid_id": "Identifiant absent ou invalide",
+      "invalid_event_type": "Type de pointage inconnu",
+      "invalid_capture_method": "Mode de capture inconnu",
+      "missing_identity": "Ni badge ni matricule",
+      "unknown_device": "Terminal inconnu de ce serveur",
+      "invalid_time": "Heure absente, invalide ou dans le futur"
+    }
   }
 }

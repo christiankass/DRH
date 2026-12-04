@@ -74,15 +74,16 @@
       "security": "Account security",
       "my_file": "My file",
       "my_approvals": "My approvals",
-      "my_reviews": "My reviews"
+      "my_reviews": "My reviews",
+      "my_missions": "My missions"
     }
   },
   "dashboard": {
     "title": "Dashboard",
     "welcome": "Welcome, {name}",
     "active_organization": "Active institution: {organization}",
-    "roadmap_title": "Module progress",
-    "roadmap_intro": "The foundation (release L01: accounts, security, languages) and the organisational structure (release L02) are in place. The next modules will open release by release.",
+    "roadmap_title": "Modules",
+    "roadmap_intro": "All 18 SIGRH modules are in service. Only those your permissions allow are shown.",
     "available": "Available",
     "planned": "Planned for lot {lot}"
   },
@@ -563,6 +564,29 @@
       "discipline": {
         "cases": "Disciplinary cases",
         "awards": "Awards"
+      },
+      "missions": {
+        "orders": "Mission orders",
+        "participants": "Participants",
+        "expenses": "Expenses",
+        "reports": "Reports"
+      },
+      "exits": {
+        "forecast": "Retirement forecast",
+        "records": "Exits"
+      },
+      "reports": {
+        "overview": "Dashboard",
+        "workforce": "Workforce",
+        "positions": "Positions",
+        "attendance": "Attendance",
+        "retirements": "Exits",
+        "exports": "Exports"
+      },
+      "audit": {
+        "log": "Audit log",
+        "nodes": "Edge servers",
+        "batches": "Sync batches"
       }
     },
     "intro": {
@@ -640,6 +664,19 @@
       "discipline": {
         "cases": "Disciplinary cases. Sensitive data: every view is logged. In a procedure, the employee is heard (hearing then deliberation) before any sanction; sanctions come from the “Sanction types” list in the settings.",
         "awards": "Awards, decorations and commendations. Types come from the “Award types” list in the settings."
+      },
+      "missions": {
+        "orders": "Mission orders: preparation, participants, approval (configured workflow or holders of the approval right), departure, return, report and closure. The requester and participants never approve their own mission. An employee cannot be committed to two missions, nor be on mission during approved leave.",
+        "participants": "Mission participants. The daily allowance and number of days are entered according to the institution's scale: the system imposes no rate.",
+        "expenses": "Expenses to justify, recorded once the mission is approved, then accepted or rejected. All must be reviewed before closure.",
+        "reports": "Mission reports written by participants (or from their portal). An accepted report is required to close the mission."
+      },
+      "exits": {
+        "records": "Permanent exits: resignation, end of contract, dismissal, retirement, death, transfer out of the institution. Once validated, the exit takes effect on its date (status “exited”, assignment, grade and contract closed); a future exit is applied automatically on the day."
+      },
+      "audit": {
+        "nodes": "Edge servers installed on sites: they collect clock-ins from devices, even without Internet, and forward them to the Cloud. A server stays \"provisioning\" until its first synchronisation.",
+        "batches": "Batches received from Edge servers. A batch resent after an outage is never counted twice; rejected clock-ins are listed on the batch page."
       }
     },
     "add": {
@@ -716,6 +753,19 @@
       "discipline": {
         "cases": "Open a case",
         "awards": "Grant an award"
+      },
+      "missions": {
+        "orders": "Prepare a mission order",
+        "participants": "Add a participant",
+        "expenses": "Record an expense",
+        "reports": "Submit a report"
+      },
+      "exits": {
+        "records": "Start an exit"
+      },
+      "audit": {
+        "nodes": "Declare an Edge server",
+        "batches": "New batch"
       }
     },
     "fields": {
@@ -1033,7 +1083,50 @@
       "sanction_type_id": "Sanction",
       "strengths": "Strengths",
       "target_value": "Target value",
-      "weight": "Weight"
+      "weight": "Weight",
+      "participants": "Participants",
+      "purpose": "Mission purpose",
+      "destination_text": "Destination",
+      "destination_province_id": "Destination province",
+      "departure_date": "Departure date",
+      "return_date": "Return date",
+      "transport_mode": "Means of transport",
+      "budget_line": "Budget line",
+      "requesting_department_id": "Requesting unit",
+      "mission_type": "Mission type",
+      "mission_id": "Mission",
+      "role": "Role in the mission",
+      "daily_allowance": "Daily allowance",
+      "allowance_days": "Allowance days",
+      "allowance_total": "Allowances",
+      "advance_amount": "Advance",
+      "advance_paid_at": "Advance paid on",
+      "settlement_status": "Settlement",
+      "mission_participant_id": "Participant",
+      "expense_category": "Category",
+      "expense_date": "Expense date",
+      "submitted_by_employee_id": "Author",
+      "author": "Author",
+      "summary": "Summary",
+      "accepted_at": "Accepted on",
+      "exit_type": "Exit type",
+      "notice_date": "Notice date",
+      "retirement_basis": "Retirement basis",
+      "pension_body": "Pension body",
+      "pension_file_reference": "Pension file number",
+      "retirement_notes": "Notes (retirement)",
+      "service_years": "Years of service",
+      "is_effective": "Effective",
+      "last_synced_until": "Synced until",
+      "sync_lag_hours": "Lag (h)",
+      "events_to_process": "Clock-ins to process",
+      "received_at": "Received at",
+      "item_count": "Clock-ins",
+      "accepted_count": "Accepted",
+      "duplicate_count": "Duplicates",
+      "rejected_count": "Rejected",
+      "software_version": "Software version",
+      "expected_sync": "Synchronisation expected"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -1091,7 +1184,12 @@
       "payroll_impact": "To be applied through a payroll adjustment.",
       "rating_bands": "One line per rating: CODE;threshold;French label;English label (e.g. TB;16;Très bien;Very good).",
       "rating_scale_max": "Otherwise, the institution's “performance.rating_scale_max” setting.",
-      "reviewer_employee_id": "By default: your own employee record."
+      "reviewer_employee_id": "By default: your own employee record.",
+      "daily_allowance": "Daily amount according to the institution's scale (not provided by the system).",
+      "currency": "By default: the “missions.default_per_diem_currency” setting.",
+      "effective_date": "Last day of service or exit date. The exit takes effect on this date once validated.",
+      "retirement_basis": "For a retirement only (default: age limit).",
+      "expected_sync": "Untick for a server that is offline on purpose: it will no longer show as late."
     },
     "options": {
       "document_category": {
@@ -1204,7 +1302,10 @@
         "not_achieved": "Not achieved",
         "partially_achieved": "Partially achieved",
         "review": "Reviews",
-        "objectives_setting": "Objective setting"
+        "objectives_setting": "Objective setting",
+        "accepted": "Accepted",
+        "initiated": "Initiated",
+        "settled": "Settled"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -1487,6 +1588,60 @@
         "self": "Self-review",
         "supervisor": "Supervisor review",
         "calibration": "Calibration"
+      },
+      "mission_type": {
+        "domestic": "Domestic mission",
+        "international": "International mission",
+        "emergency_deployment": "Emergency deployment"
+      },
+      "settlement_status": {
+        "pending": "Pending",
+        "justified": "Justified",
+        "settled": "Settled",
+        "refund_due": "Refund due"
+      },
+      "expense_category": {
+        "transport": "Transport",
+        "accommodation": "Accommodation",
+        "meals": "Meals",
+        "per_diem": "Per diem",
+        "communication": "Communication",
+        "other": "Other"
+      },
+      "exit_type": {
+        "resignation": "Resignation",
+        "end_of_contract": "End of contract",
+        "dismissal": "Dismissal",
+        "retirement": "Retirement",
+        "death": "Death",
+        "permanent_transfer": "Transfer out",
+        "other": "Other"
+      },
+      "retirement_basis": {
+        "age": "Age limit",
+        "length_of_service": "Length of service",
+        "invalidity": "Invalidity",
+        "early": "Early",
+        "other": "Other"
+      },
+      "lifecycle_status": {
+        "pre_hire": "Hired, not yet started",
+        "active": "Active",
+        "suspended": "Suspended",
+        "exited": "Exited"
+      },
+      "edge_status": {
+        "provisioning": "Provisioning",
+        "active": "Active",
+        "disabled": "Disabled",
+        "retired": "Retired"
+      },
+      "batch_status": {
+        "received": "Received",
+        "processing": "Processing",
+        "acknowledged": "Acknowledged",
+        "partially_rejected": "Partially rejected",
+        "failed": "Failed"
       }
     },
     "actions": {
@@ -1534,7 +1689,10 @@
       "finalize": "Make final",
       "open_review": "Open reviews",
       "schedule_hearing": "Summon the employee",
-      "set_objectives": "Set objectives"
+      "set_objectives": "Set objectives",
+      "accept": "Accept",
+      "settle": "Settle (final pay)",
+      "archive": "Archive"
     }
   },
   "settings": {
@@ -2021,5 +2179,194 @@
     "respond_intro": "Acknowledge the review, with a comment if you wish, or contest it explaining why.",
     "acknowledge": "I acknowledge it",
     "contest": "Contest"
+  },
+  "missions": {
+    "participants": "Participants",
+    "no_participants": "No participant: add some before submitting the order.",
+    "add_participant": "Add a participant",
+    "expenses_accepted": "Accepted expenses",
+    "expenses_pending": "{count} to review",
+    "reports": "Mission reports",
+    "period": "From {from} to {to} ({days} days).",
+    "print_order": "Printable mission order",
+    "print": "Print",
+    "awaiting_you": "Awaiting your decision",
+    "order_title": "Mission order",
+    "order_number": "No. {number}",
+    "draft_copy": "Unapproved copy",
+    "not_approved_warning": "Not valid: the mission has not been approved yet.",
+    "dates": "Period",
+    "days": "{days} days",
+    "signatures": "Signatures",
+    "signature_authority": "Authority ordering the mission",
+    "signature_arrival": "Arrival stamp (mission location)",
+    "submit_report": "Submit my report",
+    "report_summary": "Mission summary (activities, results, recommendations)"
+  },
+  "exits": {
+    "forecast_intro": "Employees reaching the retirement age limit set by the institution, over the chosen horizon.",
+    "no_age_limit": "The retirement age limit is not configured: no forecast is computed.",
+    "open_settings": "Open settings",
+    "horizon": "Horizon (months)",
+    "age_limit": "Age limit: {age}",
+    "notice": "notice: {months} months",
+    "none_forecast": "No retirement expected in the next {months} months.",
+    "projected_date": "Projected date",
+    "overdue": "Overdue",
+    "within_notice": "Within notice",
+    "exit_opened": "Exit opened",
+    "start_exit": "Start the exit",
+    "certificate": "Certificate of service",
+    "certificate_title": "Certificate of service",
+    "not_effective_warning": "The exit has not taken effect yet: this certificate is not final.",
+    "certificate_body": "We certify that {name} (employee no. {number}) served the institution from {from} to {to}.",
+    "certificate_closing": "This certificate is issued for all legal purposes.",
+    "signature_hr": "Director of Human Resources",
+    "years_of_service": "{years} years of service"
+  },
+  "reports": {
+    "overview_intro": "Key indicators for {organization}, computed live from the institution's data.",
+    "kpi": {
+      "headcount": "Active headcount",
+      "women": "Women",
+      "pre_hire": "Hires to onboard",
+      "vacancies": "Vacant positions",
+      "on_leave_today": "On leave today",
+      "on_mission_today": "On mission today",
+      "pending_leave_requests": "Leave to approve",
+      "pending_missions": "Missions to approve",
+      "trainings_in_progress": "Trainings in progress",
+      "open_offers": "Open job offers",
+      "contracts_expiring": "Contracts ending soon",
+      "missing_documents": "Employees with missing documents",
+      "exits_this_year": "Exits this year"
+    },
+    "of_budgeted": "out of {n} budgeted positions",
+    "setting_missing": "Warning period not configured",
+    "within_days": "within {days} days",
+    "workforce_intro": "Active or suspended employees (except for the breakdown by status).",
+    "dimension": {
+      "department": "By unit",
+      "province": "By province",
+      "job_category": "By category",
+      "contract_type": "By contract type",
+      "sex": "By sex",
+      "lifecycle_status": "By status"
+    },
+    "sex": {
+      "F": "Women",
+      "M": "Men"
+    },
+    "unknown": "Not specified",
+    "unassigned": "Unassigned",
+    "age_pyramid": "Age pyramid",
+    "age_band": "Age band",
+    "age_range": "{from} to {to}",
+    "positions_intro": "{budgeted} budgeted positions, {occupied} filled, {vacancies} vacant.",
+    "show_all": "Show all positions",
+    "show_vacant": "Show vacant positions only",
+    "position": "Position",
+    "department": "Unit",
+    "budgeted": "Budgeted",
+    "occupied": "Filled",
+    "vacant": "Vacant",
+    "attendance_intro": "Monthly attendance summary by unit, from consolidated days.",
+    "month": "Month",
+    "no_attendance": "No consolidated day for this month.",
+    "employees": "Employees",
+    "days_present": "Days present",
+    "days_late": "Days late",
+    "days_absent": "Days absent",
+    "absenteeism": "Absenteeism",
+    "overtime_hours": "Overtime (h)",
+    "forecast_title": "Expected retirements",
+    "exits_title": "Recorded exits by type",
+    "export_title": "New export",
+    "export_intro": "CSV file (“;” separator), downloadable once within 15 minutes. Every export is recorded in the registry and the audit log.",
+    "export_type": "Export type",
+    "export_month": "Month (attendance)",
+    "export_month_help": "For the attendance export; defaults to the current month.",
+    "justification": "Reason",
+    "justification_help": "Required for the staff list (personal data).",
+    "personal_data": "personal data",
+    "export_submit": "Prepare the export",
+    "export_download": "Download the file",
+    "export_once": "Link valid once, for 15 minutes.",
+    "export_types": {
+      "workforce": "Headcount by dimension",
+      "positions": "Budgeted and vacant positions",
+      "attendance": "Monthly attendance by unit",
+      "retirements": "Expected and recorded exits",
+      "directory": "Staff list"
+    },
+    "registry": "Export registry",
+    "date": "Date",
+    "user": "Requested by",
+    "rows": "Rows",
+    "not_downloaded": "Not downloaded"
+  },
+  "audit": {
+    "log_intro": "Every operation in the institution: changes, views and exports of sensitive data, sign-ins, synchronisations. The log is append-only and your own viewing is recorded in it.",
+    "action": "Action",
+    "entity_type": "Object",
+    "source": "Source",
+    "from": "From",
+    "to": "To",
+    "sensitive_only": "Sensitive data only",
+    "total": "{n, plural, =0 {No entries} one {# entry} other {# entries}}",
+    "date": "Date",
+    "user": "Account",
+    "details": "Details",
+    "sensitive": "sensitive",
+    "justification": "Reason",
+    "values": "Values",
+    "before": "Before",
+    "after": "After",
+    "edge_server": "Edge server",
+    "actions": {
+      "create": "Created",
+      "update": "Updated",
+      "delete": "Deleted",
+      "view": "Viewed",
+      "export": "Export",
+      "approve": "Approval",
+      "reject": "Rejection",
+      "login": "Sign-in",
+      "logout": "Sign-out",
+      "permission_change": "Permissions changed",
+      "cross_org_access": "Cross-institution access",
+      "sync": "Synchronisation",
+      "security": "Security"
+    },
+    "sources": {
+      "app": "Application",
+      "db": "Database",
+      "edge": "Edge server",
+      "api": "API"
+    },
+    "sync_key": "Synchronisation key",
+    "issue_key": "Issue a new key",
+    "issue_key_confirm": "The current key will stop working immediately. Continue?",
+    "key_help": "Enter the key in the Edge server configuration. Only its fingerprint is stored: it is shown only once.",
+    "key_once": "Copy this key now: it will never be shown again.",
+    "retired": "Retired server: no key can be issued.",
+    "endpoint_help": "The Edge server posts its batches to /api/v1/edge/sync and reads its configuration from /api/v1/edge/config, with the header \"Authorization: Bearer <key>\".",
+    "recent_batches": "Latest batches received",
+    "last_seen": "Last contact: {at}. Devices attached: {devices}.",
+    "no_batches": "No batch received yet.",
+    "rejections": "Rejected clock-ins",
+    "no_rejections": "No clock-in rejected in this batch.",
+    "position": "Position",
+    "event_id": "Clock-in identifier",
+    "reason": "Reason",
+    "checksum": "Batch fingerprint:",
+    "reasons": {
+      "invalid_id": "Missing or invalid identifier",
+      "invalid_event_type": "Unknown clock-in type",
+      "invalid_capture_method": "Unknown capture method",
+      "missing_identity": "Neither badge nor employee number",
+      "unknown_device": "Device unknown to this server",
+      "invalid_time": "Missing, invalid or future time"
+    }
   }
 }
