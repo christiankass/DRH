@@ -1753,6 +1753,10 @@
         "label": "Payment day",
         "help": "Day of the month on which salaries are paid."
       },
+      "payroll_approval_levels": {
+        "label": "Payroll approval levels",
+        "help": "Number of successive approvals, by different people, required before a payroll run is approved (1 to 5)."
+      },
       "contracts_expiry_warning_days": {
         "label": "Contract end alert (days)",
         "help": "Days before a contract ends to raise the renewal alert."
@@ -1868,7 +1872,12 @@
       "contacts": "Contact details",
       "documents": "Documents",
       "history": "Status history",
-      "career": "Career"
+      "career": "Career",
+      "training": "Training",
+      "performance": "Performance reviews",
+      "discipline": "Discipline and awards",
+      "missions": "Missions",
+      "exits": "Exit"
     },
     "sections": "Record sections",
     "created": "Record created.",

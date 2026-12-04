@@ -34,7 +34,7 @@ export default async function EmployeePage({ params, searchParams }: { params: P
     canDocs ? api<Paginated<DocumentRow>>(`/documents?employee_id=${e.id}&per_page=200`, { locale }) : Promise.resolve(null),
     can(session.me, "documents.manage") ? loadOptions("document-types", locale) : Promise.resolve([]),
     manage ? loadOptions("ref:administrative_situation", locale) : Promise.resolve([]),
-    can(session.me, "users.manage") ? tryApi<Paginated<AdminUser>>("/users?per_page=500", locale) : Promise.resolve(null),
+    can(session.me, "users.manage") ? tryApi<Paginated<AdminUser>>("/users?per_page=100", locale) : Promise.resolve(null),
   ]);
   const path = `/${locale}/employees/${e.id}`;
   const sections = employeeSections.filter((s) => can(session.me, s.permission));
