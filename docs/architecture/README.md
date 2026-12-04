@@ -36,7 +36,20 @@ flowchart LR
   langue, menu complet des 18 modules (pages « à venir » pour les lots suivants).
 - 27 tests backend sur PostgreSQL réel avec RLS, CI GitHub Actions, Docker Compose.
 
-## Reste à faire dans le lot L01
+## Lots livrés ensuite
+
+| Lot | Contenu |
+|---|---|
+| L02 | Structure administrative : sites, types d'unités, organigramme, catégories, grades, postes |
+| L03 | Dossiers agents (M03), gestion documentaire (M16), paramètres et listes de valeurs (M01), portail « Mon dossier » ; socle générique `CrudController` (API) et moteur de ressources déclaratives (`frontend/src/lib/resources`) réutilisés par les lots suivants |
+| L04 | Contrats (M05) et carrières (M06) : types de contrats, cycle de vie et renouvellement des contrats, actes de carrière validés puis appliqués à l'affectation, au grade et au statut ; onglet Carrière du dossier et de « Mon dossier » |
+| L05 | Présences (M07) : régimes horaires, postes, planning, équipes, jours fériés, pointeuses et enrôlements ; pointages bruts immuables (saisie manuelle justifiée, import CSV idempotent, pointage Web paramétrable) ; corrections validées par une autre personne ; moteur de calcul des journées, heures supplémentaires, synthèse mensuelle ; portail « Mes présences » |
+| L06 | Congés (M08) : types paramétrables, demandes avec décompte automatique et contrôles, soldes calculés et registre des mouvements en ajout seul, attribution annuelle et report plafonné, annulation et rappel anticipé ; moteur de circuits de validation réutilisable (supérieur, chef d'unité, rôle, compte ; avis ou décision) et boîte « Mes validations » ; portail « Mes demandes » |
+| L07 | Paie (M09) et avantages (M10) : grilles et rubriques, règles de calcul versionnées (montant, taux, grille, tranches, quantité, formule) sans valeur officielle pré-remplie, éléments individuels validés, régularisations, calcul idempotent et reproductible, validations à plusieurs niveaux distinctes du préparateur, clôture bloquée si les serveurs Edge ne sont pas synchronisés, bulletins FR/EN imprimables, lots de paiement et fichier banque ; portail « Mes bulletins » |
+| L09 | Recrutement (M04) : plans et besoins validés par une autre personne, offres bilingues, candidats (identité réutilisée, consentement), candidatures, évaluations, classement, décision et engagement qui crée le dossier agent et un contrat en brouillon, fiche d'engagement imprimable |
+| L10 | Formations et compétences (M11) : référentiel national et local, catalogue, sessions avec capacité, inscriptions et formations externes, résultats qui mettent à jour les compétences et créent les attestations, certifications avec alertes d'expiration, besoins de formation, cartographie des compétences par unité ; section du dossier agent et « Mon dossier » |
+
+## Reste à faire dans le lot L01 (historique)
 
 - Second facteur TOTP (les comptes `mfa_enabled` sont aujourd'hui refusés à la connexion).
 - Réinitialisation du mot de passe par e-mail (FR/EN).

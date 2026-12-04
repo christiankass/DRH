@@ -66,4 +66,13 @@ class OrganizationController extends Controller
 
         return response()->json(['data' => $provinces]);
     }
+
+    /** Devises actives (référentiel national) : listes de choix de la paie et des frais. */
+    public function currencies(): JsonResponse
+    {
+        $rows = DB::table('currencies')->where('is_active', true)->orderBy('code')->get(['code', 'name', 'symbol', 'decimal_places']);
+
+        return response()->json(['data' => $rows->map(fn ($c) => ['code' => $c->code, 'name_display' => $c->code.' · '.I18nText::resolve(json_decode($c->name, true)),
+            'symbol' => $c->symbol, 'decimal_places' => (int) $c->decimal_places])->values()]);
+    }
 }

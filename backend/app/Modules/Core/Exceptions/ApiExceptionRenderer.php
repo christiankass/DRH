@@ -67,6 +67,7 @@ class ApiExceptionRenderer
         return match (true) {
             $state === '23505' => 'duplicate_code',
             $state === '23503' => 'in_use',
+            $state === '23P01' => 'period_overlap',
             $state === 'P0001' && str_contains($e->getMessage(), 'Cycle') => 'org_chart_cycle',
             default => null,
         };

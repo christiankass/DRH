@@ -168,3 +168,16 @@ code.secret { word-break: break-all; font-size: 1rem; }
 /* Sélecteur de thème (clair / sombre / système) */
 .theme-switcher { display: flex; gap: 0.25rem; margin: 0; padding: 0; border: 0; align-items: center; }
 .theme-switcher legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Texte réservé aux lecteurs d'écran. */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Bulletins de paie : impression sans la navigation ni les commandes. */
+.payslip caption { text-align: start; font-weight: 600; padding: 0.5rem 0; }
+.payslip dl.totals { margin-top: 1rem; justify-content: end; }
+.anomalies { display: flex; flex-wrap: wrap; gap: 0.25rem; }
+@media print {
+  .no-print, nav, form { display: none !important; }
+  body { background: #fff; color: #000; }
+  .payslip { border: none; box-shadow: none; }
+}

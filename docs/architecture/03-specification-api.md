@@ -116,7 +116,7 @@ réponse (en-tête `Idempotent-Replayed: true`) ; avec un contenu différent : `
 idempotency_conflict`. Les pointages Edge sont en plus dédupliqués par leur UUID d'origine
 (`INSERT … ON CONFLICT (id) DO NOTHING`).
 
-## 7. Endpoints livrés (lots L01 et L02)
+## 7. Endpoints livrés (lots L01 et suivants)
 
 ### 7.1 Authentification et compte (L01)
 
@@ -238,6 +238,138 @@ Erreurs : `401 invalid_credentials`, `403 account_locked`, `403 account_disabled
 ### `PUT /me/locale`
 
 Corps `{ "locale": "en" }` (valeurs `fr`, `en`). Réponse `200` avec l'utilisateur mis à jour.
+
+### 7.4 Dossiers agents, documents et paramètres (L03)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/employees` | Annuaire (`q`, `status`, `department_id`, `site_id`, `job_category_id`, `contract_type_id`, `sex`) ; les sortis sont exclus sauf `status=exited` | `employees.view` |
+| GET | `/employees/lookup` | Liste légère (matricule, nom) pour les listes de choix des autres modules | `employees.view` ou gestion d'un module RH |
+| POST | `/employees` | Engagement : identité (personne retrouvée par sa pièce d'identité si elle existe déjà, §3.4), dossier, matricule automatique `CODE-AAAA-00001`, statut initial, coordonnées, affectation et grade initiaux | `employees.manage` |
+| GET/PATCH | `/employees/{id}` | Dossier complet (affectation, grade, contrat en cours, coordonnées, historique, pièces manquantes) ; données sensibles seulement avec `employees.view_sensitive` (consultation journalisée) | `employees.view` / `employees.manage` |
+| POST | `/employees/{id}/status` | Changement de statut ou de situation administrative à une date (période précédente close la veille) | `employees.manage` |
+| PUT | `/employees/{id}/account` | Rattache le compte utilisateur de l'agent (accès au portail) | `users.manage` |
+| POST/PATCH/DELETE | `/employees/{id}/contacts[/{contact}]` | Coordonnées et contacts d'urgence | `employees.manage` |
+| CRUD | `/document-types` | Types de pièces (nationaux en lecture seule) | `documents.view` / `documents.manage` |
+| GET/POST | `/documents` | Recherche (`q`, `employee_id`, `category`, `status`, `expiring`, `owner_type`, `owner_id`) ; dépôt multipart (`file`, 20 Mo, extensions contrôlées, empreinte SHA-256) | `documents.view` / `documents.manage` |
+| GET/PATCH | `/documents/{id}` | Fiche et versions précédentes ; métadonnées | idem |
+| POST | `/documents/{id}/versions` | Nouvelle version (l'ancienne passe à `superseded`) | `documents.manage` |
+| POST | `/documents/{id}/archive` | Archivage électronique | `documents.manage` |
+| GET | `/documents/{id}/download` | Téléchargement (journalisé ; pièces confidentielles : `employees.view_sensitive`) | `documents.view` |
+| GET | `/documents/missing` | Pièces obligatoires manquantes ou expirées | `documents.view` |
+| GET | `/me/employee`, `/me/documents`, `/me/documents/{id}/download` | Portail agent : mon dossier et les pièces rendues visibles | authentifié, compte rattaché |
+| CRUD | `/reference-values` | Listes de valeurs bilingues (`domain`) ; lecture pour tout membre de l'institution | `settings.manage` |
+| GET/PUT | `/settings`, `/settings/{key}` | Paramètres versionnés de l'institution (âge de retraite, tolérances...) | `settings.manage` |
+
+### 7.5 Contrats et carrières (L04)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/contract-types` | Types de contrats (durée déterminée ou non, statutaire) | `contracts.view` / `contracts.manage` |
+| GET/POST | `/contracts` | Contrats (`employee_id`, `status`, `contract_type_id`, `expiring` selon le paramètre `contracts.expiry_warning_days`) ; création en brouillon, fin obligatoire si le type est à durée déterminée | `contracts.view` / `contracts.manage` |
+| GET/PATCH/DELETE | `/contracts/{id}` | Fiche ; modification et suppression seulement en brouillon (409 `locked`) | idem |
+| POST | `/contracts/{id}/{submit,approve,suspend,resume,end,terminate,cancel}` | Cycle de vie (transitions contrôlées, 409 `invalid_transition`) ; la validation clôt le contrat renouvelé la veille et refuse les chevauchements (409 `period_overlap`) | `contracts.manage`, `careers.approve` pour `approve` |
+| POST | `/contracts/{id}/renew` | Renouvellement : nouveau contrat en brouillon chaîné au précédent | `contracts.manage` |
+| CRUD | `/career-events` | Actes de carrière (nomination, promotion, avancement d'échelon, mutation, détachement, suspension, réintégration...) en brouillon | `careers.view` / `careers.manage` |
+| POST | `/career-events/{id}/{submit,approve,reject,cancel}` | Circuit de validation ; la validation applique l'acte (affectation ou grade clos la veille et nouvelle période ouverte, statut de l'agent pour suspension et réintégration) | `careers.manage`, `careers.approve` |
+| GET | `/employees/{id}/career`, `/me/career` | Situation courante et historique (affectations, grades, contrats, actes) | `careers.view` / compte rattaché |
+
+### 7.6 Temps et présences (L05)
+
+Les heures envoyées sans fuseau (`2026-11-04T08:00`, formulaires) sont interprétées dans le fuseau de l'institution (`organizations.timezone`) ; les horodatages sont renvoyés avec leur décalage.
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/work-schedules`, `/work-shifts`, `/employee-schedules` | Régimes horaires (modèle hebdomadaire `pattern_mon`…`pattern_sun` = code du poste), postes, régime de référence de chaque agent | `attendance.view` / `attendance.manage` |
+| CRUD | `/shift-assignments` | Planning nominatif (gardes, permanences, mobilisations) ; chevauchements refusés (409 `period_overlap`) | idem |
+| CRUD | `/teams`, `/team-members`, `/public-holidays` | Équipes, membres et disponibilité ; jours fériés (nationaux en lecture seule) | idem |
+| CRUD | `/attendance-devices`, `/device-enrollments` | Pointeuses et identifiants des agents dans les terminaux (aucune donnée biométrique) | idem |
+| GET/POST | `/attendance-events` | Pointages bruts (`employee_id`, `from`, `to`, `validation_status`, `capture_method`) ; saisie manuelle avec `justification` obligatoire. Ni modification ni suppression (405) | `attendance.view` / `attendance.adjust` |
+| POST | `/attendance-events/import` | Import CSV (`employee_number` ou `external_user_ref`, `event_type`, `occurred_at`) ; identifiants dérivés de chaque ligne : un fichier réimporté ne crée pas de doublon | `attendance.adjust` |
+| POST | `/attendance-events/{id}/match`, `/attendance-events/{id}/adjust` | Rattachement d'un pointage non identifié (une seule fois) ; demande de correction d'un pointage | `attendance.adjust` |
+| CRUD | `/attendance-adjustments` | Corrections (ajout, annulation, changement d'heure ou de type, excuse) | `attendance.view` / `attendance.adjust` |
+| POST | `/attendance-adjustments/{id}/{approve,reject,cancel}` | Décision par une autre personne que le demandeur (403 `same_requester`) ; la validation recalcule la journée | `attendance.adjust` |
+| GET | `/attendance-summaries`, `/attendance-summaries/{id}` | Journées calculées (`from`, `to`, `employee_id`, `department_id`, `day_status`, `unvalidated`) | `attendance.view` |
+| POST | `/attendance-summaries/consolidate` | Calcul d'une période (62 jours au plus) pour un agent, une unité ou l'institution ; les journées verrouillées par la paie ne changent pas | `attendance.adjust` |
+| POST | `/attendance-summaries/validate`, `/attendance-summaries/{id}/validate` | Validation RH des journées | `attendance.adjust` |
+| GET | `/attendance-summaries/monthly?month=AAAA-MM` | Synthèse mensuelle par agent (absentéisme, ponctualité, retards, heures supplémentaires) | `attendance.view` |
+| CRUD | `/absence-records`, `/overtime-records` (+ `/{id}/{approve,reject}`) | Absences (justifiée = journée excusée) ; heures supplémentaires calculées ou déclarées, à valider avant la paie | `attendance.view` / `attendance.adjust` |
+| GET/POST | `/me/attendance`, `/me/attendance/check`, `/me/attendance/adjustments` | Portail agent : journées et pointages du mois, pointage Web si le paramètre `attendance.web_check_in` est actif (sinon 403 `web_check_in_disabled`), demande de correction | compte rattaché |
+
+**Règles de calcul.** Le poste attendu vient du planning nominatif, sinon du régime de l'agent, sinon des heures par défaut des paramètres (lundi à vendredi). Le statut de la journée suit l'ordre : congé, mission, jour férié, repos, excusé, absent, pointage incomplet, retard (au-delà de la tolérance du régime ou des paramètres), présent. Les minutes travaillées vont de la première entrée à la dernière sortie, pauses pointées déduites ; les heures au-delà du temps prévu (ou travaillées un jour férié ou de repos) donnent une heure supplémentaire « calculée » à valider. Les doublons de pointage sont écartés selon `attendance.duplicate_window_seconds`.
+
+### 7.7 Congés et circuits de validation (L06)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/workflow-definitions`, `/workflow-steps` | Circuits de validation par type d'objet (`leave_request` ; missions et autres objets ensuite) ; conditions (`condition_leave_type_id`, `condition_min_days`, `condition_max_days`) ; étapes ordonnées (supérieur, chef d'unité, rôle ou compte désigné ; avis ou décision) | `settings.manage` |
+| GET | `/workflow/inbox` | Boîte de validation du compte connecté : objets dont il doit traiter l'étape en cours, et demandes sans circuit pour les titulaires de la permission de validation | compte connecté |
+| CRUD | `/leave-types` | Types de congé et de permission paramétrables : droit annuel, report maximal, jours ouvrables ou calendaires, samedi décompté ou non, sexe éligible, ancienneté minimale, durée maximale, pièce justificative. Aucune valeur officielle n'est imposée | `leave.view` / `leave.manage` |
+| CRUD | `/leave-requests` | Demandes (brouillon modifiable) ; jours décomptés automatiquement (fériés et repos exclus, demi-journées) | `leave.view` / `leave.manage` |
+| POST | `/leave-requests/{id}/submit` | Contrôles (éligibilité, solde, durée, pièce, chevauchement 409 `period_overlap`) puis départ du circuit applicable | agent concerné ou `leave.manage` |
+| POST | `/leave-requests/{id}/{approve,reject,return}` | Avis ou décision à l'étape en cours ; motif obligatoire pour un rejet ou un renvoi ; jamais par le demandeur (403 `same_requester`) ; l'accord final débite le solde et met à jour les présences | approbateur de l'étape ou `leave.approve` |
+| POST | `/leave-requests/{id}/cancel`, `/leave-requests/{id}/interrupt` | Annulation (avant le départ si déjà accordée, avec recrédit) ; rappel anticipé (`actual_return_date`, jours non pris recrédités) | agent concerné ou `leave.manage` / `leave.manage` |
+| GET | `/leave-balances` | Soldes calculés par agent, type et exercice (`year`, `employee_id`, `department_id`) | `leave.view` |
+| GET/POST | `/leave-movements` | Registre des mouvements (ajout seul) ; un ajustement manuel exige un motif | `leave.view` / `leave.manage` |
+| POST | `/leave-balances/grant`, `/leave-balances/carry-over` | Attribution annuelle des droits ; clôture d'exercice (report plafonné, expiration du reste) ; idempotentes | `leave.manage` |
+| GET/POST | `/me/leave`, `/me/leave-requests` | Portail agent : soldes, demandes et dépôt d'une demande | compte rattaché |
+
+**Circuit applicable.** Le circuit actif le plus récent du type d'objet dont les conditions correspondent ; sans circuit, une seule décision par un titulaire de `leave.approve`. Si l'approbateur prévu n'existe pas (supérieur absent, poste vacant), l'étape revient aux titulaires de la permission. Chaque avis ou décision est journalisé (`workflow_actions`, ajout seul) et visible sur la fiche de la demande.
+
+### 7.8 Paie intégrée et avantages (L07)
+
+Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont actives qu'avec la vérification en deux étapes et chaque consultation est journalisée. Aucune grille, aucun taux d'impôt ou de cotisation n'est fourni par l'application (décisions D-PAIE-1 à 5) : l'institution les saisit d'après ses textes.
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/salary-grids` (+ `/{id}/approve`, `/{id}/retire`), `/salary-scales` | Grilles versionnées et barèmes par grade et échelon ; une grille validée ne change plus et clôt la précédente de même code | `payroll.view` / `payroll.configure` |
+| CRUD | `/payroll-components` | Rubriques (base, prime, indemnité, avantage en nature, retenue, cotisation salariale ou patronale, impôt) ; section du bulletin et impact sur le net déduits du type | idem |
+| CRUD | `/payroll-rules` (+ `/{id}/approve`, `/{id}/retire`, `/{id}/new-version`) | Règles versionnées : `fixed_amount`, `percentage`, `grid_lookup`, `bracket_scale`, `per_unit`, `formula`, `manual_input` ; paramètres en JSON ou en champs simplifiés `param_*`, conditions `condition_*` ; validation par une autre personne que l'auteur (403 `same_requester`) | idem |
+| GET | `/payroll-rule-variables` | Variables disponibles dans les formules | `payroll.view` |
+| CRUD | `/currency-rates`, GET `/currencies` | Taux de change de l'institution ; devises actives | `payroll.view` / `payroll.configure` |
+| CRUD | `/employee-compensations` (+ `/{id}/approve`, `/{id}/end`, `/{id}/cancel`) | Avantages et éléments individuels (M10) ; chevauchement refusé (409) ; actifs après validation par une autre personne | `benefits.view` / `benefits.manage` |
+| CRUD | `/employee-payment-methods` (+ `/{id}/verify`) | Modes de paiement ; `account_number` en écriture seule, chiffré, rendu masqué | `payroll.view` / `payroll.prepare` (vérification `payroll.approve`) |
+| CRUD | `/payroll-periods` (+ `/{id}/lock`, `/{id}/unlock`, `/{id}/readiness`, `/{id}/sync-waivers`) | Périodes ; contrôles avant clôture (serveurs Edge non synchronisés, corrections et heures supplémentaires en attente) ; dérogation justifiée | `payroll.prepare` (dérogation `payroll.close`) |
+| CRUD | `/payroll-adjustments` (+ `/{id}/approve`, `/{id}/reject`, `/{id}/cancel`) | Régularisations sur une période ouverte, validées par une autre personne que le demandeur | `payroll.prepare` / `payroll.approve` |
+| GET/POST | `/payroll-runs`, `/payroll-runs/{id}`, `/payroll-runs/{id}/items` | Exécutions ; une seule paie normale active par période (409 `run_exists`) | `payroll.view` / `payroll.prepare` |
+| POST | `/payroll-runs/{id}/calculate` | Calcul ou recalcul idempotent (empreinte `inputs_checksum`, instantané des paramètres) | `payroll.prepare` |
+| POST | `/payroll-runs/{id}/{submit,approve,return,reject}` | Soumission ; validations successives (`payroll.approval_levels`, 1 par défaut), jamais par le préparateur ni deux fois par la même personne ; motif obligatoire pour un renvoi ou un rejet | `payroll.prepare` / `payroll.approve` |
+| POST | `/payroll-runs/{id}/close`, `/payroll-runs/{id}/cancel` | Clôture : refusée si un serveur Edge attendu n'est pas synchronisé (409 `edge_not_synced`, RG016) ; émet les bulletins FR et EN, verrouille les présences, marque les heures supplémentaires payées et les régularisations appliquées | `payroll.close` / `payroll.prepare` |
+| GET/POST | `/payroll-run-items/{id}` (+ `/exclude`, `/include`) | Bulletin détaillé (lignes figées, version de règle) ; retrait ou réintégration d'un agent avant soumission | `payroll.view` / `payroll.prepare` |
+| GET | `/payslips/{id}`, `/me/payslips`, `/me/payslips/{id}` | Bulletin émis ; portail agent (bulletins publiés dans la langue de l'interface) | `payroll.view` / compte rattaché |
+| POST/GET | `/payroll-runs/{id}/payment-batches`, `/payment-batches`, `/payment-batches/{id}` (+ `/approve`, `/cancel`, `/confirm`, GET `/export`) | Un lot par mode de paiement ; validation par une autre personne que le préparateur ; fichier CSV journalisé (empreinte conservée) ; retour de la banque ; une ligne n'est jamais payée deux fois | `payroll.close` |
+
+**Calcul.** Net = Brut − Retenues − Cotisations salariales − Impôts. Les éléments individuels sans règle sont calculés d'abord, puis les règles actives à la fin de période dans leur ordre de calcul, puis les régularisations approuvées. Assiettes : codes de rubriques ou agrégats `GROSS`, `TAXABLE`, `CONTRIBUTORY`. Une règle peut être proratisée selon les jours d'absence injustifiée. Les montants en devise étrangère sont convertis au dernier taux connu. Anomalies signalées : net négatif, absence de mode de paiement, variation du net au-delà de `payroll.variation_alert_percent`, grade absent de la grille, taux de change manquant, formule invalide.
+
+### 7.9 Recrutement (L09)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/recruitment-plans` (+ `/{id}/{submit,approve,close}`) | Plans annuels ; effectif cumulé des besoins retenus | `recruitment.view` / `recruitment.manage` |
+| CRUD | `/recruitment-needs` (+ `/{id}/validate`, `/{id}/reject`, `/{id}/cancel`) | Besoins par unité, poste et province ; validation ou rejet (motif) par une autre personne que l'auteur (403 `same_requester`) | idem |
+| CRUD | `/recruitment-offers` (+ `/{id}/{publish,close,selection,complete,cancel}`) | Offres bilingues, référence `OFF-<année>-<n°>` ; une offre liée à un besoin exige qu'il soit validé (409 `need_not_validated`) et reprend son poste et son effectif ; la publication passe le besoin « en recrutement » | idem |
+| POST | `/recruitment-offers/{id}/rank` | Classement : note consolidée = moyenne des évaluations notées ramenées sur 100 ; rang par note décroissante puis date de dépôt | `recruitment.manage` |
+| CRUD | `/candidates` | Identité dans `people` (retrouvée par la pièce d'identité, 409 `candidate_exists`), coordonnées, diplôme, expérience ; consentement obligatoire à la création | idem |
+| CRUD | `/applications` (+ `/{id}/{shortlist,select,reject,withdraw}`) | Candidatures à une offre publiée (409 `offer_not_open`), une par candidat et par offre ; motif obligatoire pour un rejet | idem |
+| POST | `/applications/{id}/hire` | Engagement d'un candidat retenu : dossier agent créé sur la même personne (sans ressaisie), coordonnées, affectation et grade, contrat en brouillon facultatif (`ENG-<matricule>`) ; jamais plus d'engagés que de postes (409 `openings_filled`) ; offre achevée et besoin pourvu une fois les postes occupés | `recruitment.manage` + `employees.manage` |
+| GET | `/applications/{id}/engagement` | Données de la fiche d'engagement imprimable | `recruitment.view` |
+| CRUD | `/candidate-evaluations` | Présélection, tests, entretiens ; une note fait avancer la candidature (présélectionnée, test passé, entretien passé) | idem |
+
+### 7.10 Formations et compétences (L10)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/competencies` | Référentiel : compétences nationales (lecture seule) et propres à l'institution ; domaine = liste de valeurs `training_domain` | `training.view` / `training.manage` |
+| CRUD | `/training-programs` | Catalogue ; compétences développées et niveau visé (`competencies: [{competency_id, target_level}]` ou `competency_id` + `target_level` pour en ajouter une) ; programme certifiant | idem |
+| CRUD | `/training-sessions` (+ `/{id}/{open,start,complete,cancel}`) | Sessions : dates, lieu, modalité, formateurs, langue, coût et financement, capacité ; l'annulation annule les inscriptions | idem |
+| CRUD | `/employee-trainings` (+ `/{id}/result`, `/{id}/cancel`) | Inscriptions dans la limite des places (409 `session_full`, `session_not_open`), une par agent et par session ; formations externes déclarées ; résultat (présent, réussi, échec, absent, note, avis 1 à 5) une fois la session commencée (409 `session_not_started`) | idem |
+| CRUD | `/employee-certifications` (`?expiring=1&days=90`) | Certifications et attestations ; statut valide, bientôt expirée ou expirée | idem |
+| GET/POST | `/employee-competencies` | Évaluations de compétences en ajout seul (niveau 1 à 5, échelle à confirmer) | idem |
+| GET | `/competency-matrix` (`?department_id=&competency_id=&min_level=`) | Cartographie : dernier niveau de chaque agent en activité, couverture et niveau moyen par compétence | `training.view` |
+| CRUD | `/training-needs` (+ `/{id}/{plan,address,dismiss}`) | Besoins individuels ou par unité | idem |
+| GET | `/me/trainings` | Portail agent : mes formations | compte rattaché |
+
+**Formation réussie.** Les compétences du programme sont portées au niveau visé (nouvelle ligne d'historique, jamais à la baisse) ; un programme certifiant crée l'attestation ; les besoins de l'agent sur ces compétences sont marqués traités.
 
 ## 8. Catalogue cible par module (lots L02 à L14)
 

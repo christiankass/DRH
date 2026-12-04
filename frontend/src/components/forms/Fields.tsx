@@ -9,7 +9,7 @@ const idOf = (name: string, id?: string) => id ?? `f-${name.replace(/[^a-zA-Z0-9
 export function TextField({
   name, label, help, required, id, type = "text", defaultValue, autoComplete, inputMode, min, max, step, maxLength, pattern,
 }: Base & {
-  type?: "text" | "email" | "password" | "number" | "date";
+  type?: "text" | "email" | "password" | "number" | "date" | "time" | "datetime-local" | "month";
   defaultValue?: string | number | null;
   autoComplete?: string;
   inputMode?: "numeric" | "text" | "email";
