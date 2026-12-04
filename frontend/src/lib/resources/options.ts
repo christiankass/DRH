@@ -33,6 +33,8 @@ const SOURCES: Record<string, string> = {
   "training-programs": "/training-programs?per_page=500",
   "training-sessions": "/training-sessions?per_page=500",
   "performance-cycles": "/performance-cycles?per_page=500",
+  missions: "/missions?per_page=500",
+  "mission-participants": "/mission-participants?per_page=500",
   "attendance-devices": "/attendance-devices?per_page=500",
   "edge-nodes": "/edge-nodes?per_page=500",
   roles: "/roles",

@@ -22,6 +22,7 @@ use App\Modules\Career\Http\Controllers\ContractTypeController;
 use App\Modules\Core\Http\HealthController;
 use App\Modules\Discipline\Http\Controllers\AwardController;
 use App\Modules\Discipline\Http\Controllers\DisciplinaryCaseController;
+use App\Modules\Exits\Http\Controllers\EmployeeExitController;
 use App\Modules\Identity\Http\Controllers\Admin\RoleController;
 use App\Modules\Identity\Http\Controllers\Admin\UserController;
 use App\Modules\Identity\Http\Controllers\AuthController;
@@ -30,6 +31,10 @@ use App\Modules\Leave\Http\Controllers\LeaveBalanceController;
 use App\Modules\Leave\Http\Controllers\LeaveRequestController;
 use App\Modules\Leave\Http\Controllers\LeaveTypeController;
 use App\Modules\Leave\Http\Controllers\MyLeaveController;
+use App\Modules\Missions\Http\Controllers\MissionController;
+use App\Modules\Missions\Http\Controllers\MissionExpenseController;
+use App\Modules\Missions\Http\Controllers\MissionParticipantController;
+use App\Modules\Missions\Http\Controllers\MissionReportController;
 use App\Modules\Organization\Http\Controllers\DepartmentController;
 use App\Modules\Organization\Http\Controllers\JobCategoryController;
 use App\Modules\Organization\Http\Controllers\JobGradeController;
@@ -348,6 +353,29 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
             ->whereIn('action', ['deliberate', 'appeal', 'close', 'dismiss'])->name('disciplinary-cases.transition');
         Route::apiResource('disciplinary-cases', DisciplinaryCaseController::class)->parameters(['disciplinary-cases' => 'id']);
         Route::apiResource('awards', AwardController::class)->parameters(['awards' => 'id']);
+
+        // M13 Missions
+        Route::post('missions/{id}/submit', [MissionController::class, 'submit'])->name('missions.submit');
+        Route::post('missions/{id}/cancel', [MissionController::class, 'cancel'])->name('missions.cancel');
+        Route::post('missions/{id}/{action}', [MissionController::class, 'action'])
+            ->whereIn('action', ['approve', 'reject', 'send-back', 'start', 'complete', 'close'])->name('missions.action');
+        Route::apiResource('missions', MissionController::class)->parameters(['missions' => 'id']);
+        Route::apiResource('mission-participants', MissionParticipantController::class)->parameters(['mission-participants' => 'id']);
+        Route::post('mission-expenses/{id}/{decision}', [MissionExpenseController::class, 'review'])
+            ->whereIn('decision', ['accept', 'reject'])->name('mission-expenses.review');
+        Route::apiResource('mission-expenses', MissionExpenseController::class)->parameters(['mission-expenses' => 'id']);
+        Route::post('mission-reports/{id}/accept', [MissionReportController::class, 'accept'])->name('mission-reports.accept');
+        Route::apiResource('mission-reports', MissionReportController::class)->parameters(['mission-reports' => 'id']);
+        Route::get('me/missions', [MissionController::class, 'mine'])->name('me.missions');
+        Route::post('me/missions/{id}/reports', [MissionController::class, 'reportMine'])->name('me.missions.report');
+
+        // M15 Départs et retraites
+        Route::get('retirement-forecast', [EmployeeExitController::class, 'forecast'])->name('retirement-forecast');
+        Route::post('employee-exits/{id}/validate', [EmployeeExitController::class, 'validateExit'])->name('employee-exits.validate');
+        Route::post('employee-exits/{id}/settle', [EmployeeExitController::class, 'settle'])->name('employee-exits.settle');
+        Route::post('employee-exits/{id}/archive', [EmployeeExitController::class, 'archive'])->name('employee-exits.archive');
+        Route::post('employee-exits/{id}/cancel', [EmployeeExitController::class, 'cancel'])->name('employee-exits.cancel');
+        Route::apiResource('employee-exits', EmployeeExitController::class)->parameters(['employee-exits' => 'id']);
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

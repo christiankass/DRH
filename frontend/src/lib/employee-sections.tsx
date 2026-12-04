@@ -1,5 +1,6 @@
 import { CareerSection } from "@/components/CareerSection";
 import { TrainingSection } from "@/components/TrainingSection";
+import { ExitSection, MissionsSection } from "@/components/missions/EmployeeSections";
 import { DisciplineSection, PerformanceSection } from "@/components/performance/EmployeeSections";
 import type { EmployeeDetail } from "./employees";
 import { can } from "./session-utils";
@@ -37,5 +38,15 @@ export const employeeSections: EmployeeSection[] = [
     key: "discipline",
     permission: "discipline.view",
     render: async ({ employee, locale }) => <DisciplineSection employeeId={employee.id} locale={locale} />,
+  },
+  {
+    key: "missions",
+    permission: "missions.view",
+    render: async ({ employee, locale }) => <MissionsSection employeeId={employee.id} locale={locale} />,
+  },
+  {
+    key: "exits",
+    permission: "exits.view",
+    render: async ({ employee, locale }) => <ExitSection employeeId={employee.id} locale={locale} />,
   },
 ];

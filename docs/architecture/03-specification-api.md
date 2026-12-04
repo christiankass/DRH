@@ -383,6 +383,18 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 | CRUD | `/disciplinary-cases` (+ `/{id}/hearing`, `/{id}/{deliberate,appeal,close,dismiss}`, POST `/{id}/decisions`) | Dossiers `DISC-<année>-<n°>`, consultation journalisée (données sensibles, MFA) ; une procédure exige audition puis délibération avant toute sanction (409 `hearing_required`) ; sanctions de la liste `sanction_type` de l'institution ; jamais supprimés | `discipline.view` / `discipline.manage` |
 | CRUD | `/awards` | Distinctions (liste `award_type` de l'institution) | idem |
 
+### 7.12 Missions, départs et retraites (L12)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/missions` (+ `/{id}/submit`, `/{id}/{approve,reject,send-back}`, `/{id}/{start,complete,close}`, `/{id}/cancel`) | Ordres `OM-<année>-<n°>` ; soumission avec au moins un participant ; circuit `mission` paramétrable (sinon décision par `missions.approve`) ; le demandeur et les participants ne valident jamais (403 `same_requester`) ; un agent déjà en mission ou en congé accordé sur la période est refusé (409 `participant_unavailable`) ; clôture avec un rapport accepté et toutes les dépenses examinées (409 `mission_report_missing`, `expenses_pending`) ; les jours de mission validée apparaissent « en mission » dans les présences | `missions.view` / `missions.manage` / `missions.approve` |
+| CRUD | `/mission-participants` | Participants ; indemnité journalière et jours saisis (aucun barème codé), devise par défaut `missions.default_per_diem_currency` (sinon 422 `currency_required`) ; avance et état de justification | `missions.view` / `missions.manage` |
+| CRUD | `/mission-expenses` (+ `/{id}/{accept,reject}`) | Dépenses à justifier, une fois la mission validée (409 `mission_not_approved`) | idem |
+| CRUD | `/mission-reports` (+ `/{id}/accept`) | Rapports rédigés par un participant | idem |
+| GET/POST | `/me/missions` (+ POST `/{id}/reports`) | Portail : mes missions et dépôt du rapport | compte rattaché |
+| CRUD | `/employee-exits` (+ `/{id}/{validate,settle,archive,cancel}`) | Départs (démission, fin de contrat, licenciement, retraite, décès, mutation) ; un seul départ actif par agent (409 `exit_exists`) ; à la validation, prise d'effet à la date prévue : statut `exited`, affectation, grade et contrat clôturés ; date future appliquée par la commande quotidienne `sigrh:apply-exits` ; annulation impossible après prise d'effet (409 `exit_already_effective`) ; dossier de pension pour une retraite (base, organisme, années de service calculées) ; jamais supprimés | `exits.view` / `exits.manage` |
+| GET | `/retirement-forecast?months=` | Prévisions d'après l'âge limite paramétré (`retirement.age_limit`) ; liste vide et `meta.age_limit = null` tant qu'il n'est pas saisi ; horizon par défaut : `retirement.notice_months` | `exits.view` |
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

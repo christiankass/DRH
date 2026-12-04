@@ -74,7 +74,8 @@
       "security": "Sécurité du compte",
       "my_file": "Mon dossier",
       "my_approvals": "Mes validations",
-      "my_reviews": "Mes évaluations"
+      "my_reviews": "Mes évaluations",
+      "my_missions": "Mes missions"
     }
   },
   "dashboard": {
@@ -563,6 +564,16 @@
       "discipline": {
         "cases": "Dossiers disciplinaires",
         "awards": "Distinctions"
+      },
+      "missions": {
+        "orders": "Ordres de mission",
+        "participants": "Participants",
+        "expenses": "Dépenses",
+        "reports": "Rapports"
+      },
+      "exits": {
+        "forecast": "Prévisions de retraite",
+        "records": "Départs"
       }
     },
     "intro": {
@@ -640,6 +651,15 @@
       "discipline": {
         "cases": "Dossiers disciplinaires. Données sensibles : chaque consultation est journalisée. Dans une procédure, l'agent est entendu (audition puis délibération) avant toute sanction ; les sanctions viennent de la liste « Types de sanction » des paramètres.",
         "awards": "Distinctions, décorations et félicitations. Les types viennent de la liste « Types de distinction » des paramètres."
+      },
+      "missions": {
+        "orders": "Ordres de mission : préparation, participants, validation (circuit paramétré ou titulaires du droit de validation), départ, retour, rapport et clôture. Le demandeur et les participants ne valident jamais leur propre mission. Un agent ne peut être engagé sur deux missions, ni en mission pendant un congé accordé.",
+        "participants": "Participants des missions. L'indemnité journalière et le nombre de jours sont saisis selon le barème de l'institution : aucun taux n'est imposé par le système.",
+        "expenses": "Dépenses à justifier, saisies une fois la mission validée, puis acceptées ou rejetées. Toutes doivent être examinées avant la clôture.",
+        "reports": "Rapports de mission rédigés par les participants (ou depuis leur portail). Un rapport accepté est exigé pour clôturer la mission."
+      },
+      "exits": {
+        "records": "Départs définitifs : démission, fin de contrat, licenciement, retraite, décès, mutation hors institution. À la validation, le départ prend effet à sa date (statut « sorti », affectation, grade et contrat clôturés) ; un départ à date future est appliqué automatiquement le jour venu."
       }
     },
     "add": {
@@ -716,6 +736,15 @@
       "discipline": {
         "cases": "Ouvrir un dossier",
         "awards": "Attribuer une distinction"
+      },
+      "missions": {
+        "orders": "Préparer un ordre de mission",
+        "participants": "Ajouter un participant",
+        "expenses": "Saisir une dépense",
+        "reports": "Déposer un rapport"
+      },
+      "exits": {
+        "records": "Initier un départ"
       }
     },
     "fields": {
@@ -1033,7 +1062,40 @@
       "sanction_type_id": "Sanction",
       "strengths": "Points forts",
       "target_value": "Valeur cible",
-      "weight": "Pondération"
+      "weight": "Pondération",
+      "participants": "Participants",
+      "purpose": "Objet de la mission",
+      "destination_text": "Destination",
+      "destination_province_id": "Province de destination",
+      "departure_date": "Date de départ",
+      "return_date": "Date de retour",
+      "transport_mode": "Moyen de transport",
+      "budget_line": "Ligne budgétaire",
+      "requesting_department_id": "Unité demandeuse",
+      "mission_type": "Type de mission",
+      "mission_id": "Mission",
+      "role": "Rôle dans la mission",
+      "daily_allowance": "Indemnité journalière",
+      "allowance_days": "Jours indemnisés",
+      "allowance_total": "Indemnités",
+      "advance_amount": "Avance",
+      "advance_paid_at": "Avance versée le",
+      "settlement_status": "Justification",
+      "mission_participant_id": "Participant",
+      "expense_category": "Catégorie",
+      "expense_date": "Date de la dépense",
+      "submitted_by_employee_id": "Auteur",
+      "author": "Auteur",
+      "summary": "Résumé",
+      "accepted_at": "Accepté le",
+      "exit_type": "Type de départ",
+      "notice_date": "Date de préavis",
+      "retirement_basis": "Motif de mise à la retraite",
+      "pension_body": "Organisme de pension",
+      "pension_file_reference": "N° du dossier de pension",
+      "retirement_notes": "Observations (retraite)",
+      "service_years": "Années de service",
+      "is_effective": "Effectif"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -1091,7 +1153,11 @@
       "payroll_impact": "À répercuter par une régularisation de paie.",
       "rating_bands": "Une ligne par appréciation : CODE;seuil;libellé français;English label (ex. TB;16;Très bien;Very good).",
       "rating_scale_max": "Sinon, le paramètre « performance.rating_scale_max » de l'institution.",
-      "reviewer_employee_id": "Par défaut : votre propre dossier agent."
+      "reviewer_employee_id": "Par défaut : votre propre dossier agent.",
+      "daily_allowance": "Montant journalier selon le barème de l'institution (non fourni par le système).",
+      "currency": "Par défaut : le paramètre « missions.default_per_diem_currency ».",
+      "effective_date": "Dernier jour de service ou date de sortie. Le départ prend effet à cette date une fois validé.",
+      "retirement_basis": "Pour un départ à la retraite seulement (par défaut : limite d'âge)."
     },
     "options": {
       "document_category": {
@@ -1204,7 +1270,10 @@
         "not_achieved": "Non atteint",
         "partially_achieved": "Partiellement atteint",
         "review": "Évaluations",
-        "objectives_setting": "Fixation des objectifs"
+        "objectives_setting": "Fixation des objectifs",
+        "accepted": "Accepté",
+        "initiated": "Initié",
+        "settled": "Soldé"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -1487,6 +1556,41 @@
         "self": "Auto-évaluation",
         "supervisor": "Évaluation par le supérieur",
         "calibration": "Calibrage"
+      },
+      "mission_type": {
+        "domestic": "Mission intérieure",
+        "international": "Mission internationale",
+        "emergency_deployment": "Déploiement d'urgence"
+      },
+      "settlement_status": {
+        "pending": "En attente",
+        "justified": "Justifiée",
+        "settled": "Soldée",
+        "refund_due": "Remboursement dû"
+      },
+      "expense_category": {
+        "transport": "Transport",
+        "accommodation": "Hébergement",
+        "meals": "Restauration",
+        "per_diem": "Per diem",
+        "communication": "Communication",
+        "other": "Autre"
+      },
+      "exit_type": {
+        "resignation": "Démission",
+        "end_of_contract": "Fin de contrat",
+        "dismissal": "Licenciement / révocation",
+        "retirement": "Retraite",
+        "death": "Décès",
+        "permanent_transfer": "Mutation hors institution",
+        "other": "Autre"
+      },
+      "retirement_basis": {
+        "age": "Limite d'âge",
+        "length_of_service": "Ancienneté de service",
+        "invalidity": "Invalidité",
+        "early": "Anticipée",
+        "other": "Autre"
       }
     },
     "actions": {
@@ -1534,7 +1638,10 @@
       "finalize": "Rendre définitive",
       "open_review": "Ouvrir les évaluations",
       "schedule_hearing": "Convoquer l'agent",
-      "set_objectives": "Fixer les objectifs"
+      "set_objectives": "Fixer les objectifs",
+      "accept": "Accepter",
+      "settle": "Solder (décompte final)",
+      "archive": "Archiver"
     }
   },
   "settings": {
@@ -2021,5 +2128,49 @@
     "respond_intro": "Prenez connaissance de l'évaluation, avec un commentaire si vous le souhaitez, ou contestez-la en expliquant pourquoi.",
     "acknowledge": "J'en ai pris connaissance",
     "contest": "Contester"
+  },
+  "missions": {
+    "participants": "Participants",
+    "no_participants": "Aucun participant : ajoutez-en avant de soumettre l'ordre.",
+    "add_participant": "Ajouter un participant",
+    "expenses_accepted": "Dépenses acceptées",
+    "expenses_pending": "{count} à examiner",
+    "reports": "Rapports de mission",
+    "period": "Du {from} au {to} ({days} jours).",
+    "print_order": "Ordre de mission imprimable",
+    "print": "Imprimer",
+    "awaiting_you": "En attente de votre décision",
+    "order_title": "Ordre de mission",
+    "order_number": "N° {number}",
+    "draft_copy": "Copie non validée",
+    "not_approved_warning": "Document non valable : la mission n'est pas encore validée.",
+    "dates": "Période",
+    "days": "{days} jours",
+    "signatures": "Visas",
+    "signature_authority": "L'autorité qui ordonne la mission",
+    "signature_arrival": "Visa d'arrivée (lieu de mission)",
+    "submit_report": "Déposer mon rapport",
+    "report_summary": "Résumé de la mission (activités, résultats, recommandations)"
+  },
+  "exits": {
+    "forecast_intro": "Agents atteignant l'âge limite de départ à la retraite fixé par l'institution, sur l'horizon choisi.",
+    "no_age_limit": "L'âge limite de départ à la retraite n'est pas paramétré : aucune prévision n'est calculée.",
+    "open_settings": "Ouvrir les paramètres",
+    "horizon": "Horizon (mois)",
+    "age_limit": "Âge limite : {age} ans",
+    "notice": "préavis : {months} mois",
+    "none_forecast": "Aucun départ prévu dans les {months} prochains mois.",
+    "projected_date": "Date prévisionnelle",
+    "overdue": "Dépassée",
+    "within_notice": "Dans le préavis",
+    "exit_opened": "Départ ouvert",
+    "start_exit": "Initier le départ",
+    "certificate": "Certificat de cessation de service",
+    "certificate_title": "Certificat de cessation de service",
+    "not_effective_warning": "Le départ n'a pas encore pris effet : ce certificat n'est pas définitif.",
+    "certificate_body": "Nous certifions que {name} (matricule {number}) a été au service de l'institution du {from} au {to}.",
+    "certificate_closing": "En foi de quoi le présent certificat lui est délivré pour servir et valoir ce que de droit.",
+    "signature_hr": "Le Directeur des ressources humaines",
+    "years_of_service": "{years} ans de service"
   }
 }

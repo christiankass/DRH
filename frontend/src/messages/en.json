@@ -74,7 +74,8 @@
       "security": "Account security",
       "my_file": "My file",
       "my_approvals": "My approvals",
-      "my_reviews": "My reviews"
+      "my_reviews": "My reviews",
+      "my_missions": "My missions"
     }
   },
   "dashboard": {
@@ -563,6 +564,16 @@
       "discipline": {
         "cases": "Disciplinary cases",
         "awards": "Awards"
+      },
+      "missions": {
+        "orders": "Mission orders",
+        "participants": "Participants",
+        "expenses": "Expenses",
+        "reports": "Reports"
+      },
+      "exits": {
+        "forecast": "Retirement forecast",
+        "records": "Exits"
       }
     },
     "intro": {
@@ -640,6 +651,15 @@
       "discipline": {
         "cases": "Disciplinary cases. Sensitive data: every view is logged. In a procedure, the employee is heard (hearing then deliberation) before any sanction; sanctions come from the “Sanction types” list in the settings.",
         "awards": "Awards, decorations and commendations. Types come from the “Award types” list in the settings."
+      },
+      "missions": {
+        "orders": "Mission orders: preparation, participants, approval (configured workflow or holders of the approval right), departure, return, report and closure. The requester and participants never approve their own mission. An employee cannot be committed to two missions, nor be on mission during approved leave.",
+        "participants": "Mission participants. The daily allowance and number of days are entered according to the institution's scale: the system imposes no rate.",
+        "expenses": "Expenses to justify, recorded once the mission is approved, then accepted or rejected. All must be reviewed before closure.",
+        "reports": "Mission reports written by participants (or from their portal). An accepted report is required to close the mission."
+      },
+      "exits": {
+        "records": "Permanent exits: resignation, end of contract, dismissal, retirement, death, transfer out of the institution. Once validated, the exit takes effect on its date (status “exited”, assignment, grade and contract closed); a future exit is applied automatically on the day."
       }
     },
     "add": {
@@ -716,6 +736,15 @@
       "discipline": {
         "cases": "Open a case",
         "awards": "Grant an award"
+      },
+      "missions": {
+        "orders": "Prepare a mission order",
+        "participants": "Add a participant",
+        "expenses": "Record an expense",
+        "reports": "Submit a report"
+      },
+      "exits": {
+        "records": "Start an exit"
       }
     },
     "fields": {
@@ -1033,7 +1062,40 @@
       "sanction_type_id": "Sanction",
       "strengths": "Strengths",
       "target_value": "Target value",
-      "weight": "Weight"
+      "weight": "Weight",
+      "participants": "Participants",
+      "purpose": "Mission purpose",
+      "destination_text": "Destination",
+      "destination_province_id": "Destination province",
+      "departure_date": "Departure date",
+      "return_date": "Return date",
+      "transport_mode": "Means of transport",
+      "budget_line": "Budget line",
+      "requesting_department_id": "Requesting unit",
+      "mission_type": "Mission type",
+      "mission_id": "Mission",
+      "role": "Role in the mission",
+      "daily_allowance": "Daily allowance",
+      "allowance_days": "Allowance days",
+      "allowance_total": "Allowances",
+      "advance_amount": "Advance",
+      "advance_paid_at": "Advance paid on",
+      "settlement_status": "Settlement",
+      "mission_participant_id": "Participant",
+      "expense_category": "Category",
+      "expense_date": "Expense date",
+      "submitted_by_employee_id": "Author",
+      "author": "Author",
+      "summary": "Summary",
+      "accepted_at": "Accepted on",
+      "exit_type": "Exit type",
+      "notice_date": "Notice date",
+      "retirement_basis": "Retirement basis",
+      "pension_body": "Pension body",
+      "pension_file_reference": "Pension file number",
+      "retirement_notes": "Notes (retirement)",
+      "service_years": "Years of service",
+      "is_effective": "Effective"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -1091,7 +1153,11 @@
       "payroll_impact": "To be applied through a payroll adjustment.",
       "rating_bands": "One line per rating: CODE;threshold;French label;English label (e.g. TB;16;Très bien;Very good).",
       "rating_scale_max": "Otherwise, the institution's “performance.rating_scale_max” setting.",
-      "reviewer_employee_id": "By default: your own employee record."
+      "reviewer_employee_id": "By default: your own employee record.",
+      "daily_allowance": "Daily amount according to the institution's scale (not provided by the system).",
+      "currency": "By default: the “missions.default_per_diem_currency” setting.",
+      "effective_date": "Last day of service or exit date. The exit takes effect on this date once validated.",
+      "retirement_basis": "For a retirement only (default: age limit)."
     },
     "options": {
       "document_category": {
@@ -1204,7 +1270,10 @@
         "not_achieved": "Not achieved",
         "partially_achieved": "Partially achieved",
         "review": "Reviews",
-        "objectives_setting": "Objective setting"
+        "objectives_setting": "Objective setting",
+        "accepted": "Accepted",
+        "initiated": "Initiated",
+        "settled": "Settled"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -1487,6 +1556,41 @@
         "self": "Self-review",
         "supervisor": "Supervisor review",
         "calibration": "Calibration"
+      },
+      "mission_type": {
+        "domestic": "Domestic mission",
+        "international": "International mission",
+        "emergency_deployment": "Emergency deployment"
+      },
+      "settlement_status": {
+        "pending": "Pending",
+        "justified": "Justified",
+        "settled": "Settled",
+        "refund_due": "Refund due"
+      },
+      "expense_category": {
+        "transport": "Transport",
+        "accommodation": "Accommodation",
+        "meals": "Meals",
+        "per_diem": "Per diem",
+        "communication": "Communication",
+        "other": "Other"
+      },
+      "exit_type": {
+        "resignation": "Resignation",
+        "end_of_contract": "End of contract",
+        "dismissal": "Dismissal",
+        "retirement": "Retirement",
+        "death": "Death",
+        "permanent_transfer": "Transfer out",
+        "other": "Other"
+      },
+      "retirement_basis": {
+        "age": "Age limit",
+        "length_of_service": "Length of service",
+        "invalidity": "Invalidity",
+        "early": "Early",
+        "other": "Other"
       }
     },
     "actions": {
@@ -1534,7 +1638,10 @@
       "finalize": "Make final",
       "open_review": "Open reviews",
       "schedule_hearing": "Summon the employee",
-      "set_objectives": "Set objectives"
+      "set_objectives": "Set objectives",
+      "accept": "Accept",
+      "settle": "Settle (final pay)",
+      "archive": "Archive"
     }
   },
   "settings": {
@@ -2021,5 +2128,49 @@
     "respond_intro": "Acknowledge the review, with a comment if you wish, or contest it explaining why.",
     "acknowledge": "I acknowledge it",
     "contest": "Contest"
+  },
+  "missions": {
+    "participants": "Participants",
+    "no_participants": "No participant: add some before submitting the order.",
+    "add_participant": "Add a participant",
+    "expenses_accepted": "Accepted expenses",
+    "expenses_pending": "{count} to review",
+    "reports": "Mission reports",
+    "period": "From {from} to {to} ({days} days).",
+    "print_order": "Printable mission order",
+    "print": "Print",
+    "awaiting_you": "Awaiting your decision",
+    "order_title": "Mission order",
+    "order_number": "No. {number}",
+    "draft_copy": "Unapproved copy",
+    "not_approved_warning": "Not valid: the mission has not been approved yet.",
+    "dates": "Period",
+    "days": "{days} days",
+    "signatures": "Signatures",
+    "signature_authority": "Authority ordering the mission",
+    "signature_arrival": "Arrival stamp (mission location)",
+    "submit_report": "Submit my report",
+    "report_summary": "Mission summary (activities, results, recommendations)"
+  },
+  "exits": {
+    "forecast_intro": "Employees reaching the retirement age limit set by the institution, over the chosen horizon.",
+    "no_age_limit": "The retirement age limit is not configured: no forecast is computed.",
+    "open_settings": "Open settings",
+    "horizon": "Horizon (months)",
+    "age_limit": "Age limit: {age}",
+    "notice": "notice: {months} months",
+    "none_forecast": "No retirement expected in the next {months} months.",
+    "projected_date": "Projected date",
+    "overdue": "Overdue",
+    "within_notice": "Within notice",
+    "exit_opened": "Exit opened",
+    "start_exit": "Start the exit",
+    "certificate": "Certificate of service",
+    "certificate_title": "Certificate of service",
+    "not_effective_warning": "The exit has not taken effect yet: this certificate is not final.",
+    "certificate_body": "We certify that {name} (employee no. {number}) served the institution from {from} to {to}.",
+    "certificate_closing": "This certificate is issued for all legal purposes.",
+    "signature_hr": "Director of Human Resources",
+    "years_of_service": "{years} years of service"
   }
 }
