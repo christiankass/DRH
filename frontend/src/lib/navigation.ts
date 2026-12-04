@@ -68,7 +68,7 @@ export const navigation: NavGroup[] = [
       { key: "users", href: "/users", module: "M01", lot: "L01", permission: "users.view", available: true },
       { key: "roles", href: "/roles", module: "M01", lot: "L01", permission: "users.view", available: true },
       { key: "settings", href: "/settings", module: "M01", lot: "L03", permission: "settings.manage", available: true },
-      { key: "audit", href: "/audit", module: "M18", lot: "L14", permission: "audit.view" },
+      { key: "audit", href: "/audit", module: "M18", lot: "L14", permission: "audit.view", available: true },
     ],
   },
 ];

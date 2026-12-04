@@ -73,14 +73,15 @@ class EdgeNodeController extends CrudController
 
     protected function prepare(array $data, ?Model $model): array
     {
-        if (array_key_exists('status', $data) && $data['status'] === null) {
+        if (! $model || (array_key_exists('status', $data) && $data['status'] === null)) {
             unset($data['status']);
         }
         if (isset($data['status']) && $data['status'] === 'active' && $model?->status === 'provisioning') {
             unset($data['status']); // Activé par sa première synchronisation.
         }
 
-        return $model ? $data : $data + ['status' => 'provisioning', 'auth_key_fingerprint' => hash('sha256', Str::random(64))];
+        // À la création : toujours « en préparation », avec une empreinte aléatoire (aucune clé valide tant qu'elle n'est pas émise).
+        return $model ? $data : ['status' => 'provisioning', 'auth_key_fingerprint' => hash('sha256', Str::random(64))] + $data;
     }
 
     /** Nouvelle clé de synchronisation : affichée une seule fois, l'ancienne cesse de fonctionner. */
@@ -114,7 +115,7 @@ class EdgeNodeController extends CrudController
             'devices' => DB::table('attendance_devices')->where('edge_node_id', $n->id)->count(),
             'recent_batches' => SyncBatch::query()->where('edge_node_id', $n->id)->orderByDesc('received_at')->limit(10)->get()
                 ->map(fn (SyncBatch $b) => SyncBatchController::summarize($b))->values(),
-            'label' => $n->code.' · '.$n->name,
+            'label' => $n->name,
         ];
     }
 }

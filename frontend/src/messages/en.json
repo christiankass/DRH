@@ -82,8 +82,8 @@
     "title": "Dashboard",
     "welcome": "Welcome, {name}",
     "active_organization": "Active institution: {organization}",
-    "roadmap_title": "Module progress",
-    "roadmap_intro": "The foundation (release L01: accounts, security, languages) and the organisational structure (release L02) are in place. The next modules will open release by release.",
+    "roadmap_title": "Modules",
+    "roadmap_intro": "All 18 SIGRH modules are in service. Only those your permissions allow are shown.",
     "available": "Available",
     "planned": "Planned for lot {lot}"
   },
@@ -582,6 +582,11 @@
         "attendance": "Attendance",
         "retirements": "Exits",
         "exports": "Exports"
+      },
+      "audit": {
+        "log": "Audit log",
+        "nodes": "Edge servers",
+        "batches": "Sync batches"
       }
     },
     "intro": {
@@ -668,6 +673,10 @@
       },
       "exits": {
         "records": "Permanent exits: resignation, end of contract, dismissal, retirement, death, transfer out of the institution. Once validated, the exit takes effect on its date (status “exited”, assignment, grade and contract closed); a future exit is applied automatically on the day."
+      },
+      "audit": {
+        "nodes": "Edge servers installed on sites: they collect clock-ins from devices, even without Internet, and forward them to the Cloud. A server stays \"provisioning\" until its first synchronisation.",
+        "batches": "Batches received from Edge servers. A batch resent after an outage is never counted twice; rejected clock-ins are listed on the batch page."
       }
     },
     "add": {
@@ -753,6 +762,10 @@
       },
       "exits": {
         "records": "Start an exit"
+      },
+      "audit": {
+        "nodes": "Declare an Edge server",
+        "batches": "New batch"
       }
     },
     "fields": {
@@ -1103,7 +1116,17 @@
       "pension_file_reference": "Pension file number",
       "retirement_notes": "Notes (retirement)",
       "service_years": "Years of service",
-      "is_effective": "Effective"
+      "is_effective": "Effective",
+      "last_synced_until": "Synced until",
+      "sync_lag_hours": "Lag (h)",
+      "events_to_process": "Clock-ins to process",
+      "received_at": "Received at",
+      "item_count": "Clock-ins",
+      "accepted_count": "Accepted",
+      "duplicate_count": "Duplicates",
+      "rejected_count": "Rejected",
+      "software_version": "Software version",
+      "expected_sync": "Synchronisation expected"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -1165,7 +1188,8 @@
       "daily_allowance": "Daily amount according to the institution's scale (not provided by the system).",
       "currency": "By default: the “missions.default_per_diem_currency” setting.",
       "effective_date": "Last day of service or exit date. The exit takes effect on this date once validated.",
-      "retirement_basis": "For a retirement only (default: age limit)."
+      "retirement_basis": "For a retirement only (default: age limit).",
+      "expected_sync": "Untick for a server that is offline on purpose: it will no longer show as late."
     },
     "options": {
       "document_category": {
@@ -1605,6 +1629,19 @@
         "active": "Active",
         "suspended": "Suspended",
         "exited": "Exited"
+      },
+      "edge_status": {
+        "provisioning": "Provisioning",
+        "active": "Active",
+        "disabled": "Disabled",
+        "retired": "Retired"
+      },
+      "batch_status": {
+        "received": "Received",
+        "processing": "Processing",
+        "acknowledged": "Acknowledged",
+        "partially_rejected": "Partially rejected",
+        "failed": "Failed"
       }
     },
     "actions": {
@@ -2267,5 +2304,69 @@
     "user": "Requested by",
     "rows": "Rows",
     "not_downloaded": "Not downloaded"
+  },
+  "audit": {
+    "log_intro": "Every operation in the institution: changes, views and exports of sensitive data, sign-ins, synchronisations. The log is append-only and your own viewing is recorded in it.",
+    "action": "Action",
+    "entity_type": "Object",
+    "source": "Source",
+    "from": "From",
+    "to": "To",
+    "sensitive_only": "Sensitive data only",
+    "total": "{n, plural, =0 {No entries} one {# entry} other {# entries}}",
+    "date": "Date",
+    "user": "Account",
+    "details": "Details",
+    "sensitive": "sensitive",
+    "justification": "Reason",
+    "values": "Values",
+    "before": "Before",
+    "after": "After",
+    "edge_server": "Edge server",
+    "actions": {
+      "create": "Created",
+      "update": "Updated",
+      "delete": "Deleted",
+      "view": "Viewed",
+      "export": "Export",
+      "approve": "Approval",
+      "reject": "Rejection",
+      "login": "Sign-in",
+      "logout": "Sign-out",
+      "permission_change": "Permissions changed",
+      "cross_org_access": "Cross-institution access",
+      "sync": "Synchronisation",
+      "security": "Security"
+    },
+    "sources": {
+      "app": "Application",
+      "db": "Database",
+      "edge": "Edge server",
+      "api": "API"
+    },
+    "sync_key": "Synchronisation key",
+    "issue_key": "Issue a new key",
+    "issue_key_confirm": "The current key will stop working immediately. Continue?",
+    "key_help": "Enter the key in the Edge server configuration. Only its fingerprint is stored: it is shown only once.",
+    "key_once": "Copy this key now: it will never be shown again.",
+    "retired": "Retired server: no key can be issued.",
+    "endpoint_help": "The Edge server posts its batches to /api/v1/edge/sync and reads its configuration from /api/v1/edge/config, with the header \"Authorization: Bearer <key>\".",
+    "recent_batches": "Latest batches received",
+    "last_seen": "Last contact: {at}. Devices attached: {devices}.",
+    "no_batches": "No batch received yet.",
+    "rejections": "Rejected clock-ins",
+    "no_rejections": "No clock-in rejected in this batch.",
+    "position": "Position",
+    "event_id": "Clock-in identifier",
+    "reason": "Reason",
+    "checksum": "Batch fingerprint:",
+    "reasons": {
+      "invalid_id": "Missing or invalid identifier",
+      "invalid_event_type": "Unknown clock-in type",
+      "invalid_capture_method": "Unknown capture method",
+      "missing_identity": "Neither badge nor employee number",
+      "unknown_device": "Device unknown to this server",
+      "invalid_time": "Missing, invalid or future time"
+    }
   }
 }

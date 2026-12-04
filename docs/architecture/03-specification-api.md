@@ -409,6 +409,19 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 
 Tous les chiffres viennent des vues `v_*` en `security_invoker` : ils respectent la RLS de l'institution active.
 
+### 7.14 Audit et synchronisation Edge (L14)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| GET | `/audit-logs?action=&entity_type=&entity_id=&user_id=&source=&from=&to=&sensitive_only=` | Journal d'audit de l'institution active, du plus récent au plus ancien ; chaque consultation est inscrite au journal (`view`, sensible) | `audit.view` (MFA) |
+| GET/POST/PATCH/DELETE | `/edge-nodes` | Serveurs Edge par site ; création en `provisioning` ; état : retard de synchronisation, pointages à traiter, terminaux, derniers lots | `edge.manage` |
+| POST | `/edge-nodes/{id}/key` | Nouvelle clé `edge_…` renvoyée une seule fois ; seule son empreinte SHA-256 est stockée, l'ancienne cesse de fonctionner (journal `security`) | idem |
+| GET | `/sync-batches?edge_node_id=&status=`, `/sync-batches/{id}` | Lots reçus, compteurs (acceptés, doublons, rejetés) et motifs de rejet | idem |
+| POST | `/edge/sync` | **Authentifié par la clé du serveur Edge** (`Authorization: Bearer edge_…` ou `X-Edge-Key`), pas par un compte. Corps : `batch_id` (UUID généré par l'Edge), `covers_until`, `software_version`, `events[]` (≤ 5000 : `id` UUID, `device_code`, `external_user_ref` ou `employee_number`, `event_type`, `capture_method`, `occurred_at`, `sequence`). Idempotent : un lot déjà reçu renvoie le même accusé (`replay: true`), un pointage déjà reçu est compté en doublon. Rejets : `invalid_id`, `invalid_event_type`, `invalid_capture_method`, `missing_identity`, `unknown_device`, `invalid_time` (futur au-delà de 5 min). Le premier lot active le serveur ; `last_synced_until` alimente le contrôle de clôture de paie | clé Edge |
+| GET | `/edge/config` | Configuration descendante : terminaux actifs du serveur et enrôlements (badge ↔ matricule, aucune donnée biométrique), heure du serveur | clé Edge |
+
+Erreurs : 401 `edge_unauthenticated` (clé absente ou inconnue), 403 `edge_disabled` (serveur désactivé ou retiré). Les deux routes Edge sont limitées à 60 requêtes par minute et par adresse. Chaque lot est tracé dans `audit_logs` (`action = sync`, `source = edge`).
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

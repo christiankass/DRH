@@ -36,6 +36,8 @@ export async function ResourceItemPage({ locale, module, resource, id, query = {
   const locked = item.is_national === true || item.editable === false;
   const editable = manage && def.editable !== false && !locked;
   const status = typeof item.status === "string" ? item.status : null;
+  // Libellés du statut : ceux de la colonne « status » de la ressource (ex. edge_status), sinon la liste commune.
+  const statusOptions = def.columns.find((c) => c.key === "status")?.options ?? "status";
   const actions = (def.actions ?? []).filter((a) => can(session.me, a.permission) && (!a.when || (status !== null && a.when.includes(status))));
 
   return (
@@ -43,7 +45,7 @@ export async function ResourceItemPage({ locale, module, resource, id, query = {
       <p><a href={`/${locale}/${module}/${resource}`}>← {t(`res.tabs.${module}.${resource}`)}</a></p>
       <div className="page-head">
         <h1>{title} {item.code && item.code !== title ? <span className="muted">({String(item.code)})</span> : null}</h1>
-        {status && <span className={`badge status-${status}`}>{t.has(`res.options.status.${status}`) ? t(`res.options.status.${status}`) : status}</span>}
+        {status && <span className={`badge status-${status}`}>{t.has(`res.options.${statusOptions}.${status}`) ? t(`res.options.${statusOptions}.${status}`) : status}</span>}
       </div>
       {query.created && <p className="alert success" role="status">{tr("created")}</p>}
 

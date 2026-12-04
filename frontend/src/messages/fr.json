@@ -82,8 +82,8 @@
     "title": "Tableau de bord",
     "welcome": "Bienvenue, {name}",
     "active_organization": "Institution active : {organization}",
-    "roadmap_title": "Avancement des modules",
-    "roadmap_intro": "Le socle (lot L01 : comptes, sécurité, langues) et la structure organisationnelle (lot L02) sont en place. Les modules suivants seront ouverts lot par lot.",
+    "roadmap_title": "Modules",
+    "roadmap_intro": "Les 18 modules du SIGRH sont en service. Seuls ceux autorisés par vos droits sont affichés.",
     "available": "Disponible",
     "planned": "Prévu au lot {lot}"
   },
@@ -582,6 +582,11 @@
         "attendance": "Présences",
         "retirements": "Départs",
         "exports": "Exports"
+      },
+      "audit": {
+        "log": "Journal d'audit",
+        "nodes": "Serveurs Edge",
+        "batches": "Lots de synchronisation"
       }
     },
     "intro": {
@@ -668,6 +673,10 @@
       },
       "exits": {
         "records": "Départs définitifs : démission, fin de contrat, licenciement, retraite, décès, mutation hors institution. À la validation, le départ prend effet à sa date (statut « sorti », affectation, grade et contrat clôturés) ; un départ à date future est appliqué automatiquement le jour venu."
+      },
+      "audit": {
+        "nodes": "Serveurs Edge installés sur les sites : ils collectent les pointages des terminaux, même sans Internet, et les transmettent au Cloud. Un serveur reste « en préparation » jusqu'à sa première synchronisation.",
+        "batches": "Lots reçus des serveurs Edge. Un lot renvoyé après une coupure n'est jamais compté deux fois ; les pointages rejetés sont listés sur la fiche du lot."
       }
     },
     "add": {
@@ -753,6 +762,10 @@
       },
       "exits": {
         "records": "Initier un départ"
+      },
+      "audit": {
+        "nodes": "Déclarer un serveur Edge",
+        "batches": "Nouveau lot"
       }
     },
     "fields": {
@@ -1103,7 +1116,17 @@
       "pension_file_reference": "N° du dossier de pension",
       "retirement_notes": "Observations (retraite)",
       "service_years": "Années de service",
-      "is_effective": "Effectif"
+      "is_effective": "Effectif",
+      "last_synced_until": "Synchronisé jusqu'au",
+      "sync_lag_hours": "Retard (h)",
+      "events_to_process": "Pointages à traiter",
+      "received_at": "Reçu le",
+      "item_count": "Pointages",
+      "accepted_count": "Acceptés",
+      "duplicate_count": "Doublons",
+      "rejected_count": "Rejetés",
+      "software_version": "Version logicielle",
+      "expected_sync": "Synchronisation attendue"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -1165,7 +1188,8 @@
       "daily_allowance": "Montant journalier selon le barème de l'institution (non fourni par le système).",
       "currency": "Par défaut : le paramètre « missions.default_per_diem_currency ».",
       "effective_date": "Dernier jour de service ou date de sortie. Le départ prend effet à cette date une fois validé.",
-      "retirement_basis": "Pour un départ à la retraite seulement (par défaut : limite d'âge)."
+      "retirement_basis": "Pour un départ à la retraite seulement (par défaut : limite d'âge).",
+      "expected_sync": "Décochez pour un serveur volontairement hors ligne : il n'apparaîtra plus en retard."
     },
     "options": {
       "document_category": {
@@ -1605,6 +1629,19 @@
         "active": "En activité",
         "suspended": "Suspendu",
         "exited": "Sorti"
+      },
+      "edge_status": {
+        "provisioning": "En préparation",
+        "active": "Actif",
+        "disabled": "Désactivé",
+        "retired": "Retiré"
+      },
+      "batch_status": {
+        "received": "Reçu",
+        "processing": "En traitement",
+        "acknowledged": "Accusé",
+        "partially_rejected": "Partiellement rejeté",
+        "failed": "Échec"
       }
     },
     "actions": {
@@ -2267,5 +2304,69 @@
     "user": "Demandé par",
     "rows": "Lignes",
     "not_downloaded": "Non téléchargé"
+  },
+  "audit": {
+    "log_intro": "Toutes les opérations de l'institution : modifications, consultations et exports de données sensibles, connexions, synchronisations. Le journal est en ajout seul et votre consultation y est elle-même inscrite.",
+    "action": "Action",
+    "entity_type": "Objet",
+    "source": "Origine",
+    "from": "Du",
+    "to": "Au",
+    "sensitive_only": "Données sensibles uniquement",
+    "total": "{n, plural, =0 {Aucune entrée} one {# entrée} other {# entrées}}",
+    "date": "Date",
+    "user": "Compte",
+    "details": "Détails",
+    "sensitive": "sensible",
+    "justification": "Motif",
+    "values": "Valeurs",
+    "before": "Avant",
+    "after": "Après",
+    "edge_server": "Serveur Edge",
+    "actions": {
+      "create": "Création",
+      "update": "Modification",
+      "delete": "Suppression",
+      "view": "Consultation",
+      "export": "Export",
+      "approve": "Approbation",
+      "reject": "Rejet",
+      "login": "Connexion",
+      "logout": "Déconnexion",
+      "permission_change": "Droits modifiés",
+      "cross_org_access": "Accès inter-institutions",
+      "sync": "Synchronisation",
+      "security": "Sécurité"
+    },
+    "sources": {
+      "app": "Application",
+      "db": "Base de données",
+      "edge": "Serveur Edge",
+      "api": "API"
+    },
+    "sync_key": "Clé de synchronisation",
+    "issue_key": "Émettre une nouvelle clé",
+    "issue_key_confirm": "La clé actuelle cessera immédiatement de fonctionner. Continuer ?",
+    "key_help": "La clé est à saisir dans la configuration du serveur Edge. Seule son empreinte est conservée : elle n'est affichée qu'une fois.",
+    "key_once": "Copiez cette clé maintenant : elle ne sera plus jamais affichée.",
+    "retired": "Serveur retiré : aucune clé ne peut être émise.",
+    "endpoint_help": "Le serveur Edge envoie ses lots à /api/v1/edge/sync et lit sa configuration à /api/v1/edge/config, avec l'en-tête « Authorization: Bearer <clé> ».",
+    "recent_batches": "Derniers lots reçus",
+    "last_seen": "Dernier contact : {at}. Terminaux rattachés : {devices}.",
+    "no_batches": "Aucun lot reçu pour l'instant.",
+    "rejections": "Pointages rejetés",
+    "no_rejections": "Aucun pointage rejeté dans ce lot.",
+    "position": "Rang",
+    "event_id": "Identifiant du pointage",
+    "reason": "Motif",
+    "checksum": "Empreinte du lot :",
+    "reasons": {
+      "invalid_id": "Identifiant absent ou invalide",
+      "invalid_event_type": "Type de pointage inconnu",
+      "invalid_capture_method": "Mode de capture inconnu",
+      "missing_identity": "Ni badge ni matricule",
+      "unknown_device": "Terminal inconnu de ce serveur",
+      "invalid_time": "Heure absente, invalide ou dans le futur"
+    }
   }
 }
