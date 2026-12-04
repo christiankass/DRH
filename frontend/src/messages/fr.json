@@ -72,7 +72,8 @@
       "audit": "Audit et synchronisation",
       "roles": "Rôles et permissions",
       "security": "Sécurité du compte",
-      "my_file": "Mon dossier"
+      "my_file": "Mon dossier",
+      "my_approvals": "Mes validations"
     }
   },
   "dashboard": {
@@ -486,7 +487,9 @@
       },
       "settings": {
         "parameters": "Paramètres",
-        "reference-values": "Listes de valeurs"
+        "reference-values": "Listes de valeurs",
+        "workflows": "Circuits de validation",
+        "workflow-steps": "Étapes des circuits"
       },
       "contracts": {
         "list": "Contrats",
@@ -511,6 +514,11 @@
         "holidays": "Jours fériés",
         "devices": "Pointeuses",
         "enrollments": "Enrôlements"
+      },
+      "leave": {
+        "balances": "Soldes",
+        "requests": "Demandes",
+        "types": "Types de congé"
       }
     },
     "intro": {
@@ -518,7 +526,9 @@
         "types": "Types de pièces du dossier : catégorie, confidentialité, pièce obligatoire, expiration et durée de conservation. Les types nationaux sont communs à toutes les institutions."
       },
       "settings": {
-        "reference-values": "Listes de valeurs bilingues utilisées dans les formulaires (situations administratives, pièces d'identité, types de sanction...). Les valeurs nationales sont communes et non modifiables ici."
+        "reference-values": "Listes de valeurs bilingues utilisées dans les formulaires (situations administratives, pièces d'identité, types de sanction...). Les valeurs nationales sont communes et non modifiables ici.",
+        "workflows": "Circuits de validation : à quel type de demande ils s'appliquent et sous quelles conditions (type de congé, durée). Sans circuit, la décision revient en une étape aux titulaires de la permission de validation.",
+        "workflow-steps": "Étapes ordonnées de chaque circuit : avis du supérieur, contrôle RH, décision de l'autorité... Le demandeur ne valide jamais sa propre demande."
       },
       "contracts": {
         "list": "Contrats et actes d'engagement : saisis en brouillon, soumis, validés par une autorité, puis terminés ou renouvelés. Un contrat validé n'est jamais supprimé.",
@@ -542,6 +552,10 @@
         "holidays": "Jours fériés pris en compte dans le calcul des présences et des congés. Le calendrier national est saisi par l'administration nationale ; aucune date n'est pré-remplie.",
         "devices": "Terminaux de pointage. Le terminal vérifie l'empreinte ou le visage : aucune donnée biométrique n'est transmise ni conservée.",
         "enrollments": "Identifiant de chaque agent dans les pointeuses (numéro d'enrôlement ou badge), pour rattacher les pointages reçus."
+      },
+      "leave": {
+        "requests": "Demandes de congé et de permission. Une demande soumise suit le circuit de validation de son type ; le solde n'est débité qu'à l'accord et recrédité en cas d'annulation ou de rappel.",
+        "types": "Types de congés et permissions de l'institution. Les droits, durées et conditions sont fixés par l'institution selon les textes applicables : aucune valeur n'est pré-remplie."
       }
     },
     "add": {
@@ -549,7 +563,9 @@
         "types": "Ajouter un type de pièce"
       },
       "settings": {
-        "reference-values": "Ajouter une valeur"
+        "reference-values": "Ajouter une valeur",
+        "workflows": "Ajouter un circuit",
+        "workflow-steps": "Ajouter une étape"
       },
       "contracts": {
         "list": "Saisir un contrat",
@@ -572,6 +588,10 @@
         "holidays": "Ajouter un jour férié",
         "devices": "Ajouter une pointeuse",
         "enrollments": "Enrôler un agent"
+      },
+      "leave": {
+        "requests": "Saisir une demande",
+        "types": "Ajouter un type de congé"
       }
     },
     "fields": {
@@ -643,7 +663,7 @@
       "start_at": "Début",
       "end_at": "Fin",
       "is_justified": "Justifiée",
-      "is_paid": "Rémunérée",
+      "is_paid": "Rémunéré",
       "work_shift_id": "Poste",
       "team_id": "Équipe",
       "assignment_type": "Type de planification",
@@ -683,7 +703,36 @@
       "pattern_thu": "Poste du jeudi",
       "pattern_fri": "Poste du vendredi",
       "pattern_sat": "Poste du samedi",
-      "pattern_sun": "Poste du dimanche"
+      "pattern_sun": "Poste du dimanche",
+      "leave_type_id": "Type de congé",
+      "leave_type": "Type de congé",
+      "start_half_day": "Commence l'après-midi",
+      "end_half_day": "Finit à midi",
+      "interim_employee_id": "Intérimaire",
+      "days_requested": "Jours décomptés",
+      "entitlement_days": "Droit de référence (jours)",
+      "accrual_method": "Acquisition des droits",
+      "day_count_method": "Décompte",
+      "max_consecutive_days": "Durée maximale (jours)",
+      "max_carry_over_days": "Report maximal (jours)",
+      "min_service_months": "Ancienneté minimale (mois)",
+      "eligible_sex": "Réservé au sexe",
+      "workflow_definition_id": "Circuit de validation",
+      "workflow_definition": "Circuit de validation",
+      "tracks_balance": "Décompté d'un solde",
+      "requires_document": "Justificatif obligatoire",
+      "allows_half_day": "Demi-journées permises",
+      "actual_return_date": "Date de reprise",
+      "subject_type": "Objet validé",
+      "condition_leave_type_id": "Seulement pour le type de congé",
+      "condition_min_days": "À partir de (jours)",
+      "condition_max_days": "Jusqu'à (jours)",
+      "steps_count": "Étapes",
+      "step_order": "Ordre",
+      "approver_type": "Valideur",
+      "approver_role_id": "Rôle du valideur",
+      "action_kind": "Nature",
+      "sla_hours": "Délai cible (heures)"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -700,7 +749,13 @@
       "duration_minutes": "Calculée à partir des heures si vide (1440 pour une garde de 24 h).",
       "province_id": "Seulement pour un jour férié propre à une province.",
       "capture_method": "Aucun gabarit biométrique n'est stocké : seul l'identifiant de l'agent et l'heure sont transmis.",
-      "attendance_device_id": "Vide : identifiant valable sur toutes les pointeuses de l'institution."
+      "attendance_device_id": "Vide : identifiant valable sur toutes les pointeuses de l'institution.",
+      "accrual_method": "Attribution annuelle : dotation de tous les agents en début d'exercice depuis l'onglet Soldes.",
+      "entitlement_days": "Nombre de jours attribués par exercice, selon les textes de l'institution.",
+      "max_carry_over_days": "Vide : limite des paramètres de l'institution, ou report intégral si elle n'est pas fixée.",
+      "workflow_definition_id": "Vide : circuit applicable selon ses conditions, sinon décision directe.",
+      "condition_leave_type_id": "Vide : circuit valable pour tous les types.",
+      "approver_type": "Supérieur hiérarchique et chef d'unité sont déterminés à partir de l'affectation de l'agent ; un poste vacant renvoie la décision aux titulaires de la permission de validation."
     },
     "options": {
       "document_category": {
@@ -762,7 +817,10 @@
         "disabled": "Désactivé",
         "retired": "Retiré",
         "validated": "Validée",
-        "to_validate": "À valider"
+        "to_validate": "À valider",
+        "submitted": "Soumise",
+        "in_review": "En validation",
+        "interrupted": "Interrompue"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -862,6 +920,59 @@
         "on_call": "D'astreinte",
         "unavailable": "Indisponible",
         "deployed": "Mobilisé"
+      },
+      "leave_category": {
+        "annual": "Congé annuel",
+        "circumstantial": "Congé de circonstance",
+        "maternity": "Maternité",
+        "paternity": "Paternité",
+        "sick": "Maladie",
+        "exceptional_permission": "Permission exceptionnelle",
+        "authorized_absence": "Autorisation d'absence",
+        "unpaid": "Sans solde",
+        "other": "Autre"
+      },
+      "accrual_method": {
+        "none": "Aucune",
+        "annual_grant": "Attribution annuelle",
+        "monthly_accrual": "Acquisition mensuelle",
+        "per_event": "Par événement",
+        "manual": "Manuelle"
+      },
+      "day_count_method": {
+        "working_days": "Jours ouvrables",
+        "calendar_days": "Jours calendaires"
+      },
+      "sex": {
+        "M": "Masculin",
+        "F": "Féminin"
+      },
+      "subject_type": {
+        "leave_request": "Demande de congé",
+        "mission": "Ordre de mission",
+        "career_event": "Acte de carrière",
+        "attendance_adjustment": "Correction de présence",
+        "application": "Candidature"
+      },
+      "approver_type": {
+        "supervisor": "Supérieur hiérarchique",
+        "unit_head": "Chef de l'unité",
+        "role": "Titulaire d'un rôle",
+        "user": "Personne désignée"
+      },
+      "action_kind": {
+        "opinion": "Avis",
+        "control": "Contrôle",
+        "decision": "Décision"
+      },
+      "movement_type": {
+        "grant": "Dotation",
+        "accrual": "Acquisition",
+        "consumption": "Consommation",
+        "reversal": "Recrédit",
+        "carry_over": "Report",
+        "expiry": "Expiration",
+        "adjustment": "Ajustement"
       }
     },
     "actions": {
@@ -878,7 +989,9 @@
       "reject": "Rejeter",
       "validate": "Valider la journée",
       "match": "Rattacher à un agent",
-      "adjust": "Demander une correction"
+      "adjust": "Demander une correction",
+      "return": "Renvoyer pour complément",
+      "interrupt": "Rappel anticipé"
     }
   },
   "settings": {
@@ -1129,5 +1242,72 @@
     "request_submit": "Envoyer la demande",
     "requested": "Demande envoyée.",
     "request_time_help": "Pour un pointage oublié : heure réelle d'arrivée ou de départ."
+  },
+  "leave": {
+    "intro": "Soldes de congé calculés à partir du registre des mouvements : dotations, consommations, reports et ajustements. Aucun solde n'est saisi directement.",
+    "balances_title": "Soldes {year}",
+    "year": "Exercice",
+    "no_balances": "Aucun droit enregistré pour cet exercice.",
+    "cols": {
+      "entitled_days": "Droits",
+      "carried_over_days": "Report",
+      "taken_days": "Pris",
+      "adjusted_days": "Ajustements",
+      "balance_days": "Solde"
+    },
+    "grant_title": "Doter les agents",
+    "grant_intro": "Attribue les droits d'un exercice à tous les agents actifs éligibles (ou d'une unité). Un agent déjà doté pour cet exercice ne l'est pas deux fois.",
+    "grant_submit": "Doter",
+    "granted": "Dotation enregistrée.",
+    "days": "Jours",
+    "grant_days_help": "Vide : droit de référence du type de congé.",
+    "carry_title": "Clôturer un exercice",
+    "carry_intro": "Reporte le solde positif sur l'exercice suivant dans la limite prévue ; le reste expire.",
+    "carry_submit": "Clôturer",
+    "carried": "Exercice clôturé.",
+    "carry_confirm": "Clôturer cet exercice ? Les reports et expirations seront enregistrés dans le registre.",
+    "from_year": "Exercice à clôturer",
+    "movement_title": "Mouvement manuel",
+    "movement_intro": "Dotation ou ajustement ponctuel, toujours justifié. Une erreur se corrige par un mouvement inverse.",
+    "movement_type": "Nature du mouvement",
+    "movement_submit": "Enregistrer",
+    "movement_done": "Mouvement enregistré.",
+    "movement_days_help": "Positif pour un crédit, négatif pour un débit (ajustement).",
+    "my_balances": "Mes soldes {year}",
+    "new_request": "Nouvelle demande",
+    "new_request_intro": "Les jours sont décomptés automatiquement (jours fériés exclus). La demande part directement en validation.",
+    "send_request": "Envoyer la demande",
+    "request_sent": "Demande envoyée.",
+    "my_requests": "Mes demandes",
+    "no_requests": "Aucune demande.",
+    "cancel_confirm": "Annuler cette demande ?"
+  },
+  "workflow": {
+    "title": "Circuit de validation",
+    "direct": "Décision directe par un titulaire de la permission de validation.",
+    "waiting": "en attente",
+    "action": {
+      "approve": "Accord",
+      "reject": "Refus",
+      "return": "Renvoi pour complément",
+      "comment": "Commentaire",
+      "delegate": "Délégation",
+      "cancel": "Annulation"
+    },
+    "inbox_intro": "Demandes en attente de votre avis ou de votre décision.",
+    "inbox_empty": "Rien à valider pour le moment.",
+    "subject": {
+      "leave_request": "Congé",
+      "mission": "Mission",
+      "career_event": "Acte de carrière",
+      "attendance_adjustment": "Correction de présence",
+      "application": "Candidature"
+    },
+    "days": "{days} jour(s)",
+    "step": "Étape",
+    "direct_decision": "Décision directe",
+    "give_opinion": "Donner un avis favorable",
+    "return_reason": "Motif du renvoi",
+    "reject_reason": "Motif du refus"
   }
 }

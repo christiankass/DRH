@@ -72,7 +72,8 @@
       "audit": "Audit and synchronisation",
       "roles": "Roles and permissions",
       "security": "Account security",
-      "my_file": "My file"
+      "my_file": "My file",
+      "my_approvals": "My approvals"
     }
   },
   "dashboard": {
@@ -486,7 +487,9 @@
       },
       "settings": {
         "parameters": "Settings",
-        "reference-values": "Value lists"
+        "reference-values": "Value lists",
+        "workflows": "Approval workflows",
+        "workflow-steps": "Workflow steps"
       },
       "contracts": {
         "list": "Contracts",
@@ -511,6 +514,11 @@
         "holidays": "Public holidays",
         "devices": "Time clocks",
         "enrollments": "Enrolments"
+      },
+      "leave": {
+        "balances": "Balances",
+        "requests": "Requests",
+        "types": "Leave types"
       }
     },
     "intro": {
@@ -518,7 +526,9 @@
         "types": "Document types for staff records: category, confidentiality, mandatory document, expiry and retention period. National types are shared by all institutions."
       },
       "settings": {
-        "reference-values": "Bilingual value lists used in forms (administrative situations, identity documents, sanction types...). National values are shared and cannot be changed here."
+        "reference-values": "Bilingual value lists used in forms (administrative situations, identity documents, sanction types...). National values are shared and cannot be changed here.",
+        "workflows": "Approval workflows: which kind of request they apply to and under which conditions (leave type, duration). Without a workflow, the decision is taken in one step by holders of the approval permission.",
+        "workflow-steps": "Ordered steps of each workflow: line manager opinion, HR check, authority decision... A requester never approves their own request."
       },
       "contracts": {
         "list": "Contracts and appointment decisions: drafted, submitted, approved by an authority, then ended or renewed. An approved contract is never deleted.",
@@ -542,6 +552,10 @@
         "holidays": "Public holidays used in attendance and leave calculations. The national calendar is entered by the national administration; no date is pre-filled.",
         "devices": "Time clocks. The device checks the fingerprint or face itself: no biometric data is sent or stored.",
         "enrollments": "Each employee's ID in the time clocks (enrolment number or badge), used to match incoming clock events."
+      },
+      "leave": {
+        "requests": "Leave and permission requests. A submitted request follows the approval workflow of its type; the balance is only debited on approval and credited back on cancellation or recall.",
+        "types": "Leave and permission types of the institution. Entitlements, durations and conditions are set by the institution under the applicable rules: no value is pre-filled."
       }
     },
     "add": {
@@ -549,7 +563,9 @@
         "types": "Add a document type"
       },
       "settings": {
-        "reference-values": "Add a value"
+        "reference-values": "Add a value",
+        "workflows": "Add a workflow",
+        "workflow-steps": "Add a step"
       },
       "contracts": {
         "list": "Record a contract",
@@ -572,6 +588,10 @@
         "holidays": "Add a public holiday",
         "devices": "Add a time clock",
         "enrollments": "Enrol an employee"
+      },
+      "leave": {
+        "requests": "Record a request",
+        "types": "Add a leave type"
       }
     },
     "fields": {
@@ -683,7 +703,36 @@
       "pattern_thu": "Thursday shift",
       "pattern_fri": "Friday shift",
       "pattern_sat": "Saturday shift",
-      "pattern_sun": "Sunday shift"
+      "pattern_sun": "Sunday shift",
+      "leave_type_id": "Leave type",
+      "leave_type": "Leave type",
+      "start_half_day": "Starts in the afternoon",
+      "end_half_day": "Ends at noon",
+      "interim_employee_id": "Stand-in",
+      "days_requested": "Days counted",
+      "entitlement_days": "Reference entitlement (days)",
+      "accrual_method": "Entitlement accrual",
+      "day_count_method": "Day count",
+      "max_consecutive_days": "Maximum length (days)",
+      "max_carry_over_days": "Maximum carry-over (days)",
+      "min_service_months": "Minimum service (months)",
+      "eligible_sex": "Restricted to sex",
+      "workflow_definition_id": "Approval workflow",
+      "workflow_definition": "Approval workflow",
+      "tracks_balance": "Deducted from a balance",
+      "requires_document": "Supporting document required",
+      "allows_half_day": "Half days allowed",
+      "actual_return_date": "Return date",
+      "subject_type": "Approved item",
+      "condition_leave_type_id": "Only for leave type",
+      "condition_min_days": "From (days)",
+      "condition_max_days": "Up to (days)",
+      "steps_count": "Steps",
+      "step_order": "Order",
+      "approver_type": "Approver",
+      "approver_role_id": "Approver role",
+      "action_kind": "Kind",
+      "sla_hours": "Target time (hours)"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -700,7 +749,13 @@
       "duration_minutes": "Computed from the times if empty (1440 for 24-hour guard duty).",
       "province_id": "Only for a holiday specific to one province.",
       "capture_method": "No biometric template is stored: only the employee ID and the time are sent.",
-      "attendance_device_id": "Empty: ID valid on all time clocks of the institution."
+      "attendance_device_id": "Empty: ID valid on all time clocks of the institution.",
+      "accrual_method": "Annual grant: all employees are credited at the start of the year from the Balances tab.",
+      "entitlement_days": "Number of days granted per year, under the institution's rules.",
+      "max_carry_over_days": "Empty: limit from the institution settings, or full carry-over if none is set.",
+      "workflow_definition_id": "Empty: workflow chosen by its conditions, otherwise direct decision.",
+      "condition_leave_type_id": "Empty: workflow valid for all types.",
+      "approver_type": "Line manager and head of unit come from the employee's assignment; a vacant position sends the decision to holders of the approval permission."
     },
     "options": {
       "document_category": {
@@ -762,7 +817,10 @@
         "disabled": "Disabled",
         "retired": "Retired",
         "validated": "Approved",
-        "to_validate": "To approve"
+        "to_validate": "To approve",
+        "submitted": "Submitted",
+        "in_review": "Under review",
+        "interrupted": "Interrupted"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -862,6 +920,59 @@
         "on_call": "On call",
         "unavailable": "Unavailable",
         "deployed": "Deployed"
+      },
+      "leave_category": {
+        "annual": "Annual leave",
+        "circumstantial": "Special leave",
+        "maternity": "Maternity",
+        "paternity": "Paternity",
+        "sick": "Sick leave",
+        "exceptional_permission": "Exceptional permission",
+        "authorized_absence": "Authorised absence",
+        "unpaid": "Unpaid",
+        "other": "Other"
+      },
+      "accrual_method": {
+        "none": "None",
+        "annual_grant": "Annual grant",
+        "monthly_accrual": "Monthly accrual",
+        "per_event": "Per event",
+        "manual": "Manual"
+      },
+      "day_count_method": {
+        "working_days": "Working days",
+        "calendar_days": "Calendar days"
+      },
+      "sex": {
+        "M": "Male",
+        "F": "Female"
+      },
+      "subject_type": {
+        "leave_request": "Leave request",
+        "mission": "Mission order",
+        "career_event": "Career decision",
+        "attendance_adjustment": "Attendance correction",
+        "application": "Application"
+      },
+      "approver_type": {
+        "supervisor": "Line manager",
+        "unit_head": "Head of unit",
+        "role": "Holder of a role",
+        "user": "Named person"
+      },
+      "action_kind": {
+        "opinion": "Opinion",
+        "control": "Check",
+        "decision": "Decision"
+      },
+      "movement_type": {
+        "grant": "Grant",
+        "accrual": "Accrual",
+        "consumption": "Consumption",
+        "reversal": "Credit back",
+        "carry_over": "Carry-over",
+        "expiry": "Expiry",
+        "adjustment": "Adjustment"
       }
     },
     "actions": {
@@ -878,7 +989,9 @@
       "reject": "Reject",
       "validate": "Approve the day",
       "match": "Match to an employee",
-      "adjust": "Request a correction"
+      "adjust": "Request a correction",
+      "return": "Send back for more information",
+      "interrupt": "Early recall"
     }
   },
   "settings": {
@@ -1129,5 +1242,72 @@
     "request_submit": "Send the request",
     "requested": "Request sent.",
     "request_time_help": "For a missed clock event: actual arrival or departure time."
+  },
+  "leave": {
+    "intro": "Leave balances computed from the movement register: grants, consumption, carry-overs and adjustments. No balance is entered directly.",
+    "balances_title": "Balances {year}",
+    "year": "Year",
+    "no_balances": "No entitlement recorded for this year.",
+    "cols": {
+      "entitled_days": "Entitlement",
+      "carried_over_days": "Carried over",
+      "taken_days": "Taken",
+      "adjusted_days": "Adjustments",
+      "balance_days": "Balance"
+    },
+    "grant_title": "Grant entitlements",
+    "grant_intro": "Grants a year's entitlement to all eligible active employees (or one unit). An employee already credited for that year is not credited twice.",
+    "grant_submit": "Grant",
+    "granted": "Grant recorded.",
+    "days": "Days",
+    "grant_days_help": "Empty: reference entitlement of the leave type.",
+    "carry_title": "Close a year",
+    "carry_intro": "Carries the positive balance over to the next year within the set limit; the rest expires.",
+    "carry_submit": "Close",
+    "carried": "Year closed.",
+    "carry_confirm": "Close this year? Carry-overs and expiries will be recorded in the register.",
+    "from_year": "Year to close",
+    "movement_title": "Manual movement",
+    "movement_intro": "One-off grant or adjustment, always justified. A mistake is fixed with an opposite movement.",
+    "movement_type": "Kind of movement",
+    "movement_submit": "Save",
+    "movement_done": "Movement recorded.",
+    "movement_days_help": "Positive for a credit, negative for a debit (adjustment).",
+    "my_balances": "My balances {year}",
+    "new_request": "New request",
+    "new_request_intro": "Days are counted automatically (public holidays excluded). The request goes straight to approval.",
+    "send_request": "Send the request",
+    "request_sent": "Request sent.",
+    "my_requests": "My requests",
+    "no_requests": "No requests.",
+    "cancel_confirm": "Cancel this request?"
+  },
+  "workflow": {
+    "title": "Approval workflow",
+    "direct": "Direct decision by a holder of the approval permission.",
+    "waiting": "waiting",
+    "action": {
+      "approve": "Approved",
+      "reject": "Refused",
+      "return": "Sent back",
+      "comment": "Comment",
+      "delegate": "Delegated",
+      "cancel": "Cancelled"
+    },
+    "inbox_intro": "Requests waiting for your opinion or decision.",
+    "inbox_empty": "Nothing to approve right now.",
+    "subject": {
+      "leave_request": "Leave",
+      "mission": "Mission",
+      "career_event": "Career decision",
+      "attendance_adjustment": "Attendance correction",
+      "application": "Application"
+    },
+    "days": "{days} day(s)",
+    "step": "Step",
+    "direct_decision": "Direct decision",
+    "give_opinion": "Give a favourable opinion",
+    "return_reason": "Reason for sending back",
+    "reject_reason": "Reason for refusal"
   }
 }

@@ -1,4 +1,5 @@
 import type { ModuleDef } from "../types";
+import { workflowResources } from "./leave";
 
 export const DOCUMENT_CATEGORIES = ["identity", "education", "contract", "decision", "payroll", "mission", "attendance", "discipline", "training", "recruitment", "other"] as const;
 export const CONFIDENTIALITY = ["public", "internal", "confidential", "restricted"] as const;
@@ -55,6 +56,7 @@ export const personnelModules: ModuleDef[] = [
         ],
         filters: [{ name: "domain", type: "select", options: "reference_domain", values: REFERENCE_DOMAINS }],
       },
+      ...workflowResources,
     ],
   },
 ];

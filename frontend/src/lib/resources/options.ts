@@ -32,6 +32,7 @@ const SOURCES: Record<string, string> = {
   "attendance-devices": "/attendance-devices?per_page=500",
   "edge-nodes": "/edge-nodes?per_page=500",
   roles: "/roles",
+  "workflow-definitions": "/workflow-definitions?per_page=500",
   currencies: "/currencies",
 };
 

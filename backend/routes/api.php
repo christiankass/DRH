@@ -24,6 +24,10 @@ use App\Modules\Identity\Http\Controllers\Admin\RoleController;
 use App\Modules\Identity\Http\Controllers\Admin\UserController;
 use App\Modules\Identity\Http\Controllers\AuthController;
 use App\Modules\Identity\Http\Controllers\MeController;
+use App\Modules\Leave\Http\Controllers\LeaveBalanceController;
+use App\Modules\Leave\Http\Controllers\LeaveRequestController;
+use App\Modules\Leave\Http\Controllers\LeaveTypeController;
+use App\Modules\Leave\Http\Controllers\MyLeaveController;
 use App\Modules\Organization\Http\Controllers\DepartmentController;
 use App\Modules\Organization\Http\Controllers\JobCategoryController;
 use App\Modules\Organization\Http\Controllers\JobGradeController;
@@ -37,6 +41,9 @@ use App\Modules\Organization\Http\Controllers\SiteController;
 use App\Modules\Personnel\Http\Controllers\DocumentController;
 use App\Modules\Personnel\Http\Controllers\DocumentTypeController;
 use App\Modules\Personnel\Http\Controllers\EmployeeController;
+use App\Modules\Workflow\Http\Controllers\InboxController;
+use App\Modules\Workflow\Http\Controllers\WorkflowDefinitionController;
+use App\Modules\Workflow\Http\Controllers\WorkflowStepController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -179,6 +186,25 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('me/attendance', [MyAttendanceController::class, 'show'])->name('me.attendance');
         Route::post('me/attendance/check', [MyAttendanceController::class, 'check'])->name('me.attendance.check');
         Route::post('me/attendance/adjustments', [MyAttendanceController::class, 'requestAdjustment'])->name('me.attendance.adjustments');
+
+        // Circuits de validation (§6) et boîte de validation
+        Route::apiResource('workflow-definitions', WorkflowDefinitionController::class)->parameters(['workflow-definitions' => 'id']);
+        Route::apiResource('workflow-steps', WorkflowStepController::class)->parameters(['workflow-steps' => 'id']);
+        Route::get('workflow/inbox', [InboxController::class, 'index'])->name('workflow.inbox');
+
+        // M08 Congés et permissions
+        Route::apiResource('leave-types', LeaveTypeController::class)->parameters(['leave-types' => 'id']);
+        foreach (['submit' => 'submit', 'approve' => 'approve', 'reject' => 'reject', 'return' => 'sendBack', 'cancel' => 'cancel', 'interrupt' => 'interrupt'] as $uri => $method) {
+            Route::post("leave-requests/{id}/{$uri}", [LeaveRequestController::class, $method])->name("leave-requests.{$uri}");
+        }
+        Route::apiResource('leave-requests', LeaveRequestController::class)->parameters(['leave-requests' => 'id']);
+        Route::get('leave-balances', [LeaveBalanceController::class, 'index'])->name('leave-balances.index');
+        Route::post('leave-balances/grant', [LeaveBalanceController::class, 'grant'])->name('leave-balances.grant');
+        Route::post('leave-balances/carry-over', [LeaveBalanceController::class, 'carryOver'])->name('leave-balances.carry-over');
+        Route::get('leave-movements', [LeaveBalanceController::class, 'movements'])->name('leave-movements.index');
+        Route::post('leave-movements', [LeaveBalanceController::class, 'storeMovement'])->name('leave-movements.store');
+        Route::get('me/leave', [MyLeaveController::class, 'show'])->name('me.leave');
+        Route::post('me/leave-requests', [MyLeaveController::class, 'store'])->name('me.leave-requests.store');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

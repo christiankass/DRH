@@ -8,7 +8,7 @@ export type OptionSource =
   | "departments" | "sites" | "positions" | "job-grades" | "job-categories" | "unit-types" | "provinces"
   | "employees" | "document-types" | "contract-types" | "work-schedules" | "work-shifts" | "teams" | "leave-types"
   | "salary-grids" | "payroll-components" | "payroll-periods" | "benefit-plans" | "recruitment-offers" | "competencies"
-  | "training-programs" | "training-sessions" | "performance-cycles" | "attendance-devices" | "edge-nodes" | "roles" | "currencies"
+  | "training-programs" | "training-sessions" | "performance-cycles" | "attendance-devices" | "edge-nodes" | "roles" | "currencies" | "workflow-definitions"
   | `ref:${string}`;
 
 export type FieldDef =

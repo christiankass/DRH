@@ -298,6 +298,24 @@ Les heures envoyées sans fuseau (`2026-11-04T08:00`, formulaires) sont interpr�
 
 **Règles de calcul.** Le poste attendu vient du planning nominatif, sinon du régime de l'agent, sinon des heures par défaut des paramètres (lundi à vendredi). Le statut de la journée suit l'ordre : congé, mission, jour férié, repos, excusé, absent, pointage incomplet, retard (au-delà de la tolérance du régime ou des paramètres), présent. Les minutes travaillées vont de la première entrée à la dernière sortie, pauses pointées déduites ; les heures au-delà du temps prévu (ou travaillées un jour férié ou de repos) donnent une heure supplémentaire « calculée » à valider. Les doublons de pointage sont écartés selon `attendance.duplicate_window_seconds`.
 
+### 7.7 Congés et circuits de validation (L06)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/workflow-definitions`, `/workflow-steps` | Circuits de validation par type d'objet (`leave_request` ; missions et autres objets ensuite) ; conditions (`condition_leave_type_id`, `condition_min_days`, `condition_max_days`) ; étapes ordonnées (supérieur, chef d'unité, rôle ou compte désigné ; avis ou décision) | `settings.manage` |
+| GET | `/workflow/inbox` | Boîte de validation du compte connecté : objets dont il doit traiter l'étape en cours, et demandes sans circuit pour les titulaires de la permission de validation | compte connecté |
+| CRUD | `/leave-types` | Types de congé et de permission paramétrables : droit annuel, report maximal, jours ouvrables ou calendaires, samedi décompté ou non, sexe éligible, ancienneté minimale, durée maximale, pièce justificative. Aucune valeur officielle n'est imposée | `leave.view` / `leave.manage` |
+| CRUD | `/leave-requests` | Demandes (brouillon modifiable) ; jours décomptés automatiquement (fériés et repos exclus, demi-journées) | `leave.view` / `leave.manage` |
+| POST | `/leave-requests/{id}/submit` | Contrôles (éligibilité, solde, durée, pièce, chevauchement 409 `period_overlap`) puis départ du circuit applicable | agent concerné ou `leave.manage` |
+| POST | `/leave-requests/{id}/{approve,reject,return}` | Avis ou décision à l'étape en cours ; motif obligatoire pour un rejet ou un renvoi ; jamais par le demandeur (403 `same_requester`) ; l'accord final débite le solde et met à jour les présences | approbateur de l'étape ou `leave.approve` |
+| POST | `/leave-requests/{id}/cancel`, `/leave-requests/{id}/interrupt` | Annulation (avant le départ si déjà accordée, avec recrédit) ; rappel anticipé (`actual_return_date`, jours non pris recrédités) | agent concerné ou `leave.manage` / `leave.manage` |
+| GET | `/leave-balances` | Soldes calculés par agent, type et exercice (`year`, `employee_id`, `department_id`) | `leave.view` |
+| GET/POST | `/leave-movements` | Registre des mouvements (ajout seul) ; un ajustement manuel exige un motif | `leave.view` / `leave.manage` |
+| POST | `/leave-balances/grant`, `/leave-balances/carry-over` | Attribution annuelle des droits ; clôture d'exercice (report plafonné, expiration du reste) ; idempotentes | `leave.manage` |
+| GET/POST | `/me/leave`, `/me/leave-requests` | Portail agent : soldes, demandes et dépôt d'une demande | compte rattaché |
+
+**Circuit applicable.** Le circuit actif le plus récent du type d'objet dont les conditions correspondent ; sans circuit, une seule décision par un titulaire de `leave.approve`. Si l'approbateur prévu n'existe pas (supérieur absent, poste vacant), l'étape revient aux titulaires de la permission. Chaque avis ou décision est journalisé (`workflow_actions`, ajout seul) et visible sur la fiche de la demande.
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,
