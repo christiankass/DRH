@@ -73,7 +73,8 @@
       "roles": "Rôles et permissions",
       "security": "Sécurité du compte",
       "my_file": "Mon dossier",
-      "my_approvals": "Mes validations"
+      "my_approvals": "Mes validations",
+      "my_reviews": "Mes évaluations"
     }
   },
   "dashboard": {
@@ -552,6 +553,16 @@
         "assessments": "Évaluations de compétences",
         "needs": "Besoins",
         "competencies": "Référentiel"
+      },
+      "performance": {
+        "reviews": "Évaluations",
+        "objectives": "Objectifs",
+        "cycles": "Campagnes",
+        "criteria": "Critères"
+      },
+      "discipline": {
+        "cases": "Dossiers disciplinaires",
+        "awards": "Distinctions"
       }
     },
     "intro": {
@@ -619,6 +630,16 @@
         "assessments": "Évaluations de compétences en ajout seul : l'historique est conservé, la cartographie retient la dernière évaluation.",
         "needs": "Besoins en formation d'un agent ou d'une unité. Ils sont marqués traités quand l'agent réussit une formation qui développe la compétence.",
         "competencies": "Référentiel des compétences : les compétences nationales sont communes à toutes les institutions et ne se modifient pas ici."
+      },
+      "performance": {
+        "reviews": "Évaluations par le supérieur et calibrages. L'évaluateur ne peut pas être l'agent évalué. Une fois transmise, l'agent en prend connaissance ou la conteste depuis son portail ; la version finale ne change plus.",
+        "objectives": "Objectifs individuels ou d'unité d'une campagne : convenus avec l'agent, puis évalués (valeur atteinte et taux d'atteinte).",
+        "cycles": "Campagnes d'évaluation. L'échelle de notation est propre à l'institution : note maximale et appréciations par seuil. Rien n'est pré-rempli.",
+        "criteria": "Critères d'évaluation de l'institution, avec leur pondération par défaut."
+      },
+      "discipline": {
+        "cases": "Dossiers disciplinaires. Données sensibles : chaque consultation est journalisée. Dans une procédure, l'agent est entendu (audition puis délibération) avant toute sanction ; les sanctions viennent de la liste « Types de sanction » des paramètres.",
+        "awards": "Distinctions, décorations et félicitations. Les types viennent de la liste « Types de distinction » des paramètres."
       }
     },
     "add": {
@@ -685,6 +706,16 @@
         "assessments": "Évaluer une compétence",
         "needs": "Exprimer un besoin",
         "competencies": "Ajouter une compétence"
+      },
+      "performance": {
+        "reviews": "Ouvrir une évaluation",
+        "objectives": "Fixer un objectif",
+        "cycles": "Créer une campagne",
+        "criteria": "Ajouter un critère"
+      },
+      "discipline": {
+        "cases": "Ouvrir un dossier",
+        "awards": "Attribuer une distinction"
       }
     },
     "fields": {
@@ -968,7 +999,41 @@
       "trainer_employee_id": "Formateur interne",
       "trainer_names": "Formateurs externes",
       "training_program_id": "Programme",
-      "training_session_id": "Session"
+      "training_session_id": "Session",
+      "achieved_value": "Valeur atteinte",
+      "achievement_rate": "Taux d'atteinte (%)",
+      "authority": "Autorité",
+      "award_date": "Date d'attribution",
+      "award_type_id": "Distinction",
+      "case_number": "Numéro",
+      "case_type": "Type de dossier",
+      "comments": "Commentaires de l'évaluateur",
+      "default_weight": "Pondération par défaut",
+      "effective_from": "Début d'effet",
+      "effective_to": "Fin d'effet",
+      "employee_comment": "Commentaire de l'agent",
+      "employee_defense": "Moyens de défense de l'agent",
+      "facts": "Faits",
+      "facts_date": "Date des faits",
+      "hearing_date": "Date d'audition",
+      "improvement_areas": "Axes d'amélioration",
+      "indicator": "Indicateur",
+      "opened_at": "Ouvert le",
+      "overall_rating": "Appréciation",
+      "overall_score": "Note globale",
+      "payroll_impact": "Incidence sur la paie",
+      "performance_cycle_id": "Campagne",
+      "rating_bands": "Appréciations par seuil",
+      "rating_bands_label": "Appréciations",
+      "rating_scale_max": "Note maximale",
+      "review_type": "Type d'évaluation",
+      "reviewer_employee_id": "Évaluateur",
+      "reviews_count": "Évaluations",
+      "sanction": "Sanction",
+      "sanction_type_id": "Sanction",
+      "strengths": "Points forts",
+      "target_value": "Valeur cible",
+      "weight": "Pondération"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -1020,7 +1085,13 @@
       "evaluation_rating": "De 1 (insatisfait) à 5 (très satisfait).",
       "is_certifying": "Une réussite crée automatiquement l'attestation de l'agent.",
       "level": "De 1 (notions) à 5 (expert). L'échelle reste à confirmer par l'institution.",
-      "training_session_id": "Laissez vide pour déclarer une formation suivie hors catalogue (intitulé obligatoire)."
+      "training_session_id": "Laissez vide pour déclarer une formation suivie hors catalogue (intitulé obligatoire).",
+      "case_type": "Procédure : audition et délibération obligatoires avant la décision.",
+      "employee_id": "Agent concerné ; laissez vide pour un objectif d'unité.",
+      "payroll_impact": "À répercuter par une régularisation de paie.",
+      "rating_bands": "Une ligne par appréciation : CODE;seuil;libellé français;English label (ex. TB;16;Très bien;Very good).",
+      "rating_scale_max": "Sinon, le paramètre « performance.rating_scale_max » de l'institution.",
+      "reviewer_employee_id": "Par défaut : votre propre dossier agent."
     },
     "options": {
       "document_category": {
@@ -1120,7 +1191,20 @@
         "nominated": "Proposé",
         "registered": "Inscrit",
         "expiring": "Bientôt expirée",
-        "expired": "Expirée"
+        "expired": "Expirée",
+        "achieved": "Atteint",
+        "acknowledged": "Prise de connaissance",
+        "agreed": "Convenu",
+        "appealed": "En recours",
+        "contested": "Contestée",
+        "decided": "Décidé",
+        "deliberation": "En délibération",
+        "final": "Définitive",
+        "hearing": "Audition",
+        "not_achieved": "Non atteint",
+        "partially_achieved": "Partiellement atteint",
+        "review": "Évaluations",
+        "objectives_setting": "Fixation des objectifs"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -1393,6 +1477,16 @@
         "3": "3",
         "4": "4",
         "5": "5 · Très satisfait"
+      },
+      "case_type": {
+        "warning": "Avertissement",
+        "observation": "Observation",
+        "procedure": "Procédure disciplinaire"
+      },
+      "review_type": {
+        "self": "Auto-évaluation",
+        "supervisor": "Évaluation par le supérieur",
+        "calibration": "Calibrage"
       }
     },
     "actions": {
@@ -1431,7 +1525,16 @@
       "open_registrations": "Ouvrir les inscriptions",
       "plan": "Planifier",
       "record_result": "Saisir le résultat",
-      "start": "Démarrer"
+      "start": "Démarrer",
+      "agree": "Valider l'objectif",
+      "appeal": "Enregistrer un recours",
+      "assess": "Évaluer l'objectif",
+      "decide": "Prononcer la décision",
+      "deliberate": "Passer en délibération",
+      "finalize": "Rendre définitive",
+      "open_review": "Ouvrir les évaluations",
+      "schedule_hearing": "Convoquer l'agent",
+      "set_objectives": "Fixer les objectifs"
     }
   },
   "settings": {
@@ -1894,5 +1997,29 @@
     "trainings": "Formations suivies",
     "certifications": "Certifications",
     "competencies": "Compétences (dernier niveau)"
+  },
+  "performance": {
+    "overall": "Note globale",
+    "scores_title": "Notation",
+    "item": "Élément évalué",
+    "kind": {
+      "criterion": "Critère",
+      "objective": "Objectif",
+      "competency": "Compétence"
+    },
+    "scale_help": "Notes de 0 à {max}. La note globale est la moyenne pondérée ; l'appréciation suit les seuils de la campagne.",
+    "no_scale": "Aucune note maximale définie pour cette campagne : renseignez-la avant de noter.",
+    "save_scores": "Enregistrer les notes",
+    "scores_saved": "Notes enregistrées.",
+    "no_items": "Aucun critère actif ni objectif pour cet agent dans cette campagne.",
+    "self_title": "Auto-évaluation",
+    "self_intro": "Évaluez vous-même votre année pour une campagne en cours. Votre supérieur en tient compte.",
+    "self_start": "Commencer",
+    "self_submit_title": "Transmettre mon auto-évaluation",
+    "self_submit_confirm": "Transmettre votre auto-évaluation ? Elle ne pourra plus être modifiée.",
+    "respond_title": "Votre réponse",
+    "respond_intro": "Prenez connaissance de l'évaluation, avec un commentaire si vous le souhaitez, ou contestez-la en expliquant pourquoi.",
+    "acknowledge": "J'en ai pris connaissance",
+    "contest": "Contester"
   }
 }

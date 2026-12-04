@@ -73,7 +73,8 @@
       "roles": "Roles and permissions",
       "security": "Account security",
       "my_file": "My file",
-      "my_approvals": "My approvals"
+      "my_approvals": "My approvals",
+      "my_reviews": "My reviews"
     }
   },
   "dashboard": {
@@ -552,6 +553,16 @@
         "assessments": "Skill assessments",
         "needs": "Needs",
         "competencies": "Framework"
+      },
+      "performance": {
+        "reviews": "Reviews",
+        "objectives": "Objectives",
+        "cycles": "Cycles",
+        "criteria": "Criteria"
+      },
+      "discipline": {
+        "cases": "Disciplinary cases",
+        "awards": "Awards"
       }
     },
     "intro": {
@@ -619,6 +630,16 @@
         "assessments": "Append-only skill assessments: the history is kept, the skills map uses the latest assessment.",
         "needs": "Training needs of an employee or a unit. They are marked addressed when the employee passes a training that develops the skill.",
         "competencies": "Skills framework: national skills are shared by all institutions and cannot be changed here."
+      },
+      "performance": {
+        "reviews": "Supervisor reviews and calibrations. The reviewer cannot be the employee reviewed. Once submitted, the employee acknowledges or contests it from their portal; the final version no longer changes.",
+        "objectives": "Individual or unit objectives of a cycle: agreed with the employee, then assessed (achieved value and achievement rate).",
+        "cycles": "Review cycles. The rating scale belongs to the institution: maximum score and rating bands by threshold. Nothing is pre-filled.",
+        "criteria": "The institution's review criteria, with their default weight."
+      },
+      "discipline": {
+        "cases": "Disciplinary cases. Sensitive data: every view is logged. In a procedure, the employee is heard (hearing then deliberation) before any sanction; sanctions come from the “Sanction types” list in the settings.",
+        "awards": "Awards, decorations and commendations. Types come from the “Award types” list in the settings."
       }
     },
     "add": {
@@ -685,6 +706,16 @@
         "assessments": "Assess a skill",
         "needs": "Raise a need",
         "competencies": "Add a skill"
+      },
+      "performance": {
+        "reviews": "Open a review",
+        "objectives": "Set an objective",
+        "cycles": "Create a cycle",
+        "criteria": "Add a criterion"
+      },
+      "discipline": {
+        "cases": "Open a case",
+        "awards": "Grant an award"
       }
     },
     "fields": {
@@ -968,7 +999,41 @@
       "trainer_employee_id": "Internal trainer",
       "trainer_names": "External trainers",
       "training_program_id": "Program",
-      "training_session_id": "Session"
+      "training_session_id": "Session",
+      "achieved_value": "Achieved value",
+      "achievement_rate": "Achievement rate (%)",
+      "authority": "Authority",
+      "award_date": "Award date",
+      "award_type_id": "Award",
+      "case_number": "Number",
+      "case_type": "Case type",
+      "comments": "Reviewer comments",
+      "default_weight": "Default weight",
+      "effective_from": "Effective from",
+      "effective_to": "Effective until",
+      "employee_comment": "Employee comment",
+      "employee_defense": "Employee's defence",
+      "facts": "Facts",
+      "facts_date": "Date of the facts",
+      "hearing_date": "Hearing date",
+      "improvement_areas": "Areas for improvement",
+      "indicator": "Indicator",
+      "opened_at": "Opened on",
+      "overall_rating": "Rating",
+      "overall_score": "Overall score",
+      "payroll_impact": "Payroll impact",
+      "performance_cycle_id": "Cycle",
+      "rating_bands": "Rating bands",
+      "rating_bands_label": "Ratings",
+      "rating_scale_max": "Maximum score",
+      "review_type": "Review type",
+      "reviewer_employee_id": "Reviewer",
+      "reviews_count": "Reviews",
+      "sanction": "Sanction",
+      "sanction_type_id": "Sanction",
+      "strengths": "Strengths",
+      "target_value": "Target value",
+      "weight": "Weight"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -1020,7 +1085,13 @@
       "evaluation_rating": "From 1 (dissatisfied) to 5 (very satisfied).",
       "is_certifying": "A pass automatically creates the employee's certificate.",
       "level": "From 1 (basic) to 5 (expert). The scale is still to be confirmed by the institution.",
-      "training_session_id": "Leave empty to declare a training taken outside the catalogue (title required)."
+      "training_session_id": "Leave empty to declare a training taken outside the catalogue (title required).",
+      "case_type": "Procedure: hearing and deliberation are required before the decision.",
+      "employee_id": "Employee concerned; leave empty for a unit objective.",
+      "payroll_impact": "To be applied through a payroll adjustment.",
+      "rating_bands": "One line per rating: CODE;threshold;French label;English label (e.g. TB;16;Très bien;Very good).",
+      "rating_scale_max": "Otherwise, the institution's “performance.rating_scale_max” setting.",
+      "reviewer_employee_id": "By default: your own employee record."
     },
     "options": {
       "document_category": {
@@ -1120,7 +1191,20 @@
         "nominated": "Nominated",
         "registered": "Registered",
         "expiring": "Expiring soon",
-        "expired": "Expired"
+        "expired": "Expired",
+        "achieved": "Achieved",
+        "acknowledged": "Acknowledged",
+        "agreed": "Agreed",
+        "appealed": "Under appeal",
+        "contested": "Contested",
+        "decided": "Decided",
+        "deliberation": "Deliberation",
+        "final": "Final",
+        "hearing": "Hearing",
+        "not_achieved": "Not achieved",
+        "partially_achieved": "Partially achieved",
+        "review": "Reviews",
+        "objectives_setting": "Objective setting"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -1393,6 +1477,16 @@
         "3": "3",
         "4": "4",
         "5": "5 · Very satisfied"
+      },
+      "case_type": {
+        "warning": "Warning",
+        "observation": "Observation",
+        "procedure": "Disciplinary procedure"
+      },
+      "review_type": {
+        "self": "Self-review",
+        "supervisor": "Supervisor review",
+        "calibration": "Calibration"
       }
     },
     "actions": {
@@ -1431,7 +1525,16 @@
       "open_registrations": "Open registrations",
       "plan": "Plan",
       "record_result": "Record the result",
-      "start": "Start"
+      "start": "Start",
+      "agree": "Agree the objective",
+      "appeal": "Record an appeal",
+      "assess": "Assess the objective",
+      "decide": "Issue the decision",
+      "deliberate": "Move to deliberation",
+      "finalize": "Make final",
+      "open_review": "Open reviews",
+      "schedule_hearing": "Summon the employee",
+      "set_objectives": "Set objectives"
     }
   },
   "settings": {
@@ -1894,5 +1997,29 @@
     "trainings": "Trainings",
     "certifications": "Certifications",
     "competencies": "Skills (latest level)"
+  },
+  "performance": {
+    "overall": "Overall score",
+    "scores_title": "Scoring",
+    "item": "Item",
+    "kind": {
+      "criterion": "Criterion",
+      "objective": "Objective",
+      "competency": "Skill"
+    },
+    "scale_help": "Scores from 0 to {max}. The overall score is the weighted average; the rating follows the cycle's thresholds.",
+    "no_scale": "No maximum score for this cycle: set it before scoring.",
+    "save_scores": "Save scores",
+    "scores_saved": "Scores saved.",
+    "no_items": "No active criterion or objective for this employee in this cycle.",
+    "self_title": "Self-review",
+    "self_intro": "Review your own year for an ongoing cycle. Your supervisor takes it into account.",
+    "self_start": "Start",
+    "self_submit_title": "Submit my self-review",
+    "self_submit_confirm": "Submit your self-review? It can no longer be changed.",
+    "respond_title": "Your response",
+    "respond_intro": "Acknowledge the review, with a comment if you wish, or contest it explaining why.",
+    "acknowledge": "I acknowledge it",
+    "contest": "Contest"
   }
 }
