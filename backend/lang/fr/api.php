@@ -96,6 +96,8 @@ return [
         'exit_already_effective' => 'Le départ a déjà pris effet : il ne peut plus être annulé.',
         'export_justification_required' => 'Cet export contient des données personnelles : indiquez le motif.',
         'export_expired' => 'Ce lien d\'export a expiré ou a déjà été utilisé : relancez l\'export.',
+        'edge_unauthenticated' => 'Clé de serveur Edge absente ou invalide.',
+        'edge_disabled' => 'Ce serveur Edge est désactivé ou retiré : la synchronisation est refusée.',
         'not_found' => 'La ressource demandée est introuvable.',
         'method_not_allowed' => 'Cette méthode n\'est pas autorisée pour cette ressource.',
         'conflict' => 'L\'opération est en conflit avec l\'état actuel de la ressource.',

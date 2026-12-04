@@ -96,6 +96,8 @@ return [
         'exit_already_effective' => 'The exit has already taken effect and can no longer be cancelled.',
         'export_justification_required' => 'This export contains personal data: state the reason.',
         'export_expired' => 'This export link has expired or was already used: run the export again.',
+        'edge_unauthenticated' => 'Missing or invalid Edge server key.',
+        'edge_disabled' => 'This Edge server is disabled or retired: synchronisation is refused.',
         'not_found' => 'The requested resource could not be found.',
         'method_not_allowed' => 'This method is not allowed for this resource.',
         'conflict' => 'The operation conflicts with the current state of the resource.',

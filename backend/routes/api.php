@@ -19,9 +19,13 @@ use App\Modules\Career\Http\Controllers\CareerEventController;
 use App\Modules\Career\Http\Controllers\CareerHistoryController;
 use App\Modules\Career\Http\Controllers\ContractController;
 use App\Modules\Career\Http\Controllers\ContractTypeController;
+use App\Modules\Core\Audit\AuditLogController;
 use App\Modules\Core\Http\HealthController;
 use App\Modules\Discipline\Http\Controllers\AwardController;
 use App\Modules\Discipline\Http\Controllers\DisciplinaryCaseController;
+use App\Modules\Edge\Http\Controllers\EdgeNodeController;
+use App\Modules\Edge\Http\Controllers\EdgeSyncController;
+use App\Modules\Edge\Http\Controllers\SyncBatchController;
 use App\Modules\Exits\Http\Controllers\EmployeeExitController;
 use App\Modules\Identity\Http\Controllers\Admin\RoleController;
 use App\Modules\Identity\Http\Controllers\Admin\UserController;
@@ -100,6 +104,12 @@ Route::middleware('throttle:password')->group(function () {
     Route::post('auth/password/forgot', [AuthController::class, 'forgotPassword'])->name('auth.password.forgot');
     Route::post('auth/password/check', [AuthController::class, 'inspectResetToken'])->name('auth.password.check');
     Route::post('auth/password/reset', [AuthController::class, 'resetPassword'])->name('auth.password.reset');
+});
+
+// Synchronisation Edge (M18) : authentifiée par la clé du serveur Edge, pas par un compte.
+Route::middleware('throttle:edge')->group(function () {
+    Route::post('edge/sync', [EdgeSyncController::class, 'sync'])->name('edge.sync');
+    Route::get('edge/config', [EdgeSyncController::class, 'config'])->name('edge.config');
 });
 
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
@@ -386,6 +396,13 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::get('data-exports', [DataExportController::class, 'index'])->name('data-exports.index');
         Route::post('data-exports', [DataExportController::class, 'store'])->name('data-exports.store');
         Route::get('data-exports/{id}/download', [DataExportController::class, 'download'])->name('data-exports.download');
+
+        // M18 Audit et serveurs Edge
+        Route::get('audit-logs', [AuditLogController::class, 'index'])->name('audit-logs.index');
+        Route::post('edge-nodes/{id}/key', [EdgeNodeController::class, 'issueKey'])->name('edge-nodes.key');
+        Route::apiResource('edge-nodes', EdgeNodeController::class)->parameters(['edge-nodes' => 'id']);
+        Route::get('sync-batches', [SyncBatchController::class, 'index'])->name('sync-batches.index');
+        Route::get('sync-batches/{id}', [SyncBatchController::class, 'show'])->name('sync-batches.show');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

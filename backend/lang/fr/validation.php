@@ -165,6 +165,16 @@ return [
     ],
 
     'attributes' => [
+        'entity_id' => 'identifiant d\'objet',
+        'entity_type' => 'type d\'objet',
+        'sensitive_only' => 'sensibles uniquement',
+        'events' => 'pointages',
+        'last_sequence' => 'dernière séquence',
+        'first_sequence' => 'première séquence',
+        'software_version' => 'version logicielle',
+        'covers_until' => 'couvert jusqu\'au',
+        'batch_id' => 'identifiant du lot',
+        'expected_sync' => 'synchronisation attendue',
         'final_settlement_run_item_id' => 'ligne de paie du décompte final',
         'retirement_notes' => 'observations',
         'pension_body' => 'organisme de pension',

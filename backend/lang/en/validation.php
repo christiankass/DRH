@@ -198,6 +198,16 @@ return [
     */
 
     'attributes' => [
+        'entity_id' => 'entity identifier',
+        'entity_type' => 'entity type',
+        'sensitive_only' => 'sensitive only',
+        'events' => 'events',
+        'last_sequence' => 'last sequence',
+        'first_sequence' => 'first sequence',
+        'software_version' => 'software version',
+        'covers_until' => 'covered until',
+        'batch_id' => 'batch identifier',
+        'expected_sync' => 'expected synchronisation',
         'final_settlement_run_item_id' => 'final settlement payroll line',
         'retirement_notes' => 'notes',
         'pension_body' => 'pension body',
