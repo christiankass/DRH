@@ -371,6 +371,18 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 
 **Formation réussie.** Les compétences du programme sont portées au niveau visé (nouvelle ligne d'historique, jamais à la baisse) ; un programme certifiant crée l'attestation ; les besoins de l'agent sur ces compétences sont marqués traités.
 
+### 7.11 Évaluations, discipline et distinctions (L11)
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/performance-cycles` (+ `/{id}/{objectives,start,review,close}`) | Campagnes ; échelle propre à l'institution : `rating_scale_max` (sinon paramètre `performance.rating_scale_max`) et `rating_bands` (« CODE;seuil;libellé FR;libellé EN » par ligne) | `performance.view` / `performance.manage` |
+| CRUD | `/performance-criteria` | Critères et pondération par défaut | idem |
+| CRUD | `/performance-objectives` (+ `/{id}/agree`, `/{id}/assess`, `/{id}/cancel`) | Objectifs individuels ou d'unité ; valeur et taux d'atteinte | idem |
+| CRUD | `/performance-reviews` (+ PUT `/{id}/scores`, `/{id}/submit`, `/{id}/finalize`) | Évaluation par le supérieur ou calibrage ; l'évaluateur n'est jamais l'agent évalué (403 `same_requester`) ; notes par critère ou objectif (`score_<type>_<id>`), note globale = moyenne pondérée, appréciation selon les seuils ; transmission avec au moins une note | idem |
+| GET/POST/PUT | `/me/performance-reviews` (+ `/{id}`, PUT `/{id}/scores`, `/{id}/submit`, `/{id}/{acknowledge,contest}`) | Portail : auto-évaluation, évaluations transmises, prise de connaissance ou contestation motivée | compte rattaché |
+| CRUD | `/disciplinary-cases` (+ `/{id}/hearing`, `/{id}/{deliberate,appeal,close,dismiss}`, POST `/{id}/decisions`) | Dossiers `DISC-<année>-<n°>`, consultation journalisée (données sensibles, MFA) ; une procédure exige audition puis délibération avant toute sanction (409 `hearing_required`) ; sanctions de la liste `sanction_type` de l'institution ; jamais supprimés | `discipline.view` / `discipline.manage` |
+| CRUD | `/awards` | Distinctions (liste `award_type` de l'institution) | idem |
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

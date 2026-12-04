@@ -20,6 +20,8 @@ use App\Modules\Career\Http\Controllers\CareerHistoryController;
 use App\Modules\Career\Http\Controllers\ContractController;
 use App\Modules\Career\Http\Controllers\ContractTypeController;
 use App\Modules\Core\Http\HealthController;
+use App\Modules\Discipline\Http\Controllers\AwardController;
+use App\Modules\Discipline\Http\Controllers\DisciplinaryCaseController;
 use App\Modules\Identity\Http\Controllers\Admin\RoleController;
 use App\Modules\Identity\Http\Controllers\Admin\UserController;
 use App\Modules\Identity\Http\Controllers\AuthController;
@@ -50,6 +52,10 @@ use App\Modules\Payroll\Http\Controllers\PayrollRunController;
 use App\Modules\Payroll\Http\Controllers\PayslipController;
 use App\Modules\Payroll\Http\Controllers\SalaryGridController;
 use App\Modules\Payroll\Http\Controllers\SalaryScaleController;
+use App\Modules\Performance\Http\Controllers\PerformanceCriterionController;
+use App\Modules\Performance\Http\Controllers\PerformanceCycleController;
+use App\Modules\Performance\Http\Controllers\PerformanceObjectiveController;
+use App\Modules\Performance\Http\Controllers\PerformanceReviewController;
 use App\Modules\Personnel\Http\Controllers\DocumentController;
 use App\Modules\Personnel\Http\Controllers\DocumentTypeController;
 use App\Modules\Personnel\Http\Controllers\EmployeeController;
@@ -313,6 +319,35 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
             ->whereIn('action', ['plan', 'address', 'dismiss'])->name('training-needs.transition');
         Route::apiResource('training-needs', TrainingNeedController::class)->parameters(['training-needs' => 'id']);
         Route::get('me/trainings', [EmployeeTrainingController::class, 'mine'])->name('me.trainings');
+
+        // M12 Évaluations des performances
+        Route::post('performance-cycles/{id}/{action}', [PerformanceCycleController::class, 'transition'])
+            ->whereIn('action', ['objectives', 'start', 'review', 'close'])->name('performance-cycles.transition');
+        Route::apiResource('performance-cycles', PerformanceCycleController::class)->parameters(['performance-cycles' => 'id']);
+        Route::apiResource('performance-criteria', PerformanceCriterionController::class)->parameters(['performance-criteria' => 'id']);
+        Route::post('performance-objectives/{id}/agree', [PerformanceObjectiveController::class, 'agree'])->name('performance-objectives.agree');
+        Route::post('performance-objectives/{id}/assess', [PerformanceObjectiveController::class, 'assess'])->name('performance-objectives.assess');
+        Route::post('performance-objectives/{id}/cancel', [PerformanceObjectiveController::class, 'cancel'])->name('performance-objectives.cancel');
+        Route::apiResource('performance-objectives', PerformanceObjectiveController::class)->parameters(['performance-objectives' => 'id']);
+        Route::put('performance-reviews/{id}/scores', [PerformanceReviewController::class, 'scores'])->name('performance-reviews.scores');
+        Route::post('performance-reviews/{id}/submit', [PerformanceReviewController::class, 'submit'])->name('performance-reviews.submit');
+        Route::post('performance-reviews/{id}/finalize', [PerformanceReviewController::class, 'finalize'])->name('performance-reviews.finalize');
+        Route::apiResource('performance-reviews', PerformanceReviewController::class)->parameters(['performance-reviews' => 'id']);
+        Route::get('me/performance-reviews', [PerformanceReviewController::class, 'mine'])->name('me.performance-reviews');
+        Route::post('me/performance-reviews', [PerformanceReviewController::class, 'storeMine'])->name('me.performance-reviews.store');
+        Route::get('me/performance-reviews/{id}', [PerformanceReviewController::class, 'showMine'])->name('me.performance-reviews.show');
+        Route::put('me/performance-reviews/{id}/scores', [PerformanceReviewController::class, 'scoresMine'])->name('me.performance-reviews.scores');
+        Route::post('me/performance-reviews/{id}/submit', [PerformanceReviewController::class, 'submitMine'])->name('me.performance-reviews.submit');
+        Route::post('me/performance-reviews/{id}/{response}', [PerformanceReviewController::class, 'respondMine'])
+            ->whereIn('response', ['acknowledge', 'contest'])->name('me.performance-reviews.respond');
+
+        // M14 Discipline et distinctions (données sensibles)
+        Route::post('disciplinary-cases/{id}/hearing', [DisciplinaryCaseController::class, 'hearing'])->name('disciplinary-cases.hearing');
+        Route::post('disciplinary-cases/{id}/decisions', [DisciplinaryCaseController::class, 'decide'])->name('disciplinary-cases.decide');
+        Route::post('disciplinary-cases/{id}/{action}', [DisciplinaryCaseController::class, 'transition'])
+            ->whereIn('action', ['deliberate', 'appeal', 'close', 'dismiss'])->name('disciplinary-cases.transition');
+        Route::apiResource('disciplinary-cases', DisciplinaryCaseController::class)->parameters(['disciplinary-cases' => 'id']);
+        Route::apiResource('awards', AwardController::class)->parameters(['awards' => 'id']);
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');
