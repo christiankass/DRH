@@ -93,3 +93,12 @@ export async function uploadTo(locale: string, path: string, revalidate: string,
   revalidatePath(revalidate, "layout");
   return { ok: true, data: res?.data };
 }
+
+/** Création puis ouverture de la fiche créée (ex. une exécution de paie). */
+export async function postAndOpen(locale: string, path: string, fieldsJson: string, openPrefix: string, _prev: FormState, form: FormData): Promise<FormState> {
+  const fields = JSON.parse(fieldsJson);
+  const res = await mutate<{ data: { id: string } }>(locale, "POST", path, bodyFromFields(fields, form, true));
+  if (!res.ok) return res.state;
+  revalidatePath(openPrefix, "layout");
+  redirect(`${openPrefix}/${res.data.data.id}`);
+}

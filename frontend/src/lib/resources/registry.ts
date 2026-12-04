@@ -2,6 +2,7 @@ import type { ModuleDef, ResourceDef } from "./types";
 import { attendanceModules } from "./modules/attendance";
 import { careerModules } from "./modules/career";
 import { leaveModules } from "./modules/leave";
+import { payrollModules } from "./modules/payroll";
 import { personnelModules } from "./modules/personnel";
 
 /**
@@ -9,7 +10,7 @@ import { personnelModules } from "./modules/personnel";
  * L'URL d'une ressource générique est /<module>/<ressource> ; d'une fiche /<module>/<ressource>/<id>.
  */
 export const modules: Record<string, ModuleDef> = Object.fromEntries(
-  [...personnelModules, ...careerModules, ...attendanceModules, ...leaveModules].map((m) => [m.key, m]),
+  [...personnelModules, ...careerModules, ...attendanceModules, ...leaveModules, ...payrollModules].map((m) => [m.key, m]),
 );
 
 export function findModule(key: string): ModuleDef | undefined {

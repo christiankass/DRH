@@ -45,6 +45,7 @@ flowchart LR
 | L04 | Contrats (M05) et carrières (M06) : types de contrats, cycle de vie et renouvellement des contrats, actes de carrière validés puis appliqués à l'affectation, au grade et au statut ; onglet Carrière du dossier et de « Mon dossier » |
 | L05 | Présences (M07) : régimes horaires, postes, planning, équipes, jours fériés, pointeuses et enrôlements ; pointages bruts immuables (saisie manuelle justifiée, import CSV idempotent, pointage Web paramétrable) ; corrections validées par une autre personne ; moteur de calcul des journées, heures supplémentaires, synthèse mensuelle ; portail « Mes présences » |
 | L06 | Congés (M08) : types paramétrables, demandes avec décompte automatique et contrôles, soldes calculés et registre des mouvements en ajout seul, attribution annuelle et report plafonné, annulation et rappel anticipé ; moteur de circuits de validation réutilisable (supérieur, chef d'unité, rôle, compte ; avis ou décision) et boîte « Mes validations » ; portail « Mes demandes » |
+| L07 | Paie (M09) et avantages (M10) : grilles et rubriques, règles de calcul versionnées (montant, taux, grille, tranches, quantité, formule) sans valeur officielle pré-remplie, éléments individuels validés, régularisations, calcul idempotent et reproductible, validations à plusieurs niveaux distinctes du préparateur, clôture bloquée si les serveurs Edge ne sont pas synchronisés, bulletins FR/EN imprimables, lots de paiement et fichier banque ; portail « Mes bulletins » |
 
 ## Reste à faire dans le lot L01 (historique)
 

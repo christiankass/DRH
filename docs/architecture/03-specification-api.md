@@ -316,6 +316,31 @@ Les heures envoyées sans fuseau (`2026-11-04T08:00`, formulaires) sont interpr�
 
 **Circuit applicable.** Le circuit actif le plus récent du type d'objet dont les conditions correspondent ; sans circuit, une seule décision par un titulaire de `leave.approve`. Si l'approbateur prévu n'existe pas (supérieur absent, poste vacant), l'étape revient aux titulaires de la permission. Chaque avis ou décision est journalisé (`workflow_actions`, ajout seul) et visible sur la fiche de la demande.
 
+### 7.8 Paie intégrée et avantages (L07)
+
+Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont actives qu'avec la vérification en deux étapes et chaque consultation est journalisée. Aucune grille, aucun taux d'impôt ou de cotisation n'est fourni par l'application (décisions D-PAIE-1 à 5) : l'institution les saisit d'après ses textes.
+
+| Méthode | Route | Description | Permission |
+|---|---|---|---|
+| CRUD | `/salary-grids` (+ `/{id}/approve`, `/{id}/retire`), `/salary-scales` | Grilles versionnées et barèmes par grade et échelon ; une grille validée ne change plus et clôt la précédente de même code | `payroll.view` / `payroll.configure` |
+| CRUD | `/payroll-components` | Rubriques (base, prime, indemnité, avantage en nature, retenue, cotisation salariale ou patronale, impôt) ; section du bulletin et impact sur le net déduits du type | idem |
+| CRUD | `/payroll-rules` (+ `/{id}/approve`, `/{id}/retire`, `/{id}/new-version`) | Règles versionnées : `fixed_amount`, `percentage`, `grid_lookup`, `bracket_scale`, `per_unit`, `formula`, `manual_input` ; paramètres en JSON ou en champs simplifiés `param_*`, conditions `condition_*` ; validation par une autre personne que l'auteur (403 `same_requester`) | idem |
+| GET | `/payroll-rule-variables` | Variables disponibles dans les formules | `payroll.view` |
+| CRUD | `/currency-rates`, GET `/currencies` | Taux de change de l'institution ; devises actives | `payroll.view` / `payroll.configure` |
+| CRUD | `/employee-compensations` (+ `/{id}/approve`, `/{id}/end`, `/{id}/cancel`) | Avantages et éléments individuels (M10) ; chevauchement refusé (409) ; actifs après validation par une autre personne | `benefits.view` / `benefits.manage` |
+| CRUD | `/employee-payment-methods` (+ `/{id}/verify`) | Modes de paiement ; `account_number` en écriture seule, chiffré, rendu masqué | `payroll.view` / `payroll.prepare` (vérification `payroll.approve`) |
+| CRUD | `/payroll-periods` (+ `/{id}/lock`, `/{id}/unlock`, `/{id}/readiness`, `/{id}/sync-waivers`) | Périodes ; contrôles avant clôture (serveurs Edge non synchronisés, corrections et heures supplémentaires en attente) ; dérogation justifiée | `payroll.prepare` (dérogation `payroll.close`) |
+| CRUD | `/payroll-adjustments` (+ `/{id}/approve`, `/{id}/reject`, `/{id}/cancel`) | Régularisations sur une période ouverte, validées par une autre personne que le demandeur | `payroll.prepare` / `payroll.approve` |
+| GET/POST | `/payroll-runs`, `/payroll-runs/{id}`, `/payroll-runs/{id}/items` | Exécutions ; une seule paie normale active par période (409 `run_exists`) | `payroll.view` / `payroll.prepare` |
+| POST | `/payroll-runs/{id}/calculate` | Calcul ou recalcul idempotent (empreinte `inputs_checksum`, instantané des paramètres) | `payroll.prepare` |
+| POST | `/payroll-runs/{id}/{submit,approve,return,reject}` | Soumission ; validations successives (`payroll.approval_levels`, 1 par défaut), jamais par le préparateur ni deux fois par la même personne ; motif obligatoire pour un renvoi ou un rejet | `payroll.prepare` / `payroll.approve` |
+| POST | `/payroll-runs/{id}/close`, `/payroll-runs/{id}/cancel` | Clôture : refusée si un serveur Edge attendu n'est pas synchronisé (409 `edge_not_synced`, RG016) ; émet les bulletins FR et EN, verrouille les présences, marque les heures supplémentaires payées et les régularisations appliquées | `payroll.close` / `payroll.prepare` |
+| GET/POST | `/payroll-run-items/{id}` (+ `/exclude`, `/include`) | Bulletin détaillé (lignes figées, version de règle) ; retrait ou réintégration d'un agent avant soumission | `payroll.view` / `payroll.prepare` |
+| GET | `/payslips/{id}`, `/me/payslips`, `/me/payslips/{id}` | Bulletin émis ; portail agent (bulletins publiés dans la langue de l'interface) | `payroll.view` / compte rattaché |
+| POST/GET | `/payroll-runs/{id}/payment-batches`, `/payment-batches`, `/payment-batches/{id}` (+ `/approve`, `/cancel`, `/confirm`, GET `/export`) | Un lot par mode de paiement ; validation par une autre personne que le préparateur ; fichier CSV journalisé (empreinte conservée) ; retour de la banque ; une ligne n'est jamais payée deux fois | `payroll.close` |
+
+**Calcul.** Net = Brut − Retenues − Cotisations salariales − Impôts. Les éléments individuels sans règle sont calculés d'abord, puis les règles actives à la fin de période dans leur ordre de calcul, puis les régularisations approuvées. Assiettes : codes de rubriques ou agrégats `GROSS`, `TAXABLE`, `CONTRIBUTORY`. Une règle peut être proratisée selon les jours d'absence injustifiée. Les montants en devise étrangère sont convertis au dernier taux connu. Anomalies signalées : net négatif, absence de mode de paiement, variation du net au-delà de `payroll.variation_alert_percent`, grade absent de la grille, taux de change manquant, formule invalide.
+
 ## 8. Catalogue cible par module (lots L02 à L14)
 
 Ce catalogue fixe le nommage et le découpage ; le détail de chaque endpoint (corps,

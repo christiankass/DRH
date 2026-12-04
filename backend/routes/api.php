@@ -38,6 +38,18 @@ use App\Modules\Organization\Http\Controllers\PositionController;
 use App\Modules\Organization\Http\Controllers\ReferenceValueController;
 use App\Modules\Organization\Http\Controllers\SettingController;
 use App\Modules\Organization\Http\Controllers\SiteController;
+use App\Modules\Payroll\Http\Controllers\CurrencyRateController;
+use App\Modules\Payroll\Http\Controllers\EmployeeCompensationController;
+use App\Modules\Payroll\Http\Controllers\EmployeePaymentMethodController;
+use App\Modules\Payroll\Http\Controllers\PaymentBatchController;
+use App\Modules\Payroll\Http\Controllers\PayrollAdjustmentController;
+use App\Modules\Payroll\Http\Controllers\PayrollComponentController;
+use App\Modules\Payroll\Http\Controllers\PayrollPeriodController;
+use App\Modules\Payroll\Http\Controllers\PayrollRuleController;
+use App\Modules\Payroll\Http\Controllers\PayrollRunController;
+use App\Modules\Payroll\Http\Controllers\PayslipController;
+use App\Modules\Payroll\Http\Controllers\SalaryGridController;
+use App\Modules\Payroll\Http\Controllers\SalaryScaleController;
 use App\Modules\Personnel\Http\Controllers\DocumentController;
 use App\Modules\Personnel\Http\Controllers\DocumentTypeController;
 use App\Modules\Personnel\Http\Controllers\EmployeeController;
@@ -78,6 +90,7 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('me/mfa/recovery-codes', [MeController::class, 'mfaRecoveryCodes'])->middleware('throttle:mfa')->name('me.mfa.recovery');
         Route::get('organizations', [OrganizationController::class, 'index'])->name('organizations.index');
         Route::get('provinces', [OrganizationController::class, 'provinces'])->name('provinces.index');
+        Route::get('currencies', [OrganizationController::class, 'currencies'])->name('currencies.index');
 
         // Administration nationale (multi-organisations).
         Route::get('platform/organizations', [PlatformOrganizationController::class, 'index'])->name('platform.organizations.index');
@@ -205,6 +218,51 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         Route::post('leave-movements', [LeaveBalanceController::class, 'storeMovement'])->name('leave-movements.store');
         Route::get('me/leave', [MyLeaveController::class, 'show'])->name('me.leave');
         Route::post('me/leave-requests', [MyLeaveController::class, 'store'])->name('me.leave-requests.store');
+
+        // M09-M10 Paie intégrée et avantages
+        foreach (['currency-rates' => CurrencyRateController::class, 'salary-grids' => SalaryGridController::class, 'salary-scales' => SalaryScaleController::class,
+            'payroll-components' => PayrollComponentController::class, 'payroll-rules' => PayrollRuleController::class,
+            'employee-compensations' => EmployeeCompensationController::class, 'employee-payment-methods' => EmployeePaymentMethodController::class,
+            'payroll-periods' => PayrollPeriodController::class, 'payroll-adjustments' => PayrollAdjustmentController::class] as $uri => $controller) {
+            Route::apiResource($uri, $controller)->parameters([$uri => 'id']);
+        }
+        Route::post('salary-grids/{id}/approve', [SalaryGridController::class, 'approve'])->name('salary-grids.approve');
+        Route::post('salary-grids/{id}/retire', [SalaryGridController::class, 'retire'])->name('salary-grids.retire');
+        Route::get('payroll-rule-variables', [PayrollRuleController::class, 'variables'])->name('payroll-rules.variables');
+        Route::post('payroll-rules/{id}/approve', [PayrollRuleController::class, 'approve'])->name('payroll-rules.approve');
+        Route::post('payroll-rules/{id}/retire', [PayrollRuleController::class, 'retire'])->name('payroll-rules.retire');
+        Route::post('payroll-rules/{id}/new-version', [PayrollRuleController::class, 'newVersion'])->name('payroll-rules.new-version');
+        Route::post('employee-compensations/{id}/approve', [EmployeeCompensationController::class, 'approve'])->name('employee-compensations.approve');
+        Route::post('employee-compensations/{id}/end', [EmployeeCompensationController::class, 'end'])->name('employee-compensations.end');
+        Route::post('employee-compensations/{id}/cancel', [EmployeeCompensationController::class, 'cancel'])->name('employee-compensations.cancel');
+        Route::post('employee-payment-methods/{id}/verify', [EmployeePaymentMethodController::class, 'verify'])->name('employee-payment-methods.verify');
+        Route::post('payroll-periods/{id}/lock', [PayrollPeriodController::class, 'lock'])->name('payroll-periods.lock');
+        Route::post('payroll-periods/{id}/unlock', [PayrollPeriodController::class, 'unlock'])->name('payroll-periods.unlock');
+        Route::get('payroll-periods/{id}/readiness', [PayrollPeriodController::class, 'readiness'])->name('payroll-periods.readiness');
+        Route::post('payroll-periods/{id}/sync-waivers', [PayrollPeriodController::class, 'waive'])->name('payroll-periods.sync-waivers');
+        Route::post('payroll-adjustments/{id}/approve', [PayrollAdjustmentController::class, 'approve'])->name('payroll-adjustments.approve');
+        Route::post('payroll-adjustments/{id}/reject', [PayrollAdjustmentController::class, 'reject'])->name('payroll-adjustments.reject');
+        Route::post('payroll-adjustments/{id}/cancel', [PayrollAdjustmentController::class, 'cancel'])->name('payroll-adjustments.cancel');
+        Route::get('payroll-runs', [PayrollRunController::class, 'index'])->name('payroll-runs.index');
+        Route::post('payroll-runs', [PayrollRunController::class, 'store'])->name('payroll-runs.store');
+        Route::get('payroll-runs/{id}', [PayrollRunController::class, 'show'])->name('payroll-runs.show');
+        Route::get('payroll-runs/{id}/items', [PayrollRunController::class, 'items'])->name('payroll-runs.items');
+        foreach (['calculate' => 'calculate', 'submit' => 'submit', 'approve' => 'approve', 'return' => 'sendBack', 'reject' => 'reject', 'close' => 'close', 'cancel' => 'cancel'] as $uri => $method) {
+            Route::post("payroll-runs/{id}/{$uri}", [PayrollRunController::class, $method])->name("payroll-runs.{$uri}");
+        }
+        Route::post('payroll-runs/{id}/payment-batches', [PaymentBatchController::class, 'generate'])->name('payroll-runs.payment-batches');
+        Route::get('payroll-run-items/{id}', [PayslipController::class, 'item'])->name('payroll-run-items.show');
+        Route::post('payroll-run-items/{id}/exclude', [PayslipController::class, 'exclude'])->name('payroll-run-items.exclude');
+        Route::post('payroll-run-items/{id}/include', [PayslipController::class, 'include'])->name('payroll-run-items.include');
+        Route::get('payslips/{id}', [PayslipController::class, 'show'])->name('payslips.show');
+        Route::get('payment-batches', [PaymentBatchController::class, 'index'])->name('payment-batches.index');
+        Route::get('payment-batches/{id}', [PaymentBatchController::class, 'show'])->name('payment-batches.show');
+        foreach (['approve', 'cancel', 'confirm'] as $action) {
+            Route::post("payment-batches/{id}/{$action}", [PaymentBatchController::class, $action])->name("payment-batches.{$action}");
+        }
+        Route::get('payment-batches/{id}/export', [PaymentBatchController::class, 'export'])->name('payment-batches.export');
+        Route::get('me/payslips', [PayslipController::class, 'mine'])->name('me.payslips');
+        Route::get('me/payslips/{id}', [PayslipController::class, 'showMine'])->name('me.payslips.show');
 
         // Portail agent (§4) : mon dossier et mes documents
         Route::get('me/employee', [EmployeeController::class, 'mine'])->name('me.employee');

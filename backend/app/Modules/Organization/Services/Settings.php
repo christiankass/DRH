@@ -27,6 +27,7 @@ class Settings
         'leave.max_carry_over_days' => ['type' => 'decimal', 'module' => 'M08'],
         'payroll.variation_alert_percent' => ['type' => 'decimal', 'module' => 'M09'],
         'payroll.payment_day' => ['type' => 'integer', 'module' => 'M09'],
+        'payroll.approval_levels' => ['type' => 'integer', 'module' => 'M09'],
         'contracts.expiry_warning_days' => ['type' => 'integer', 'module' => 'M05'],
         'documents.default_language' => ['type' => 'locale', 'module' => 'M16'],
         'performance.rating_scale_max' => ['type' => 'decimal', 'module' => 'M12'],

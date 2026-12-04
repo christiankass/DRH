@@ -38,7 +38,7 @@ export default async function AppLayout({
 
   return (
     <div className={styles.shell}>
-      <div className={styles.sidebarWrap}>
+      <div className={`${styles.sidebarWrap} no-print`}>
         <p className={styles.brand}>{t("app.name")}</p>
         {/* Menu repliable sur petit écran, sans JavaScript. */}
         <input type="checkbox" id="menu-toggle" className={styles.menuCheck} />
@@ -46,7 +46,7 @@ export default async function AppLayout({
         <Sidebar me={me} locale={locale} />
       </div>
       <div className={styles.main}>
-        <header className={styles.header}>
+        <header className={`${styles.header} no-print`}>
           <OrgSwitcher me={me} locale={locale} />
           <div className={styles.headerRight}>
             <span className="muted">{me.user.display_name}</span>

@@ -519,6 +519,21 @@
         "balances": "Balances",
         "requests": "Requests",
         "types": "Leave types"
+      },
+      "payroll": {
+        "runs": "Runs",
+        "batches": "Payments",
+        "periods": "Periods",
+        "adjustments": "Adjustments",
+        "components": "Components",
+        "rules": "Calculation rules",
+        "grids": "Salary grids",
+        "scales": "Scales",
+        "rates": "Exchange rates",
+        "payment-methods": "Payment methods"
+      },
+      "benefits": {
+        "compensations": "Individual items"
       }
     },
     "intro": {
@@ -556,6 +571,19 @@
       "leave": {
         "requests": "Leave and permission requests. A submitted request follows the approval workflow of its type; the balance is only debited on approval and credited back on cancellation or recall.",
         "types": "Leave and permission types of the institution. Entitlements, durations and conditions are set by the institution under the applicable rules: no value is pre-filled."
+      },
+      "payroll": {
+        "periods": "Payroll periods: open for entering variable items, locked before the final calculation, closed by the regular payroll.",
+        "adjustments": "Arrears, corrections, overpayments, exceptional bonuses and advances. The only way to correct a closed payroll: the adjustment applies to an open period, after approval by another person.",
+        "components": "Payslip components: base salary, bonuses, allowances, benefits, deductions, contributions and taxes. Their calculation is described by the rules.",
+        "rules": "Versioned calculation rules: fixed amount, rate, grid, bracket scale, quantity, formula or individual input. Amounts, rates and brackets come from the institution's texts: nothing is pre-filled. A rule approved by someone other than its author can no longer change: create a new version.",
+        "grids": "Salary grids by grade and step, with their effective date. An approved grid no longer changes.",
+        "scales": "Monthly base amount per grade and step in each grid.",
+        "rates": "Exchange rates used to convert items paid in another currency.",
+        "payment-methods": "Employees' payment methods. The account number is encrypted; only its last 4 characters are shown. Any change must be verified again."
+      },
+      "benefits": {
+        "compensations": "Bonuses, allowances, benefits in kind and deductions granted individually to an employee by decision. They enter the payroll once approved by someone other than their author."
       }
     },
     "add": {
@@ -592,6 +620,19 @@
       "leave": {
         "requests": "Record a request",
         "types": "Add a leave type"
+      },
+      "payroll": {
+        "periods": "Open a period",
+        "adjustments": "Record an adjustment",
+        "components": "Add a component",
+        "rules": "Add a rule",
+        "grids": "Add a grid",
+        "scales": "Add a scale",
+        "rates": "Add a rate",
+        "payment-methods": "Add a payment method"
+      },
+      "benefits": {
+        "compensations": "Grant an item"
       }
     },
     "fields": {
@@ -732,7 +773,76 @@
       "approver_type": "Approver",
       "approver_role_id": "Approver role",
       "action_kind": "Kind",
-      "sla_hours": "Target time (hours)"
+      "sla_hours": "Target time (hours)",
+      "account_holder_name": "Account holder",
+      "account_number": "Account or phone number",
+      "account_number_masked": "Account",
+      "accounting_code": "Accounting code",
+      "affects_net": "Counts towards net pay",
+      "amount": "Amount",
+      "attendance_cutoff_date": "Attendance cut-off",
+      "base_amount": "Base salary",
+      "base_currency": "Base currency",
+      "calculation_method": "Calculation method",
+      "calculation_sequence": "Calculation order",
+      "component_type": "Component type",
+      "condition_contract_type_id": "Only for contract type",
+      "condition_department_id": "Only for unit",
+      "condition_job_category_id": "Only for category",
+      "condition_job_grade_id": "Only for grade",
+      "condition_min_service_years": "Minimum service (years)",
+      "condition_sex": "Only for sex",
+      "condition_site_id": "Only for site",
+      "currency": "Currency",
+      "display_order": "Display order",
+      "edge_node_id": "Edge server",
+      "frequency": "Frequency",
+      "is_contributory": "Subject to contributions",
+      "is_default": "Default",
+      "is_recurring": "Recurring",
+      "is_taxable": "Taxable",
+      "job_grade": "Grade",
+      "legal_reference": "Reference text",
+      "method": "Payment method",
+      "notes": "Notes",
+      "param_amount": "Amount",
+      "param_base": "Base (components)",
+      "param_brackets": "Brackets",
+      "param_currency": "Amount currency",
+      "param_divisor": "Divisor",
+      "param_expression": "Formula",
+      "param_max_amount": "Ceiling",
+      "param_min_amount": "Floor",
+      "param_mode": "Bracket application",
+      "param_multiplier": "Uplift (factor)",
+      "param_prorate": "Prorate for absences",
+      "param_quantity_source": "Quantity",
+      "param_rate": "Rate (%)",
+      "param_unit_amount": "Unit amount",
+      "param_unit_base": "Unit amount base",
+      "payment_date": "Payment date",
+      "payroll_component": "Component",
+      "payroll_component_id": "Component",
+      "payroll_period_id": "Payroll period",
+      "payslip_section": "Payslip section",
+      "period_end": "End",
+      "period_start": "Start",
+      "provider_name": "Bank or operator",
+      "quantity": "Quantity",
+      "quote_currency": "Quote currency",
+      "rate": "Rate",
+      "rate_date": "Rate date",
+      "rounding_mode": "Rounding",
+      "run_type": "Run type",
+      "salary_grid": "Grid",
+      "salary_grid_id": "Grid",
+      "scales_count": "Scales",
+      "step": "Step",
+      "target_period": "Applied in period",
+      "target_period_id": "Applied in period",
+      "unverified": "To verify only",
+      "verified": "Verified",
+      "version": "Version"
     },
     "help": {
       "retention_years": "Retention period to be confirmed by the legal department (decision D-DOC-1).",
@@ -755,7 +865,24 @@
       "max_carry_over_days": "Empty: limit from the institution settings, or full carry-over if none is set.",
       "workflow_definition_id": "Empty: workflow chosen by its conditions, otherwise direct decision.",
       "condition_leave_type_id": "Empty: workflow valid for all types.",
-      "approver_type": "Line manager and head of unit come from the employee's assignment; a vacant position sends the decision to holders of the approval permission."
+      "approver_type": "Line manager and head of unit come from the employee's assignment; a vacant position sends the decision to holders of the approval permission.",
+      "account_number": "Leave empty to keep the stored number. After a change, the account must be verified by another person.",
+      "amount": "Positive for a payment, negative for a deduction on the same component.",
+      "calculation_method": "Grid: amount for the employee's grade and step. Brackets: progressive scale (tax...). Formula: expression using codes of components already calculated.",
+      "calculation_sequence": "Components forming a base are calculated before those using it (e.g. 10 base, 50 contributions, 60 tax).",
+      "component_type": "Sets its direction in the calculation: earnings (gross), deductions, employee contributions, taxes, employer contributions (outside net).",
+      "condition_contract_type_id": "Empty conditions: the rule applies to all employees.",
+      "legal_reference": "Decree, order or decision setting the grid.",
+      "param_base": "Comma-separated codes, or GROSS, TAXABLE, CONTRIBUTORY.",
+      "param_brackets": "One bracket per line: from;to;rate[;fixed amount]. Leave \"to\" empty for the last bracket. Example: 0;100000;0",
+      "param_currency": "Empty: payroll currency. Otherwise the amount is converted at the rate of the period end date.",
+      "param_expression": "Operators + - * / ( ), comparisons, functions min, max, round, if(condition, then, else). Variables: component codes, GROSS, TAXABLE, CONTRIBUTORY, WORKED_DAYS, ABSENT_DAYS, EXPECTED_DAYS, OVERTIME_HOURS, SERVICE_YEARS, GRADE_STEP.",
+      "param_prorate": "The amount is reduced in proportion to unexcused absence days in the period.",
+      "param_rate": "As a percentage of the base (e.g. 5 for 5%).",
+      "param_unit_base": "For an hourly rate: base components, divided by the divisor, then multiplied by the uplift.",
+      "payroll_component_id": "The component describes the benefit (housing, transport...); without a calculation rule, the amount granted here is paid as is.",
+      "rate": "1 unit of base currency = rate × quote currency.",
+      "target_period_id": "Open period in which the adjustment will be paid or deducted."
     },
     "options": {
       "document_category": {
@@ -820,7 +947,20 @@
         "to_validate": "To approve",
         "submitted": "Submitted",
         "in_review": "Under review",
-        "interrupted": "Interrupted"
+        "interrupted": "Interrupted",
+        "open": "Open",
+        "locked": "Locked",
+        "closed": "Closed",
+        "excluded": "Excluded",
+        "calculating": "Calculating",
+        "calculated": "Calculated",
+        "under_review": "Under review",
+        "prepared": "Prepared",
+        "sent": "Sent",
+        "partially_failed": "Partly failed",
+        "failed": "Failed",
+        "returned": "Returned by the bank",
+        "flagged": "Anomaly"
       },
       "career_event_type": {
         "nomination": "Appointment",
@@ -888,7 +1028,12 @@
         "void_event": "Cancel a clock event",
         "change_time": "Change of time",
         "change_type": "Change of type",
-        "excuse": "Excuse"
+        "excuse": "Excuse",
+        "arrears": "Arrears",
+        "correction": "Correction",
+        "recovery": "Overpayment recovery",
+        "exceptional_bonus": "Exceptional bonus",
+        "advance": "Salary advance"
       },
       "overtime_source": {
         "computed": "Computed",
@@ -973,6 +1118,74 @@
         "carry_over": "Carry-over",
         "expiry": "Expiry",
         "adjustment": "Adjustment"
+      },
+      "bracket_mode": {
+        "progressive": "Progressive (per bracket)",
+        "flat": "Single rate of the bracket reached"
+      },
+      "calculation_method": {
+        "fixed_amount": "Fixed amount",
+        "percentage": "Percentage",
+        "grid_lookup": "Salary grid",
+        "bracket_scale": "Bracket scale",
+        "per_unit": "Per unit (hour, day...)",
+        "formula": "Formula",
+        "manual_input": "Individual input"
+      },
+      "compensation_source": {
+        "decision": "Decision",
+        "contract": "Contract",
+        "grid": "Grid",
+        "mission": "Mission",
+        "manual": "Manual",
+        "import": "Import"
+      },
+      "component_type": {
+        "base_salary": "Base salary",
+        "bonus": "Bonus",
+        "allowance": "Allowance",
+        "benefit_in_kind": "Benefit in kind",
+        "deduction": "Deduction",
+        "employee_contribution": "Employee contribution",
+        "employer_contribution": "Employer contribution",
+        "tax": "Tax",
+        "advance_recovery": "Advance recovery",
+        "informational": "Information"
+      },
+      "payment_method": {
+        "bank_transfer": "Bank transfer",
+        "mobile_money": "Mobile money",
+        "cash": "Cash",
+        "cheque": "Cheque"
+      },
+      "payroll_frequency": {
+        "monthly": "Monthly",
+        "off_cycle": "Off-cycle"
+      },
+      "quantity_source": {
+        "manual": "Individual input",
+        "overtime_hours": "Approved overtime hours",
+        "absent_days": "Absence days",
+        "worked_days": "Days worked"
+      },
+      "rounding_mode": {
+        "half_up": "Nearest",
+        "half_even": "Nearest (even)",
+        "up": "Up",
+        "down": "Down"
+      },
+      "payslip_section": {
+        "earnings": "Earnings",
+        "deductions": "Deductions",
+        "employer": "Employer contributions",
+        "info": "Information"
+      },
+      "run_type": {
+        "regular": "Regular payroll",
+        "supplementary": "Supplementary payroll",
+        "regularization": "Adjustments",
+        "final_settlement": "Final settlement",
+        "simulation": "Simulation"
       }
     },
     "actions": {
@@ -991,7 +1204,12 @@
       "match": "Match to an employee",
       "adjust": "Request a correction",
       "return": "Send back for more information",
-      "interrupt": "Early recall"
+      "interrupt": "Early recall",
+      "lock": "Lock",
+      "unlock": "Reopen",
+      "new_version": "New version",
+      "retire": "Retire",
+      "verify": "Verify account"
     }
   },
   "settings": {
@@ -1309,5 +1527,117 @@
     "give_opinion": "Give a favourable opinion",
     "return_reason": "Reason for sending back",
     "reject_reason": "Reason for refusal"
+  },
+  "payroll": {
+    "intro": "Payroll runs by period. The calculation applies approved rules and individual items; each payslip keeps the version of the rules used. The preparer never approves their own payroll.",
+    "search": "Find an employee",
+    "no_runs": "No payroll run.",
+    "new_run": "New run",
+    "new_run_intro": "One regular payroll per period. Supplementary payroll and final settlement: choose the employee concerned.",
+    "create_run": "Create",
+    "employee_scope_help": "Required for a supplementary payroll or a final settlement.",
+    "run_title": "Payroll {label}",
+    "prepared_by": "prepared by {name}",
+    "approvals_progress": "Approvals",
+    "approvals_count": "{done} of {total}",
+    "anomalies": "Anomalies",
+    "anomalies_only": "Anomalies only",
+    "readiness_title": "Checks before closing",
+    "edge_ok": "All Edge servers have sent their clock events for the period.",
+    "edge_missing": "Clock events not sent: {nodes}. Closing is blocked without a waiver.",
+    "pending_adjustments": "{count, plural, =0 {No attendance correction pending} one {# attendance correction pending} other {# attendance corrections pending}}",
+    "pending_overtime": "{count, plural, =0 {No overtime to approve} one {# overtime record to approve} other {# overtime records to approve}}",
+    "waiver_line": "Waiver for {node}: {reason}",
+    "waive": "Record the waiver",
+    "waived": "Waiver recorded.",
+    "waiver_help": "Precise reason (outage, site unreachable...): the waiver is logged.",
+    "calculate_title": "Calculation",
+    "calculate_intro": "Calculates or recalculates all payslips. A recalculation replaces the previous one.",
+    "calculate": "Calculate",
+    "calculated": "Calculation done.",
+    "submit_title": "Submission",
+    "submit_intro": "Sends the payroll to the approvers. It can no longer be recalculated unless sent back.",
+    "decide_title": "Approval (level {level} of {total})",
+    "reject_confirm": "Reject this payroll for good? It will be cancelled.",
+    "close_title": "Closing",
+    "close_intro": "Issues the payslips (French and English), locks the period's attendance and applies adjustments. A closed payroll can no longer change.",
+    "close": "Close",
+    "close_confirm": "Close this payroll? No further change will be possible.",
+    "pay_title": "Payments",
+    "pay_intro": "Prepares one batch per payment method for payslips not yet paid.",
+    "generate_batches": "Prepare batches",
+    "batches_generated": "Batches prepared.",
+    "see_batches": "See payment batches",
+    "cancel_title": "Cancellation",
+    "cancel_confirm": "Cancel this run?",
+    "approvals_title": "Approvals",
+    "decision": {
+      "approved": "Approved",
+      "returned": "Sent back",
+      "rejected": "Rejected"
+    },
+    "items_title": "Payslips ({count})",
+    "no_items": "No payslip.",
+    "back_to_run": "Back to payroll",
+    "excluded_notice": "This employee is excluded from this run.",
+    "print": "Print or save as PDF",
+    "include_title": "Bring the employee back",
+    "exclude_title": "Exclude the employee from this payroll",
+    "include": "Bring back",
+    "exclude": "Exclude",
+    "anomaly": {
+      "negative_net": "Negative net",
+      "no_payment_method": "No payment method",
+      "net_variation": "Unusual net change",
+      "missing_grid_amount": "Grade or step missing from the grid",
+      "missing_currency_rate": "Missing exchange rate",
+      "invalid_formula": "Invalid formula"
+    },
+    "payslip_title": "Payslip",
+    "payslip_draft": "draft",
+    "worked_days": "Days worked",
+    "paid_by": "Paid by",
+    "cols": {
+      "run": "Run",
+      "employees": "Employees",
+      "calculated_at": "Calculated on",
+      "component": "Component",
+      "base": "Base",
+      "rate": "Rate",
+      "quantity": "Quantity",
+      "amount": "Amount",
+      "previous_net": "Previous net",
+      "batch": "Batch",
+      "records": "Payments",
+      "sent_at": "Sent on",
+      "reference": "Reference",
+      "paid_at": "Paid on",
+      "number": "Number",
+      "issued_at": "Issued on"
+    },
+    "totals": {
+      "gross": "Gross",
+      "employee_contributions": "Contributions",
+      "taxes": "Taxes",
+      "deductions": "Deductions",
+      "net": "Net pay",
+      "employer_contributions": "Employer contributions",
+      "employer_cost": "Employer cost"
+    },
+    "batches_intro": "Payment batches from approved payrolls: approved by someone other than their preparer, then sent to the bank or operator.",
+    "no_batches": "No payment batch.",
+    "checksum": "File fingerprint",
+    "batch_approve_title": "Batch approval",
+    "batch_approve_intro": "By someone other than the person who prepared it.",
+    "export_title": "Payment file",
+    "export_intro": "CSV file for the bank or operator. Its download is logged.",
+    "download_file": "Download the file",
+    "confirm_title": "Bank feedback",
+    "confirm_submit": "Save",
+    "all_paid": "All pending payments were made",
+    "batch_cancel_title": "Cancel the batch",
+    "batch_cancel_confirm": "Cancel this batch? The payslips can be put in a new batch.",
+    "no_employee_record": "Your account is not linked to an employee record.",
+    "no_payslips": "No published payslip."
   }
 }

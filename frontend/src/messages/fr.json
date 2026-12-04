@@ -519,6 +519,21 @@
         "balances": "Soldes",
         "requests": "Demandes",
         "types": "Types de congé"
+      },
+      "payroll": {
+        "runs": "Exécutions",
+        "batches": "Paiements",
+        "periods": "Périodes",
+        "adjustments": "Régularisations",
+        "components": "Rubriques",
+        "rules": "Règles de calcul",
+        "grids": "Grilles salariales",
+        "scales": "Barèmes",
+        "rates": "Taux de change",
+        "payment-methods": "Modes de paiement"
+      },
+      "benefits": {
+        "compensations": "Éléments individuels"
       }
     },
     "intro": {
@@ -556,6 +571,19 @@
       "leave": {
         "requests": "Demandes de congé et de permission. Une demande soumise suit le circuit de validation de son type ; le solde n'est débité qu'à l'accord et recrédité en cas d'annulation ou de rappel.",
         "types": "Types de congés et permissions de l'institution. Les droits, durées et conditions sont fixés par l'institution selon les textes applicables : aucune valeur n'est pré-remplie."
+      },
+      "payroll": {
+        "periods": "Périodes de paie : ouverte pour la saisie des variables, verrouillée avant le calcul définitif, clôturée par la paie normale.",
+        "adjustments": "Rappels, corrections, trop-perçus, primes exceptionnelles et avances. Seul moyen de corriger une paie clôturée : la régularisation s'applique sur une période ouverte, après validation par une autre personne.",
+        "components": "Rubriques du bulletin : salaire de base, primes, indemnités, avantages, retenues, cotisations et impôts. Leur calcul est décrit par les règles.",
+        "rules": "Règles de calcul versionnées : montant fixe, taux, grille, barème par tranches, quantité, formule ou saisie. Les montants, taux et tranches viennent des textes de l'institution : rien n'est pré-rempli. Une règle validée par une autre personne que son auteur ne se modifie plus : créez une nouvelle version.",
+        "grids": "Grilles salariales par grade et échelon, avec leur date d'effet. Une grille validée ne change plus.",
+        "scales": "Montant de base mensuel par grade et échelon dans chaque grille.",
+        "rates": "Taux de change retenus pour convertir les éléments payés dans une autre devise.",
+        "payment-methods": "Modes de paiement des agents. Le numéro de compte est chiffré ; seuls ses 4 derniers caractères s'affichent. Toute modification doit être vérifiée de nouveau."
+      },
+      "benefits": {
+        "compensations": "Primes, indemnités, avantages en nature et retenues attribués individuellement à un agent, sur décision. Ils entrent dans la paie après validation par une autre personne que leur auteur."
       }
     },
     "add": {
@@ -592,6 +620,19 @@
       "leave": {
         "requests": "Saisir une demande",
         "types": "Ajouter un type de congé"
+      },
+      "payroll": {
+        "periods": "Ouvrir une période",
+        "adjustments": "Saisir une régularisation",
+        "components": "Ajouter une rubrique",
+        "rules": "Ajouter une règle",
+        "grids": "Ajouter une grille",
+        "scales": "Ajouter un barème",
+        "rates": "Ajouter un taux",
+        "payment-methods": "Ajouter un mode de paiement"
+      },
+      "benefits": {
+        "compensations": "Attribuer un élément"
       }
     },
     "fields": {
@@ -732,7 +773,76 @@
       "approver_type": "Valideur",
       "approver_role_id": "Rôle du valideur",
       "action_kind": "Nature",
-      "sla_hours": "Délai cible (heures)"
+      "sla_hours": "Délai cible (heures)",
+      "account_holder_name": "Titulaire du compte",
+      "account_number": "Numéro de compte ou de téléphone",
+      "account_number_masked": "Compte",
+      "accounting_code": "Imputation comptable",
+      "affects_net": "Entre dans le net à payer",
+      "amount": "Montant",
+      "attendance_cutoff_date": "Arrêté des présences",
+      "base_amount": "Salaire de base",
+      "base_currency": "Devise de base",
+      "calculation_method": "Méthode de calcul",
+      "calculation_sequence": "Ordre de calcul",
+      "component_type": "Type de rubrique",
+      "condition_contract_type_id": "Seulement pour le type de contrat",
+      "condition_department_id": "Seulement pour l'unité",
+      "condition_job_category_id": "Seulement pour la catégorie",
+      "condition_job_grade_id": "Seulement pour le grade",
+      "condition_min_service_years": "Ancienneté minimale (années)",
+      "condition_sex": "Seulement pour le sexe",
+      "condition_site_id": "Seulement pour le site",
+      "currency": "Devise",
+      "display_order": "Ordre d'affichage",
+      "edge_node_id": "Serveur Edge",
+      "frequency": "Fréquence",
+      "is_contributory": "Soumis à cotisations",
+      "is_default": "Par défaut",
+      "is_recurring": "Récurrente",
+      "is_taxable": "Imposable",
+      "job_grade": "Grade",
+      "legal_reference": "Texte de référence",
+      "method": "Mode de paiement",
+      "notes": "Notes",
+      "param_amount": "Montant",
+      "param_base": "Assiette (rubriques)",
+      "param_brackets": "Tranches",
+      "param_currency": "Devise du montant",
+      "param_divisor": "Diviseur",
+      "param_expression": "Formule",
+      "param_max_amount": "Plafond",
+      "param_min_amount": "Plancher",
+      "param_mode": "Application des tranches",
+      "param_multiplier": "Majoration (coefficient)",
+      "param_prorate": "Proratiser selon les absences",
+      "param_quantity_source": "Quantité",
+      "param_rate": "Taux (%)",
+      "param_unit_amount": "Montant unitaire",
+      "param_unit_base": "Base du montant unitaire",
+      "payment_date": "Date de paiement",
+      "payroll_component": "Rubrique",
+      "payroll_component_id": "Rubrique",
+      "payroll_period_id": "Période de paie",
+      "payslip_section": "Section du bulletin",
+      "period_end": "Fin",
+      "period_start": "Début",
+      "provider_name": "Banque ou opérateur",
+      "quantity": "Quantité",
+      "quote_currency": "Devise de cotation",
+      "rate": "Taux",
+      "rate_date": "Date du taux",
+      "rounding_mode": "Arrondi",
+      "run_type": "Type d'exécution",
+      "salary_grid": "Grille",
+      "salary_grid_id": "Grille",
+      "scales_count": "Barèmes",
+      "step": "Échelon",
+      "target_period": "Période d'application",
+      "target_period_id": "Période d'application",
+      "unverified": "À vérifier seulement",
+      "verified": "Vérifié",
+      "version": "Version"
     },
     "help": {
       "retention_years": "Durée de conservation à valider par les services juridiques (décision D-DOC-1).",
@@ -755,7 +865,24 @@
       "max_carry_over_days": "Vide : limite des paramètres de l'institution, ou report intégral si elle n'est pas fixée.",
       "workflow_definition_id": "Vide : circuit applicable selon ses conditions, sinon décision directe.",
       "condition_leave_type_id": "Vide : circuit valable pour tous les types.",
-      "approver_type": "Supérieur hiérarchique et chef d'unité sont déterminés à partir de l'affectation de l'agent ; un poste vacant renvoie la décision aux titulaires de la permission de validation."
+      "approver_type": "Supérieur hiérarchique et chef d'unité sont déterminés à partir de l'affectation de l'agent ; un poste vacant renvoie la décision aux titulaires de la permission de validation.",
+      "account_number": "Laissez vide pour conserver le numéro enregistré. Après une modification, le compte doit être vérifié par une autre personne.",
+      "amount": "Positif pour un versement, négatif pour une retenue sur la même rubrique.",
+      "calculation_method": "Grille : montant du grade et de l'échelon de l'agent. Tranches : barème progressif (impôt...). Formule : expression avec les codes des rubriques déjà calculées.",
+      "calculation_sequence": "Les rubriques qui forment une assiette se calculent avant celles qui l'utilisent (ex. 10 base, 50 cotisations, 60 impôt).",
+      "component_type": "Détermine le sens dans le calcul : gains (brut), retenues, cotisations salariales, impôts, charges patronales (hors net).",
+      "condition_contract_type_id": "Conditions vides : la règle s'applique à tous les agents.",
+      "legal_reference": "Décret, arrêté ou décision qui fixe la grille.",
+      "param_base": "Codes séparés par des virgules, ou GROSS (brut), TAXABLE (imposable), CONTRIBUTORY (soumis à cotisations).",
+      "param_brackets": "Une tranche par ligne : de;à;taux[;montant fixe]. Laissez « à » vide pour la dernière tranche. Exemple : 0;100000;0",
+      "param_currency": "Vide : devise de la paie. Sinon le montant est converti au taux du jour de fin de période.",
+      "param_expression": "Opérateurs + - * / ( ), comparaisons, fonctions min, max, round, if(condition, alors, sinon). Variables : codes des rubriques, GROSS, TAXABLE, CONTRIBUTORY, WORKED_DAYS, ABSENT_DAYS, EXPECTED_DAYS, OVERTIME_HOURS, SERVICE_YEARS, GRADE_STEP.",
+      "param_prorate": "Le montant est réduit en proportion des jours d'absence non justifiée de la période.",
+      "param_rate": "En pourcentage de l'assiette (ex. 5 pour 5 %).",
+      "param_unit_base": "Pour un taux horaire : rubriques de base, à diviser par le diviseur, puis à multiplier par la majoration.",
+      "payroll_component_id": "La rubrique décrit l'avantage (logement, transport...) ; sans règle de calcul, le montant attribué ici est versé tel quel.",
+      "rate": "1 unité de la devise de base = taux × devise de cotation.",
+      "target_period_id": "Période ouverte sur laquelle la régularisation sera payée ou retenue."
     },
     "options": {
       "document_category": {
@@ -820,7 +947,20 @@
         "to_validate": "À valider",
         "submitted": "Soumise",
         "in_review": "En validation",
-        "interrupted": "Interrompue"
+        "interrupted": "Interrompue",
+        "open": "Ouverte",
+        "locked": "Verrouillée",
+        "closed": "Clôturée",
+        "excluded": "Exclu",
+        "calculating": "Calcul en cours",
+        "calculated": "Calculée",
+        "under_review": "En validation",
+        "prepared": "Préparé",
+        "sent": "Transmis",
+        "partially_failed": "Échecs partiels",
+        "failed": "Échec",
+        "returned": "Rejeté par la banque",
+        "flagged": "Anomalie"
       },
       "career_event_type": {
         "nomination": "Nomination",
@@ -888,7 +1028,12 @@
         "void_event": "Annulation d'un pointage",
         "change_time": "Changement d'heure",
         "change_type": "Changement de type",
-        "excuse": "Excuse"
+        "excuse": "Excuse",
+        "arrears": "Rappel",
+        "correction": "Correction",
+        "recovery": "Trop-perçu",
+        "exceptional_bonus": "Prime exceptionnelle",
+        "advance": "Avance sur salaire"
       },
       "overtime_source": {
         "computed": "Calculée",
@@ -973,6 +1118,74 @@
         "carry_over": "Report",
         "expiry": "Expiration",
         "adjustment": "Ajustement"
+      },
+      "bracket_mode": {
+        "progressive": "Progressif (par tranche)",
+        "flat": "Taux unique de la tranche atteinte"
+      },
+      "calculation_method": {
+        "fixed_amount": "Montant fixe",
+        "percentage": "Pourcentage",
+        "grid_lookup": "Grille salariale",
+        "bracket_scale": "Barème par tranches",
+        "per_unit": "Par unité (heure, jour...)",
+        "formula": "Formule",
+        "manual_input": "Saisie individuelle"
+      },
+      "compensation_source": {
+        "decision": "Décision",
+        "contract": "Contrat",
+        "grid": "Grille",
+        "mission": "Mission",
+        "manual": "Saisie",
+        "import": "Import"
+      },
+      "component_type": {
+        "base_salary": "Salaire de base",
+        "bonus": "Prime",
+        "allowance": "Indemnité",
+        "benefit_in_kind": "Avantage en nature",
+        "deduction": "Retenue",
+        "employee_contribution": "Cotisation salariale",
+        "employer_contribution": "Charge patronale",
+        "tax": "Impôt",
+        "advance_recovery": "Remboursement d'avance",
+        "informational": "Information"
+      },
+      "payment_method": {
+        "bank_transfer": "Virement bancaire",
+        "mobile_money": "Mobile money",
+        "cash": "Espèces",
+        "cheque": "Chèque"
+      },
+      "payroll_frequency": {
+        "monthly": "Mensuelle",
+        "off_cycle": "Hors cycle"
+      },
+      "quantity_source": {
+        "manual": "Saisie individuelle",
+        "overtime_hours": "Heures supplémentaires validées",
+        "absent_days": "Jours d'absence",
+        "worked_days": "Jours travaillés"
+      },
+      "rounding_mode": {
+        "half_up": "Au plus proche",
+        "half_even": "Au plus proche (pair)",
+        "up": "Supérieur",
+        "down": "Inférieur"
+      },
+      "payslip_section": {
+        "earnings": "Gains",
+        "deductions": "Retenues",
+        "employer": "Charges patronales",
+        "info": "Informations"
+      },
+      "run_type": {
+        "regular": "Paie normale",
+        "supplementary": "Paie complémentaire",
+        "regularization": "Régularisations",
+        "final_settlement": "Décompte final",
+        "simulation": "Simulation"
       }
     },
     "actions": {
@@ -991,7 +1204,12 @@
       "match": "Rattacher à un agent",
       "adjust": "Demander une correction",
       "return": "Renvoyer pour complément",
-      "interrupt": "Rappel anticipé"
+      "interrupt": "Rappel anticipé",
+      "lock": "Verrouiller",
+      "unlock": "Rouvrir",
+      "new_version": "Nouvelle version",
+      "retire": "Retirer",
+      "verify": "Vérifier le compte"
     }
   },
   "settings": {
@@ -1309,5 +1527,117 @@
     "give_opinion": "Donner un avis favorable",
     "return_reason": "Motif du renvoi",
     "reject_reason": "Motif du refus"
+  },
+  "payroll": {
+    "intro": "Exécutions de paie par période. Le calcul applique les règles validées et les éléments individuels ; chaque bulletin garde la version des règles utilisées. Le préparateur ne valide jamais sa propre paie.",
+    "search": "Rechercher un agent",
+    "no_runs": "Aucune exécution de paie.",
+    "new_run": "Nouvelle exécution",
+    "new_run_intro": "Une seule paie normale par période. Paie complémentaire et décompte final : choisissez l'agent concerné.",
+    "create_run": "Créer",
+    "employee_scope_help": "Obligatoire pour une paie complémentaire ou un décompte final.",
+    "run_title": "Paie {label}",
+    "prepared_by": "préparée par {name}",
+    "approvals_progress": "Validations",
+    "approvals_count": "{done} sur {total}",
+    "anomalies": "Anomalies",
+    "anomalies_only": "Anomalies seulement",
+    "readiness_title": "Contrôles avant clôture",
+    "edge_ok": "Tous les serveurs Edge ont transmis leurs pointages de la période.",
+    "edge_missing": "Pointages non transmis : {nodes}. La clôture est bloquée sans dérogation.",
+    "pending_adjustments": "{count, plural, =0 {Aucune correction de présence en attente} one {# correction de présence en attente} other {# corrections de présence en attente}}",
+    "pending_overtime": "{count, plural, =0 {Aucune heure supplémentaire à valider} one {# heure supplémentaire à valider} other {# heures supplémentaires à valider}}",
+    "waiver_line": "Dérogation pour {node} : {reason}",
+    "waive": "Enregistrer la dérogation",
+    "waived": "Dérogation enregistrée.",
+    "waiver_help": "Motif précis (panne, site inaccessible...) : la dérogation est journalisée.",
+    "calculate_title": "Calcul",
+    "calculate_intro": "Calcule ou recalcule tous les bulletins. Un recalcul remplace le précédent.",
+    "calculate": "Calculer",
+    "calculated": "Calcul terminé.",
+    "submit_title": "Soumission",
+    "submit_intro": "Transmet la paie aux valideurs. Elle n'est plus recalculable sauf renvoi.",
+    "decide_title": "Validation (niveau {level} sur {total})",
+    "reject_confirm": "Rejeter définitivement cette paie ? Elle sera annulée.",
+    "close_title": "Clôture",
+    "close_intro": "Émet les bulletins (français et anglais), verrouille les présences de la période et applique les régularisations. Une paie clôturée ne se modifie plus.",
+    "close": "Clôturer",
+    "close_confirm": "Clôturer cette paie ? Aucune modification ne sera plus possible.",
+    "pay_title": "Paiements",
+    "pay_intro": "Prépare un lot par mode de paiement pour les bulletins pas encore payés.",
+    "generate_batches": "Préparer les lots",
+    "batches_generated": "Lots préparés.",
+    "see_batches": "Voir les lots de paiement",
+    "cancel_title": "Annulation",
+    "cancel_confirm": "Annuler cette exécution ?",
+    "approvals_title": "Validations",
+    "decision": {
+      "approved": "Validée",
+      "returned": "Renvoyée",
+      "rejected": "Rejetée"
+    },
+    "items_title": "Bulletins ({count})",
+    "no_items": "Aucun bulletin.",
+    "back_to_run": "Retour à la paie",
+    "excluded_notice": "Cet agent est exclu de cette exécution.",
+    "print": "Imprimer ou enregistrer en PDF",
+    "include_title": "Réintégrer l'agent",
+    "exclude_title": "Exclure l'agent de cette paie",
+    "include": "Réintégrer",
+    "exclude": "Exclure",
+    "anomaly": {
+      "negative_net": "Net négatif",
+      "no_payment_method": "Sans mode de paiement",
+      "net_variation": "Variation anormale du net",
+      "missing_grid_amount": "Grade ou échelon absent de la grille",
+      "missing_currency_rate": "Taux de change manquant",
+      "invalid_formula": "Formule invalide"
+    },
+    "payslip_title": "Bulletin de paie",
+    "payslip_draft": "projet",
+    "worked_days": "Jours travaillés",
+    "paid_by": "Payé par",
+    "cols": {
+      "run": "Exécution",
+      "employees": "Agents",
+      "calculated_at": "Calculée le",
+      "component": "Rubrique",
+      "base": "Base",
+      "rate": "Taux",
+      "quantity": "Quantité",
+      "amount": "Montant",
+      "previous_net": "Net précédent",
+      "batch": "Lot",
+      "records": "Paiements",
+      "sent_at": "Transmis le",
+      "reference": "Référence",
+      "paid_at": "Payé le",
+      "number": "Numéro",
+      "issued_at": "Émis le"
+    },
+    "totals": {
+      "gross": "Brut",
+      "employee_contributions": "Cotisations",
+      "taxes": "Impôts",
+      "deductions": "Retenues",
+      "net": "Net à payer",
+      "employer_contributions": "Charges patronales",
+      "employer_cost": "Coût employeur"
+    },
+    "batches_intro": "Lots de paiement issus des paies approuvées : validés par une autre personne que leur préparateur, puis transmis à la banque ou à l'opérateur.",
+    "no_batches": "Aucun lot de paiement.",
+    "checksum": "Empreinte du fichier",
+    "batch_approve_title": "Validation du lot",
+    "batch_approve_intro": "Par une autre personne que celle qui l'a préparé.",
+    "export_title": "Fichier de paiement",
+    "export_intro": "Fichier CSV pour la banque ou l'opérateur. Son téléchargement est journalisé.",
+    "download_file": "Télécharger le fichier",
+    "confirm_title": "Retour de la banque",
+    "confirm_submit": "Enregistrer",
+    "all_paid": "Tous les paiements en attente ont été effectués",
+    "batch_cancel_title": "Annuler le lot",
+    "batch_cancel_confirm": "Annuler ce lot ? Les bulletins pourront être repris dans un nouveau lot.",
+    "no_employee_record": "Votre compte n'est pas rattaché à un dossier agent.",
+    "no_payslips": "Aucun bulletin publié."
   }
 }

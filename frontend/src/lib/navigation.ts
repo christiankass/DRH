@@ -28,7 +28,7 @@ export const navigation: NavGroup[] = [
       { key: "my_requests", href: "/my-requests", module: "M08", lot: "L06", available: true },
       { key: "my_approvals", href: "/my-approvals", lot: "L06", available: true },
       { key: "my_attendance", href: "/my-attendance", module: "M07", lot: "L05", available: true },
-      { key: "my_payslips", href: "/my-payslips", module: "M09", lot: "L08" },
+      { key: "my_payslips", href: "/my-payslips", module: "M09", lot: "L07", available: true },
     ],
   },
   {
@@ -51,8 +51,8 @@ export const navigation: NavGroup[] = [
   {
     key: "payroll",
     items: [
-      { key: "payroll", href: "/payroll", module: "M09", lot: "L07", permission: "payroll.view" },
-      { key: "benefits", href: "/benefits", module: "M10", lot: "L07", permission: "benefits.view" },
+      { key: "payroll", href: "/payroll", module: "M09", lot: "L07", permission: "payroll.view", available: true },
+      { key: "benefits", href: "/benefits", module: "M10", lot: "L07", permission: "benefits.view", available: true },
     ],
   },
   {
