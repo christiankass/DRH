@@ -25,7 +25,7 @@ export default async function MissionOrderPage({ params }: { params: Promise<{ l
       <article className="card payslip">
         <header className="page-head">
           <div>
-            <strong>{session.me.organization.name_display}</strong> <span className="muted">({session.me.organization.acronym})</span>
+            <strong>{session.me.organization?.name_display}</strong> <span className="muted">({session.me.organization?.acronym})</span>
             <h1 style={{ margin: "0.5rem 0 0" }}>{t("missions.order_title")}</h1>
             <p style={{ margin: 0 }}>{t("missions.order_number", { number: m.reference_number })}</p>
           </div>

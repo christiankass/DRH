@@ -2,7 +2,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { DocumentTable, type DocumentRow } from "@/components/DocumentTable";
 import { CareerSection } from "@/components/CareerSection";
 import { EmployeeIdentity } from "@/components/EmployeeIdentity";
-import { api } from "@/lib/api";
+import { NoFileNotice } from "@/components/NoFileNotice";
+import { api, isNoEmployeeFile } from "@/lib/api";
 import type { EmployeeDetail } from "@/lib/employees";
 import { formatDate } from "@/lib/format";
 import { getSession } from "@/lib/session";
@@ -21,9 +22,13 @@ export default async function MyFilePage({ params }: { params: Promise<{ locale:
   const session = await getSession(locale);
   if (session.status !== "ok") return null;
   const t = await getTranslations();
+  const none = (err: unknown): { data: null } => {
+    if (isNoEmployeeFile(err)) return { data: null };
+    throw err;
+  };
   const [mine, docs, trainings] = await Promise.all([
-    api<{ data: EmployeeDetail | null }>("/me/employee", { locale }),
-    api<{ data: DocumentRow[] }>("/me/documents", { locale }),
+    api<{ data: EmployeeDetail | null }>("/me/employee", { locale }).catch(none),
+    api<{ data: DocumentRow[] }>("/me/documents", { locale }).catch(none),
     api<{ data: MyTraining[] }>("/me/trainings", { locale }).catch(() => ({ data: [] as MyTraining[] })),
   ]);
   const e = mine.data;
@@ -31,7 +36,7 @@ export default async function MyFilePage({ params }: { params: Promise<{ locale:
   return (
     <div className="stack" style={{ maxWidth: 1100 }}>
       <h1>{t("nav.items.my_file")}</h1>
-      {!e ? <p className="card muted">{t("employees.no_file")}</p> : (
+      {!e ? <NoFileNotice me={session.me} /> : (
         <>
           <EmployeeIdentity e={e} locale={locale} />
           <section>
@@ -53,7 +58,7 @@ export default async function MyFilePage({ params }: { params: Promise<{ locale:
           </section>
           <section>
             <h2>{t("employees.section.documents")}</h2>
-            <DocumentTable docs={docs.data} locale={locale} self showEmployee={false} />
+            <DocumentTable docs={docs.data ?? []} locale={locale} self showEmployee={false} />
           </section>
         </>
       )}

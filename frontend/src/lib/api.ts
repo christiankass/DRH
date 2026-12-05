@@ -17,6 +17,15 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * Portail agent (/me/...) : l'API répond 404 quand aucun dossier agent n'est rattaché au compte,
+ * 403 quand le compte n'a pas d'institution active (ex. administrateur national sans rattachement).
+ * La page affiche alors un message au lieu de planter.
+ */
+export function isNoEmployeeFile(e: unknown): boolean {
+  return e instanceof ApiError && (e.status === 404 || e.status === 403);
+}
+
 type ApiOptions = {
   method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;

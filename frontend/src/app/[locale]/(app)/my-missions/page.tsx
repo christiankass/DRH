@@ -1,8 +1,9 @@
+import { NoFileNotice } from "@/components/NoFileNotice";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { TextAreaField } from "@/components/forms/Fields";
 import type { Mission } from "@/components/missions/MissionDetail";
-import { api, ApiError } from "@/lib/api";
+import { api, isNoEmployeeFile } from "@/lib/api";
 import { formatDate, formatDateTime } from "@/lib/format";
 import { postTo } from "@/lib/resource-actions";
 import { getSession } from "@/lib/session";
@@ -18,14 +19,14 @@ export default async function MyMissionsPage({ params }: { params: Promise<{ loc
   try {
     rows = (await api<{ data: Mission[] }>("/me/missions", { locale })).data;
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 403)) throw e;
+    if (!isNoEmployeeFile(e)) throw e;
   }
   const fields = JSON.stringify([{ name: "summary", type: "textarea", required: true }]);
 
   return (
     <div className="stack" style={{ maxWidth: 1000 }}>
       <h1>{t("nav.items.my_missions")}</h1>
-      {rows === null ? <p className="card muted">{t("employees.no_file")}</p> : rows.length === 0 ? <p className="muted">{t("res.empty")}</p> : rows.map((m) => (
+      {rows === null ? <NoFileNotice me={session.me} /> : rows.length === 0 ? <p className="muted">{t("res.empty")}</p> : rows.map((m) => (
         <section key={m.id} className="card">
           <h2 style={{ marginTop: 0 }}>{m.reference_number} · {m.destination_text} <span className={`badge status-${m.status}`}>{t(`res.options.status.${m.status}`)}</span></h2>
           <p>{formatDate(m.departure_date, locale)} → {formatDate(m.return_date, locale)} · {m.purpose}</p>

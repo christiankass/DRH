@@ -20,7 +20,8 @@ export type OrganizationSummary = {
 
 export type Me = {
   user: User;
-  organization: OrganizationSummary;
+  /** null : compte sans institution active (administrateur national sans rattachement). */
+  organization: OrganizationSummary | null;
   organizations: OrganizationSummary[];
   permissions: string[];
   /** Permissions sensibles accordées mais inactives tant que la vérification en deux étapes n'est pas activée. */

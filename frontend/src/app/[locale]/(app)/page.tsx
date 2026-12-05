@@ -15,8 +15,10 @@ export default async function DashboardPage({ params }: { params: Promise<{ loca
     <>
       <h1>{t("dashboard.title")}</h1>
       <p>{t("dashboard.welcome", { name: me.user.display_name })}</p>
-      {me.organization && (
+      {me.organization ? (
         <p className="muted">{t("dashboard.active_organization", { organization: me.organization.name_display })}</p>
+      ) : (
+        <p className="alert warning" role="status">{t("dashboard.no_organization")}</p>
       )}
       <h2>{t("dashboard.roadmap_title")}</h2>
       <p className="muted">{t("dashboard.roadmap_intro")}</p>

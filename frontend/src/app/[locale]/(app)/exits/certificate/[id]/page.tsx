@@ -31,7 +31,7 @@ export default async function CertificatePage({ params }: { params: Promise<{ lo
       <article className="card payslip">
         <header className="page-head">
           <div>
-            <strong>{session.me.organization.name_display}</strong> <span className="muted">({session.me.organization.acronym})</span>
+            <strong>{session.me.organization?.name_display}</strong> <span className="muted">({session.me.organization?.acronym})</span>
             <h1 style={{ margin: "0.5rem 0 0" }}>{t("exits.certificate_title")}</h1>
           </div>
           <div className="muted">{formatDate(new Date().toISOString().slice(0, 10), locale)}</div>

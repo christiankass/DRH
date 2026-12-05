@@ -1,5 +1,5 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { api, ApiError } from "@/lib/api";
+import { api, isNoEmployeeFile } from "@/lib/api";
 import { formatDateTime, formatMoney } from "@/lib/format";
 import { getSession } from "@/lib/session";
 
@@ -21,7 +21,7 @@ export default async function MyPayslipsPage({ params }: { params: Promise<{ loc
   try {
     rows = (await api<{ data: Row[] }>("/me/payslips", { locale })).data;
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 403)) throw e;
+    if (!isNoEmployeeFile(e)) throw e;
   }
 
   return (

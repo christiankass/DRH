@@ -1,7 +1,8 @@
+import { NoFileNotice } from "@/components/NoFileNotice";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { CheckboxField, SelectField, TextAreaField, TextField } from "@/components/forms/Fields";
-import { api, ApiError } from "@/lib/api";
+import { api, isNoEmployeeFile } from "@/lib/api";
 import { formatDate, formatNumber } from "@/lib/format";
 import { postTo } from "@/lib/resource-actions";
 import { loadOptions } from "@/lib/resources/options";
@@ -34,7 +35,7 @@ export default async function MyRequestsPage({ params }: { params: Promise<{ loc
   try {
     mine = (await api<{ data: Mine }>("/me/leave", { locale })).data;
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 404)) throw e;
+    if (!isNoEmployeeFile(e)) throw e;
   }
   const types = mine ? await loadOptions("leave-types", locale) : [];
   const revalidate = `/${locale}/my-requests`;
@@ -43,7 +44,7 @@ export default async function MyRequestsPage({ params }: { params: Promise<{ loc
   return (
     <div className="stack" style={{ maxWidth: 1100 }}>
       <h1>{t("nav.items.my_requests")}</h1>
-      {!mine ? <p className="card muted">{t("employees.no_file")}</p> : (
+      {!mine ? <NoFileNotice me={session.me} /> : (
         <>
           <section>
             <h2>{t("leave.my_balances", { year: mine.year })}</h2>

@@ -33,7 +33,7 @@ export default async function OverviewPage({ params }: { params: Promise<{ local
   ];
   return (
     <>
-      <p className="muted">{t("reports.overview_intro", { organization: s.me.organization.name_display })}</p>
+      <p className="muted">{t("reports.overview_intro", { organization: s.me.organization?.name_display ?? "" })}</p>
       <div className="grid">
         {tiles.map((k) => {
           const body = (

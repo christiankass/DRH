@@ -1,7 +1,8 @@
+import { NoFileNotice } from "@/components/NoFileNotice";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { SelectField } from "@/components/forms/Fields";
-import { api, ApiError } from "@/lib/api";
+import { api, isNoEmployeeFile } from "@/lib/api";
 import { formatNumber } from "@/lib/format";
 import { postAndOpen } from "@/lib/resource-actions";
 import { loadOptions } from "@/lib/resources/options";
@@ -20,14 +21,14 @@ export default async function MyReviewsPage({ params }: { params: Promise<{ loca
   try {
     rows = (await api<{ data: Row[] }>("/me/performance-reviews", { locale })).data;
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 403)) throw e;
+    if (!isNoEmployeeFile(e)) throw e;
   }
   const cycles = rows ? await loadOptions("performance-cycles", locale) : [];
 
   return (
     <div className="stack" style={{ maxWidth: 1000 }}>
       <h1>{t("nav.items.my_reviews")}</h1>
-      {rows === null ? <p className="card muted">{t("employees.no_file")}</p> : (
+      {rows === null ? <NoFileNotice me={session.me} /> : (
         <>
           {rows.length === 0 ? <p className="muted">{t("res.empty")}</p> : (
             <div className="table-wrap"><table className="data">

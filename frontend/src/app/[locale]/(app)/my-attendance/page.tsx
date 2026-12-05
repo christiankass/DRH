@@ -1,7 +1,8 @@
+import { NoFileNotice } from "@/components/NoFileNotice";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ActionForm } from "@/components/forms/ActionForm";
 import { SelectField, TextAreaField, TextField } from "@/components/forms/Fields";
-import { api, ApiError } from "@/lib/api";
+import { api, isNoEmployeeFile } from "@/lib/api";
 import { formatDate, formatDateTime, formatNumber } from "@/lib/format";
 import { postTo } from "@/lib/resource-actions";
 import { CLOCK_EVENT_TYPES } from "@/lib/resources/modules/attendance";
@@ -39,14 +40,14 @@ export default async function MyAttendancePage({ params, searchParams }: {
   try {
     mine = (await api<{ data: Mine }>(`/me/attendance${month && /^\d{4}-\d{2}$/.test(month) ? `?month=${month}` : ""}`, { locale })).data;
   } catch (e) {
-    if (!(e instanceof ApiError && e.status === 404)) throw e;
+    if (!isNoEmployeeFile(e)) throw e;
   }
   const revalidate = `/${locale}/my-attendance`;
 
   return (
     <div className="stack" style={{ maxWidth: 1100 }}>
       <h1>{t("nav.items.my_attendance")}</h1>
-      {!mine ? <p className="card muted">{t("employees.no_file")}</p> : (
+      {!mine ? <NoFileNotice me={session.me} /> : (
         <>
           {mine.web_check_in && (
             <section className="card">

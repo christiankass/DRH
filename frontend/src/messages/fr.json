@@ -85,7 +85,8 @@
     "roadmap_title": "Modules",
     "roadmap_intro": "Les 18 modules du SIGRH sont en service. Seuls ceux autorisés par vos droits sont affichés.",
     "available": "Disponible",
-    "planned": "Prévu au lot {lot}"
+    "planned": "Prévu au lot {lot}",
+    "no_organization": "Ce compte n'est rattaché à aucune institution : les modules de gestion (personnel, paie, congés…) ne s'affichent que dans une institution. Faites rattacher ce compte à une institution, ou connectez-vous avec un compte d'institution."
   },
   "me": {
     "title": "Mon compte",
@@ -1933,7 +1934,9 @@
     "contract": "Contrat en cours",
     "sensitive": "Données personnelles",
     "sensitive_hidden": "Réservées aux personnes habilitées.",
-    "no_file": "Aucun dossier agent n'est rattaché à votre compte dans cette institution. Contactez le service RH."
+    "no_file": "Aucun dossier agent n'est rattaché à votre compte dans cette institution. Contactez le service RH.",
+    "no_organization": "Ce compte n'est rattaché à aucune institution : il n'a donc pas de dossier agent.",
+    "no_organization": "Ce compte n'est rattaché à aucune institution : il n'a donc pas de dossier agent."
   },
   "career": {
     "title": "Carrière",

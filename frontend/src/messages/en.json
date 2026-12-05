@@ -85,7 +85,8 @@
     "roadmap_title": "Modules",
     "roadmap_intro": "All 18 SIGRH modules are in service. Only those your permissions allow are shown.",
     "available": "Available",
-    "planned": "Planned for lot {lot}"
+    "planned": "Planned for lot {lot}",
+    "no_organization": "This account is not linked to any institution: management modules (staff, payroll, leave…) only appear within an institution. Have this account linked to an institution, or sign in with an institution account."
   },
   "me": {
     "title": "My account",
@@ -1933,7 +1934,9 @@
     "contract": "Current contract",
     "sensitive": "Personal data",
     "sensitive_hidden": "Restricted to authorised people.",
-    "no_file": "No staff record is linked to your account in this institution. Please contact the HR department."
+    "no_file": "No staff record is linked to your account in this institution. Please contact the HR department.",
+    "no_organization": "This account is not linked to any institution, so it has no staff record.",
+    "no_organization": "This account is not linked to any institution, so it has no staff record."
   },
   "career": {
     "title": "Career",
