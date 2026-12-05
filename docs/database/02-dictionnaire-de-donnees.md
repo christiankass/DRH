@@ -1231,7 +1231,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 - Unicité : `UNIQUE (organization_id, code)`
 - Unicité : `UNIQUE (organization_id, id)`
 - Déclencheurs : `edge_nodes_audit`
-- Politiques RLS : `tenant_isolation`
+- Politiques RLS : `edge_nodes_bootstrap`, `tenant_isolation`
 
 </details>
 
@@ -3272,7 +3272,7 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 
 ### v_retirement_forecast
 
-*Vue* — Départs à la retraite prévisionnels, calculés avec l'âge limite paramétré par l'institution (organization_settings retirement.age_limit) ; vide tant que le paramètre n'est pas saisi.
+*Vue* — Départs à la retraite prévisionnels : premier terme atteint entre l'âge limite (retirement.age_limit) et la durée de carrière maximale depuis l'engagement (retirement.max_service_years), loi 16/013 art. 80 ; vide tant qu'aucun des deux paramètres n'est saisi.
 
 | Colonne | Type | Clé | NN | Défaut | Description |
 |---|---|---|---|---|---|
@@ -3284,6 +3284,9 @@ Une table marquée 🔒 est protégée par la Row Level Security (isolation par 
 | `birth_date` | date |  |  |  |  |
 | `retirement_age_limit` | integer |  |  |  |  |
 | `projected_retirement_date` | date |  |  |  |  |
+| `hire_date` | date |  |  |  |  |
+| `max_service_years` | integer |  |  |  |  |
+| `retirement_basis` | text |  |  |  |  |
 
 ### v_attendance_monthly
 

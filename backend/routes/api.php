@@ -164,6 +164,8 @@ Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
         // M01 Paramètres : listes de valeurs et paramètres versionnés
         Route::apiResource('reference-values', ReferenceValueController::class)->parameters(['reference-values' => 'id']);
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::get('settings/rdc-defaults', [SettingController::class, 'rdcDefaults'])->name('settings.rdc_defaults');
+        Route::post('settings/rdc-defaults', [SettingController::class, 'applyRdcDefaults'])->name('settings.rdc_defaults.apply');
         Route::put('settings/{key}', [SettingController::class, 'update'])->where('key', '[a-z_.]+')->name('settings.update');
 
         // M03 Dossiers agents

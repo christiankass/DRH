@@ -617,7 +617,7 @@
         "employee-schedules": "Reference work schedule of each employee. Without one, attendance is expected Monday to Friday at the default hours from the settings.",
         "teams": "Rotation teams, emergency cells and rapid response teams.",
         "team-members": "Team members and their availability for mobilisation.",
-        "holidays": "Public holidays used in attendance and leave calculations. The national calendar is entered by the national administration; no date is pre-filled.",
+        "holidays": "Public holidays used to compute attendance and leave. The national statutory holidays (Ordinance No. 23/042 of 30 March 2023) are loaded automatically; add here the days specific to the institution or a province.",
         "devices": "Time clocks. The device checks the fingerprint or face itself: no biometric data is sent or stored.",
         "enrollments": "Each employee's ID in the time clocks (enrolment number or badge), used to match incoming clock events."
       },
@@ -1177,7 +1177,7 @@
       "competency_id": "Skill developed by the program; it is added to the skills already linked.",
       "evaluation_rating": "From 1 (dissatisfied) to 5 (very satisfied).",
       "is_certifying": "A pass automatically creates the employee's certificate.",
-      "level": "From 1 (basic) to 5 (expert). The scale is still to be confirmed by the institution.",
+      "level": "From 1 (basic) to 5 (expert).",
       "training_session_id": "Leave empty to declare a training taken outside the catalogue (title required).",
       "case_type": "Procedure: hearing and deliberation are required before the decision.",
       "employee_id": "Employee concerned; leave empty for a unit objective.",
@@ -1696,7 +1696,7 @@
     }
   },
   "settings": {
-    "intro": "Institution settings, versioned over time: a new value applies from its date and the previous one stays in the history. No official value is pre-filled.",
+    "intro": "Institution settings, versioned over time: a new value applies from its date and the previous one stays in the history. Values taken from the official texts of the DRC are loaded with the button below, with their source.",
     "modules": {
       "M15": "Retirement and exits",
       "M07": "Attendance",
@@ -1715,7 +1715,7 @@
     "keys": {
       "retirement_age_limit": {
         "label": "Retirement age limit",
-        "help": "In years. Used for projected retirements (decision D-RET-1)."
+        "help": "In years. Used for retirement forecasts (Law 16/013, art. 80: 65)."
       },
       "retirement_notice_months": {
         "label": "Retirement notice (months)",
@@ -1776,7 +1776,35 @@
       "attendance_web_check_in": {
         "label": "Web clock-in allowed",
         "help": "Lets employees clock in from \"My attendance\" (\"Web\" method, logged with the IP address)."
+      },
+      "retirement_max_service_years": {
+        "label": "Maximum length of service (years)",
+        "help": "Compulsory retirement after this many years since hiring, if reached before the age limit (Law 16/013, art. 80: 35 years)."
       }
+    },
+    "description": "Source",
+    "rdc": {
+      "title": "Official DRC rules",
+      "intro": "Values taken from the texts in force (career civil servants' statute, Labour Code, CNSSAP, CNSS, IPR/IRPP), with their source. Loading never replaces a value already entered. Payroll rules arrive as drafts: state which staff they apply to (CNSSAP for career civil servants, CNSS for contract staff), then have another person approve them.",
+      "checked_on": "Texts checked on {date}.",
+      "apply": "Load the official DRC rules",
+      "confirm": "Load the official settings, leave types and payroll items? Values already entered are kept.",
+      "applied": "Loaded: {settings} setting(s), {leave} leave type(s), {payroll} payroll item(s) (as drafts).",
+      "confirmed": "Confirmed",
+      "to_verify": "To be verified",
+      "inactive": "inactive",
+      "groups": {
+        "settings": "Settings",
+        "leave_types": "Leave",
+        "payroll": "Contributions and tax",
+        "public_holidays": "Public holidays"
+      },
+      "col_item": "Item",
+      "col_value": "Value",
+      "col_source": "Source",
+      "col_status": "Status",
+      "holidays_note": "{count} days a year, loaded for {from}-{to} in the national calendar.",
+      "days": "{n} d"
     }
   },
   "documents": {
@@ -2213,8 +2241,8 @@
     "report_summary": "Mission summary (activities, results, recommendations)"
   },
   "exits": {
-    "forecast_intro": "Employees reaching the retirement age limit set by the institution, over the chosen horizon.",
-    "no_age_limit": "The retirement age limit is not configured: no forecast is computed.",
+    "forecast_intro": "Employees reaching the age limit or the maximum length of service set by the institution (whichever comes first), over the chosen horizon.",
+    "no_age_limit": "Neither the retirement age limit nor the maximum length of service is configured: no forecast is computed.",
     "open_settings": "Open settings",
     "horizon": "Horizon (months)",
     "age_limit": "Age limit: {age}",
@@ -2231,7 +2259,11 @@
     "certificate_body": "We certify that {name} (employee no. {number}) served the institution from {from} to {to}.",
     "certificate_closing": "This certificate is issued for all legal purposes.",
     "signature_hr": "Director of Human Resources",
-    "years_of_service": "{years} years of service"
+    "years_of_service": "{years} years of service",
+    "max_service": "maximum service: {years} years",
+    "basis": "Reason",
+    "basis_age": "Age limit",
+    "basis_length_of_service": "Length of service"
   },
   "reports": {
     "overview_intro": "Key indicators for {organization}, computed live from the institution's data.",

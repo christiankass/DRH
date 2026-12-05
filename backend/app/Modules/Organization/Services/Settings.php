@@ -10,13 +10,15 @@ use Illuminate\Support\Str;
 /**
  * Lecture et écriture des paramètres versionnés de l'institution (organization_settings).
  * Le catalogue ci-dessous liste les paramètres connus de l'application ; leurs valeurs viennent
- * des services RH, financiers et juridiques (décisions D-*) : rien n'est pré-rempli.
+ * des services RH, financiers et juridiques (décisions D-*). Les valeurs tirées des textes officiels
+ * de la RDC se chargent à la demande (RdcDefaults), avec leur source.
  */
 class Settings
 {
     /** @var array<string, array{type: string, module: string}> */
     public const KNOWN = [
         'retirement.age_limit' => ['type' => 'integer', 'module' => 'M15'],
+        'retirement.max_service_years' => ['type' => 'integer', 'module' => 'M15'],
         'retirement.notice_months' => ['type' => 'integer', 'module' => 'M15'],
         'attendance.late_tolerance_minutes' => ['type' => 'integer', 'module' => 'M07'],
         'attendance.default_start_time' => ['type' => 'time', 'module' => 'M07'],

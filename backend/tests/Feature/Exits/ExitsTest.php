@@ -27,7 +27,7 @@ class ExitsTest extends TestCase
 
     private function employee(string $name, string $birth, array $extra = []): array
     {
-        return $this->act('employees', ['last_name' => $name, 'sex' => 'M', 'hire_date' => '2000-03-01', 'birth_date' => $birth] + $extra)->assertCreated()->json('data');
+        return $this->act('employees', $extra + ['last_name' => $name, 'sex' => 'M', 'hire_date' => '2000-03-01', 'birth_date' => $birth])->assertCreated()->json('data');
     }
 
     public function test_retirement_forecast_uses_the_configured_age_limit(): void
@@ -46,6 +46,25 @@ class ExitsTest extends TestCase
         $this->assertTrue($forecast['data'][0]['within_notice']);
         $this->assertFalse($forecast['data'][0]['overdue']);
         $this->asToken($this->hr)->getJson('/api/v1/retirement-forecast?months=480')->assertStatus(422);
+    }
+
+    public function test_retirement_forecast_uses_the_first_term_between_age_and_length_of_service(): void
+    {
+        // Loi 16/013 art. 80 : 65 ans d'âge ou 35 ans de carrière, au premier terme atteint.
+        $this->employee('Carriere', '1975-01-01', ['hire_date' => now()->subYears(35)->addMonths(2)->toDateString()]);
+        $this->employee('Age', now()->subYears(65)->addMonths(4)->toDateString(), ['hire_date' => now()->subYears(10)->toDateString()]);
+        $this->employee('Jeune', '1995-01-01', ['hire_date' => '2020-01-01']);
+        $this->asToken($this->hr)->putJson('/api/v1/settings/retirement.max_service_years', ['value' => 35])->assertOk();
+        // La durée de carrière seule suffit à produire une prévision.
+        $only = $this->asToken($this->hr)->getJson('/api/v1/retirement-forecast?months=12')->assertOk()->json();
+        $this->assertNull($only['meta']['age_limit']);
+        $this->assertSame(35, $only['meta']['max_service_years']);
+        $this->assertSame(['length_of_service'], array_column($only['data'], 'retirement_basis'));
+
+        $this->asToken($this->hr)->putJson('/api/v1/settings/retirement.age_limit', ['value' => 65])->assertOk();
+        $both = $this->asToken($this->hr)->getJson('/api/v1/retirement-forecast?months=12')->assertOk()->json('data');
+        $this->assertSame(['length_of_service', 'age'], array_column($both, 'retirement_basis'));
+        $this->assertSame(now()->addMonths(2)->toDateString(), $both[0]['projected_retirement_date']);
     }
 
     public function test_exit_takes_effect_on_validation_and_closes_the_career(): void
