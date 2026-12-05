@@ -5,9 +5,9 @@ import { api } from "@/lib/api";
 import { formatNumber } from "@/lib/format";
 import { reportSession } from "../guard";
 
-type Data = { age_limit: number | null; forecast: Record<string, number>; exits: { year: number; exit_type: string; count: number }[] };
+type Data = { age_limit: number | null; max_service_years: number | null; forecast: Record<string, number>; exits: { year: number; exit_type: string; count: number }[] };
 
-/** Départs prévus (retraite, selon l'âge limite paramétré) et départs constatés par type et par année. */
+/** Départs prévus (retraite : âge limite ou durée de carrière paramétrés) et départs constatés par type et par année. */
 export default async function RetirementsReportPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -22,8 +22,9 @@ export default async function RetirementsReportPage({ params }: { params: Promis
     <>
       <section className="card">
         <h2>{t("reports.forecast_title")}</h2>
-        {d.age_limit === null ? <p>{t("exits.no_age_limit")}</p> : Object.keys(d.forecast).length === 0 ? <p className="muted">{t("res.empty")}</p> : (
-          <Bars locale={locale} caption={t("exits.age_limit", { age: d.age_limit })}
+        {d.age_limit === null && d.max_service_years === null ? <p>{t("exits.no_age_limit")}</p> : Object.keys(d.forecast).length === 0 ? <p className="muted">{t("res.empty")}</p> : (
+          <Bars locale={locale} caption={[d.age_limit !== null ? t("exits.age_limit", { age: d.age_limit }) : null,
+            d.max_service_years !== null ? t("exits.max_service", { years: d.max_service_years }) : null].filter(Boolean).join(" · ")}
             rows={Object.entries(d.forecast).map(([year, n]) => ({ label: year, value: n }))} />
         )}
       </section>

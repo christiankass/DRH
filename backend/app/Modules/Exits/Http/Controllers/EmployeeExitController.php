@@ -220,17 +220,19 @@ class EmployeeExitController extends CrudController
     }
 
     /**
-     * Prévisions de départs à la retraite sur un horizon (mois), d'après l'âge limite paramétré
-     * (retirement.age_limit). Sans paramètre saisi, la liste est vide et age_limit vaut null.
+     * Prévisions de départs à la retraite sur un horizon (mois) : premier terme atteint entre l'âge
+     * limite (retirement.age_limit) et la durée de carrière maximale (retirement.max_service_years,
+     * loi 16/013 art. 80). Sans aucun des deux paramètres, la liste est vide.
      */
     public function forecast(Request $request, Settings $settings): JsonResponse
     {
         $this->authorize('exits.view');
         $data = $request->validate(['months' => ['nullable', 'integer', 'min:1', 'max:240']]);
         $ageLimit = $settings->get('retirement.age_limit');
+        $maxYears = $settings->get('retirement.max_service_years');
         $notice = $settings->get('retirement.notice_months');
         $months = (int) ($data['months'] ?? ($notice ?: 12));
-        $rows = $ageLimit === null ? collect() : DB::table('v_retirement_forecast as f')
+        $rows = $ageLimit === null && $maxYears === null ? collect() : DB::table('v_retirement_forecast as f')
             ->where('f.organization_id', $this->tenant()->organizationId())
             ->where('f.projected_retirement_date', '<=', now()->addMonths($months)->toDateString())
             ->orderBy('f.projected_retirement_date')->limit(1000)->get();
@@ -242,11 +244,13 @@ class EmployeeExitController extends CrudController
         return response()->json(['data' => $rows->map(fn ($r) => [
             'employee_id' => $r->employee_id, 'employee' => ['id' => $r->employee_id, 'employee_number' => $r->employee_number,
                 'full_name' => trim($r->last_name.' '.$r->first_name)],
-            'birth_date' => $r->birth_date, 'projected_retirement_date' => $r->projected_retirement_date,
+            'birth_date' => $r->birth_date, 'hire_date' => $r->hire_date, 'projected_retirement_date' => $r->projected_retirement_date,
+            'retirement_basis' => $r->retirement_basis,
             'overdue' => $r->projected_retirement_date < $today,
             'within_notice' => $noticeLimit !== null && $r->projected_retirement_date <= $noticeLimit,
             'exit_id' => $exits[$r->employee_id] ?? null,
-        ])->values(), 'meta' => ['age_limit' => $ageLimit !== null ? (int) $ageLimit : null, 'notice_months' => $notice !== null ? (int) $notice : null,
+        ])->values(), 'meta' => ['age_limit' => $ageLimit !== null ? (int) $ageLimit : null,
+            'max_service_years' => $maxYears !== null ? (int) $maxYears : null, 'notice_months' => $notice !== null ? (int) $notice : null,
             'months' => $months, 'total' => $rows->count()]]);
     }
 

@@ -617,7 +617,7 @@
         "employee-schedules": "Régime horaire de référence de chaque agent. Sans régime, la présence est attendue du lundi au vendredi aux heures par défaut des paramètres.",
         "teams": "Équipes de rotation, cellules d'urgence et équipes d'intervention rapide.",
         "team-members": "Membres des équipes et leur disponibilité pour une mobilisation.",
-        "holidays": "Jours fériés pris en compte dans le calcul des présences et des congés. Le calendrier national est saisi par l'administration nationale ; aucune date n'est pré-remplie.",
+        "holidays": "Jours fériés pris en compte dans le calcul des présences et des congés. Les jours fériés légaux nationaux (ordonnance n° 23/042 du 30 mars 2023) sont chargés d'office ; ajoutez ici les jours propres à l'institution ou à une province.",
         "devices": "Terminaux de pointage. Le terminal vérifie l'empreinte ou le visage : aucune donnée biométrique n'est transmise ni conservée.",
         "enrollments": "Identifiant de chaque agent dans les pointeuses (numéro d'enrôlement ou badge), pour rattacher les pointages reçus."
       },
@@ -1177,7 +1177,7 @@
       "competency_id": "Compétence développée par le programme ; elle s'ajoute aux compétences déjà liées.",
       "evaluation_rating": "De 1 (insatisfait) à 5 (très satisfait).",
       "is_certifying": "Une réussite crée automatiquement l'attestation de l'agent.",
-      "level": "De 1 (notions) à 5 (expert). L'échelle reste à confirmer par l'institution.",
+      "level": "De 1 (notions) à 5 (expert).",
       "training_session_id": "Laissez vide pour déclarer une formation suivie hors catalogue (intitulé obligatoire).",
       "case_type": "Procédure : audition et délibération obligatoires avant la décision.",
       "employee_id": "Agent concerné ; laissez vide pour un objectif d'unité.",
@@ -1696,7 +1696,7 @@
     }
   },
   "settings": {
-    "intro": "Paramètres de l'institution, versionnés dans le temps : une nouvelle valeur s'applique à partir de sa date et l'ancienne reste dans l'historique. Aucune valeur officielle n'est pré-remplie.",
+    "intro": "Paramètres de l'institution, versionnés dans le temps : une nouvelle valeur s'applique à partir de sa date et l'ancienne reste dans l'historique. Les valeurs tirées des textes officiels de la RDC se chargent avec le bouton ci-dessous, avec leur source.",
     "modules": {
       "M15": "Retraite et départs",
       "M07": "Présences",
@@ -1715,7 +1715,7 @@
     "keys": {
       "retirement_age_limit": {
         "label": "Âge limite de départ à la retraite",
-        "help": "En années. Sert aux départs prévisionnels (décision D-RET-1)."
+        "help": "En années. Sert aux départs prévisionnels (loi 16/013, art. 80 : 65 ans)."
       },
       "retirement_notice_months": {
         "label": "Préavis de retraite (mois)",
@@ -1776,7 +1776,35 @@
       "attendance_web_check_in": {
         "label": "Pointage Web autorisé",
         "help": "Permet aux agents de pointer depuis « Mes présences » (méthode « Web », tracée avec l'adresse IP)."
+      },
+      "retirement_max_service_years": {
+        "label": "Durée maximale de carrière (années)",
+        "help": "Mise à la retraite d'office après ce nombre d'années depuis l'engagement, si ce terme arrive avant l'âge limite (loi 16/013, art. 80 : 35 ans)."
       }
+    },
+    "description": "Source",
+    "rdc": {
+      "title": "Règles officielles de la RDC",
+      "intro": "Valeurs tirées des textes en vigueur (statut des agents de carrière, Code du travail, CNSSAP, CNSS, IPR/IRPP), avec leur source. Le chargement ne remplace jamais une valeur déjà saisie. Les règles de paie arrivent en brouillon : précisez à quels agents elles s'appliquent (CNSSAP pour les agents de carrière, CNSS pour les contractuels), puis faites-les valider par une autre personne.",
+      "checked_on": "Textes vérifiés le {date}.",
+      "apply": "Charger les règles officielles RDC",
+      "confirm": "Charger les paramètres, types de congé et rubriques de paie officiels ? Les valeurs déjà saisies sont conservées.",
+      "applied": "Chargé : {settings} paramètre(s), {leave} type(s) de congé, {payroll} rubrique(s) de paie (en brouillon).",
+      "confirmed": "Confirmé",
+      "to_verify": "À vérifier",
+      "inactive": "inactif",
+      "groups": {
+        "settings": "Paramètres",
+        "leave_types": "Congés",
+        "payroll": "Cotisations et impôt",
+        "public_holidays": "Jours fériés légaux"
+      },
+      "col_item": "Élément",
+      "col_value": "Valeur",
+      "col_source": "Source",
+      "col_status": "Statut",
+      "holidays_note": "{count} jours par an, chargés pour {from}-{to} dans le calendrier national.",
+      "days": "{n} j"
     }
   },
   "documents": {
@@ -2213,8 +2241,8 @@
     "report_summary": "Résumé de la mission (activités, résultats, recommandations)"
   },
   "exits": {
-    "forecast_intro": "Agents atteignant l'âge limite de départ à la retraite fixé par l'institution, sur l'horizon choisi.",
-    "no_age_limit": "L'âge limite de départ à la retraite n'est pas paramétré : aucune prévision n'est calculée.",
+    "forecast_intro": "Agents atteignant l'âge limite ou la durée maximale de carrière fixés par l'institution (premier terme atteint), sur l'horizon choisi.",
+    "no_age_limit": "Ni l'âge limite ni la durée maximale de carrière ne sont paramétrés : aucune prévision n'est calculée.",
     "open_settings": "Ouvrir les paramètres",
     "horizon": "Horizon (mois)",
     "age_limit": "Âge limite : {age} ans",
@@ -2231,7 +2259,11 @@
     "certificate_body": "Nous certifions que {name} (matricule {number}) a été au service de l'institution du {from} au {to}.",
     "certificate_closing": "En foi de quoi le présent certificat lui est délivré pour servir et valoir ce que de droit.",
     "signature_hr": "Le Directeur des ressources humaines",
-    "years_of_service": "{years} ans de service"
+    "years_of_service": "{years} ans de service",
+    "max_service": "carrière maximale : {years} ans",
+    "basis": "Motif",
+    "basis_age": "Âge limite",
+    "basis_length_of_service": "Durée de carrière"
   },
   "reports": {
     "overview_intro": "Indicateurs clés de {organization}, calculés en temps réel sur les données de l'institution.",

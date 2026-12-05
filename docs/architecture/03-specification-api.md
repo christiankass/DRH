@@ -260,6 +260,7 @@ Corps `{ "locale": "en" }` (valeurs `fr`, `en`). Réponse `200` avec l'utilisate
 | GET | `/me/employee`, `/me/documents`, `/me/documents/{id}/download` | Portail agent : mon dossier et les pièces rendues visibles | authentifié, compte rattaché |
 | CRUD | `/reference-values` | Listes de valeurs bilingues (`domain`) ; lecture pour tout membre de l'institution | `settings.manage` |
 | GET/PUT | `/settings`, `/settings/{key}` | Paramètres versionnés de l'institution (âge de retraite, tolérances...) | `settings.manage` |
+| GET/POST | `/settings/rdc-defaults` | Paramétrage de référence tiré des textes officiels de la RDC : catalogue (valeur, source, article, statut confirmé ou à vérifier) ; chargement non destructif dans l'institution (paramètres, types de congé, rubriques de paie avec règles en brouillon). Voir `docs/reglementation/regles-officielles-rdc.md` | `settings.manage` |
 
 ### 7.5 Contrats et carrières (L04)
 
@@ -333,7 +334,7 @@ Toutes les permissions de paie et d'avantages sont sensibles : elles ne sont act
 | CRUD | `/payroll-adjustments` (+ `/{id}/approve`, `/{id}/reject`, `/{id}/cancel`) | Régularisations sur une période ouverte, validées par une autre personne que le demandeur | `payroll.prepare` / `payroll.approve` |
 | GET/POST | `/payroll-runs`, `/payroll-runs/{id}`, `/payroll-runs/{id}/items` | Exécutions ; une seule paie normale active par période (409 `run_exists`) | `payroll.view` / `payroll.prepare` |
 | POST | `/payroll-runs/{id}/calculate` | Calcul ou recalcul idempotent (empreinte `inputs_checksum`, instantané des paramètres) | `payroll.prepare` |
-| POST | `/payroll-runs/{id}/{submit,approve,return,reject}` | Soumission ; validations successives (`payroll.approval_levels`, 1 par défaut), jamais par le préparateur ni deux fois par la même personne ; motif obligatoire pour un renvoi ou un rejet | `payroll.prepare` / `payroll.approve` |
+| POST | `/payroll-runs/{id}/{submit,approve,return,reject}` | Soumission ; validations successives (`payroll.approval_levels`, 1 sans paramètre ; 2 avec les règles RDC chargées, décision du 05/12/2026), jamais par le préparateur ni deux fois par la même personne ; motif obligatoire pour un renvoi ou un rejet | `payroll.prepare` / `payroll.approve` |
 | POST | `/payroll-runs/{id}/close`, `/payroll-runs/{id}/cancel` | Clôture : refusée si un serveur Edge attendu n'est pas synchronisé (409 `edge_not_synced`, RG016) ; émet les bulletins FR et EN, verrouille les présences, marque les heures supplémentaires payées et les régularisations appliquées | `payroll.close` / `payroll.prepare` |
 | GET/POST | `/payroll-run-items/{id}` (+ `/exclude`, `/include`) | Bulletin détaillé (lignes figées, version de règle) ; retrait ou réintégration d'un agent avant soumission | `payroll.view` / `payroll.prepare` |
 | GET | `/payslips/{id}`, `/me/payslips`, `/me/payslips/{id}` | Bulletin émis ; portail agent (bulletins publiés dans la langue de l'interface) | `payroll.view` / compte rattaché |

@@ -140,12 +140,13 @@ class ReportService
         ])->all();
     }
 
-    /** Départs à la retraite prévus par année (selon l'âge limite paramétré) et départs effectifs par type. */
+    /** Départs à la retraite prévus par année (âge limite ou durée de carrière paramétrés) et départs effectifs par type. */
     public function retirements(int $years = 5): array
     {
         $org = $this->org();
         $ageLimit = $this->settings->get('retirement.age_limit');
-        $forecast = $ageLimit === null ? [] : DB::table('v_retirement_forecast')->where('organization_id', $org)
+        $maxYears = $this->settings->get('retirement.max_service_years');
+        $forecast = $ageLimit === null && $maxYears === null ? [] : DB::table('v_retirement_forecast')->where('organization_id', $org)
             ->where('projected_retirement_date', '<', now()->startOfYear()->addYears($years)->toDateString())
             ->selectRaw('greatest(extract(year from projected_retirement_date)::int, extract(year from current_date)::int) as year, count(*) as n')
             ->groupBy('year')->orderBy('year')->pluck('n', 'year')->map(fn ($n) => (int) $n)->all();
@@ -154,7 +155,8 @@ class ReportService
             ->selectRaw('extract(year from effective_date)::int as year, exit_type, count(*) as n')->groupBy('year', 'exit_type')->orderBy('year')->get()
             ->map(fn ($r) => ['year' => (int) $r->year, 'exit_type' => $r->exit_type, 'count' => (int) $r->n])->all();
 
-        return ['age_limit' => $ageLimit === null ? null : (int) $ageLimit, 'forecast' => $forecast, 'exits' => $exits];
+        return ['age_limit' => $ageLimit === null ? null : (int) $ageLimit,
+            'max_service_years' => $maxYears === null ? null : (int) $maxYears, 'forecast' => $forecast, 'exits' => $exits];
     }
 
     /** Liste nominative du personnel (export sensible : justification exigée). */

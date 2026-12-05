@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Modules\Organization\Reference\RdcOfficialRules;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -68,6 +69,22 @@ class ReferenceSeeder extends Seeder
                 [['code' => $code, 'name' => json_encode(['fr' => $fr, 'en' => $en], JSON_UNESCAPED_UNICODE), 'is_active' => true]],
                 ['code'], ['name']
             );
+        }
+
+        // Jours fériés légaux nationaux (ordonnance n° 23/042 du 30 mars 2023), organization_id NULL.
+        // Les dates déjà saisies ne sont pas modifiées. Règle de report d'un jour férié tombant un
+        // dimanche : à confirmer avant de l'appliquer (voir docs/reglementation).
+        foreach (RdcOfficialRules::HOLIDAY_YEARS as $year) {
+            foreach (RdcOfficialRules::PUBLIC_HOLIDAYS as [$day, $fr, $en]) {
+                $date = "{$year}-{$day}";
+                $exists = $db->table('public_holidays')->whereNull('organization_id')->whereNull('province_id')
+                    ->where('holiday_date', $date)->exists();
+                if (! $exists) {
+                    $db->table('public_holidays')->insert([
+                        'holiday_date' => $date, 'name' => json_encode(['fr' => $fr, 'en' => $en], JSON_UNESCAPED_UNICODE),
+                    ]);
+                }
+            }
         }
     }
 }

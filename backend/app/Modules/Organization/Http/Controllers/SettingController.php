@@ -3,6 +3,8 @@
 namespace App\Modules\Organization\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Modules\Organization\Reference\RdcOfficialRules;
+use App\Modules\Organization\Services\RdcDefaults;
 use App\Modules\Organization\Services\Settings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,7 +13,8 @@ use Illuminate\Validation\Rule;
 
 /**
  * Paramètres de l'institution (M01) versionnés dans le temps : une nouvelle valeur ferme la
- * précédente la veille de sa date d'effet. Aucune valeur officielle n'est pré-remplie.
+ * précédente la veille de sa date d'effet. Le paramétrage tiré des textes officiels de la RDC se
+ * consulte et se charge à la demande (rdcDefaults / applyRdcDefaults), sans écraser l'existant.
  */
 class SettingController extends Controller
 {
@@ -67,5 +70,23 @@ class SettingController extends Controller
         $this->audit()->log('update', 'organization_settings', $key, newValues: ['value' => $value]);
 
         return $this->index();
+    }
+
+    /** Paramétrage de référence RDC : valeurs, sources, dates et statut (confirmé ou à vérifier). */
+    public function rdcDefaults(): JsonResponse
+    {
+        $this->authorize('settings.manage');
+
+        return response()->json(['data' => RdcOfficialRules::catalog()]);
+    }
+
+    /** Charge le paramétrage de référence RDC dans l'institution (non destructif, règles de paie en brouillon). */
+    public function applyRdcDefaults(RdcDefaults $defaults): JsonResponse
+    {
+        $this->authorize('settings.manage');
+        $report = $defaults->apply();
+        $this->audit()->log('apply_rdc_defaults', 'organization_settings', null, newValues: $report);
+
+        return response()->json(['data' => $report]);
     }
 }
