@@ -89,7 +89,9 @@ h2 { font-size: 1.15rem; margin: 1.5rem 0 0.75rem; }
   background: var(--primary); color: var(--primary-contrast);
   font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
 }
-.button.secondary { background: transparent; color: var(--primary); }
+/* Boutons secondaires : bordure neutre (pas de contour coloré), texte en couleur d'accent. */
+.button.secondary { background: var(--surface); color: var(--primary); border-color: var(--border); }
+.button.secondary:hover { background: var(--accent-bg); }
 .button:disabled { opacity: 0.6; cursor: progress; }
 .button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
   outline: 3px solid var(--primary); outline-offset: 2px;
@@ -125,7 +127,8 @@ textarea {
 textarea:focus-visible, button:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
 input[type="checkbox"], input[type="radio"] { width: auto; min-height: auto; margin: 0 0.4rem 0 0; }
 label.inline { display: inline-flex; align-items: center; font-weight: 400; margin: 0 1rem 0.4rem 0; }
-.button.danger { background: transparent; color: var(--danger); border-color: var(--danger); }
+.button.danger { background: var(--surface); color: var(--danger); border-color: var(--border); }
+.button.danger:hover { background: var(--danger-bg); }
 .button.small { min-height: 32px; padding: 0 0.7rem; font-size: 0.9rem; }
 .alert.success { color: var(--success); }
 .alert.warning { background: var(--warning-bg); color: var(--warning); }
@@ -148,7 +151,7 @@ table.data td.num, table.data th.num { text-align: right; font-variant-numeric: 
 
 nav.tabs { display: flex; flex-wrap: wrap; gap: 0.25rem; border-bottom: 1px solid var(--border); margin: 0 0 1.25rem; }
 nav.tabs a { padding: 0.5rem 0.9rem; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; }
-nav.tabs a[aria-current="page"] { color: var(--primary); border-color: var(--primary); font-weight: 600; }
+nav.tabs a[aria-current="page"] { color: var(--text); border-color: var(--text); font-weight: 600; }
 
 details.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem 1rem; margin-bottom: 1rem; }
 details.panel > summary { cursor: pointer; font-weight: 600; }
